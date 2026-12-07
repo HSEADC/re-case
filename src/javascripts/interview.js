@@ -49,7 +49,12 @@ update()
 questionLinks.forEach(function (link, i) {
   link.addEventListener('click', function (event) {
     event.preventDefault()
-    questions[i].scrollIntoView({ behavior: 'smooth' })
+    var question = questions[i]
+    if (questionsMenu.classList.contains('open')) {
+      questionsMenu.classList.remove('open')
+      setAnswer(question, true)
+    }
+    question.scrollIntoView({ behavior: 'smooth' })
     history.replaceState(null, '', link.getAttribute('href'))
   })
 })
@@ -67,32 +72,13 @@ navToggle.addEventListener('click', function () {
   questionsMenu.classList.toggle('open')
 })
 
-function openAnswer(question) {
-  question.classList.add('open')
-  question.querySelector('.qaToggle').textContent = 'Закрыть'
-}
-
-function closeAnswer(question) {
-  question.classList.remove('open')
-  question.querySelector('.qaToggle').textContent = 'Открыть'
+function setAnswer(question, open) {
+  question.classList.toggle('open', open)
+  question.querySelector('.qaToggle').textContent = open ? 'Закрыть' : 'Открыть'
 }
 
 questions.forEach(function (question) {
   question.querySelector('.qaToggle').addEventListener('click', function () {
-    if (question.classList.contains('open')) {
-      closeAnswer(question)
-    } else {
-      openAnswer(question)
-    }
-  })
-})
-
-questionLinks.forEach(function (link, i) {
-  link.addEventListener('click', function () {
-    if (questionsMenu.classList.contains('open')) {
-      questionsMenu.classList.remove('open')
-      openAnswer(questions[i])
-      questions[i].scrollIntoView({ behavior: 'smooth' })
-    }
+    setAnswer(question, !question.classList.contains('open'))
   })
 })

@@ -1,222 +1,173 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru" class="jungli home_desktop_1512">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
-    <title>Главная</title>
+    <link rel="icon" type="image/svg+xml" href="./images/logo.svg" />
+    <link rel="stylesheet" href="./stylesheets/style.css" />
+    <title>Джунгли</title>
   </head>
   <body>
-    <section class="sec1">
-      <a class="logo" href="./index.html"></a>
-      <button class="burger" type="button" aria-label="Меню"></button>
-      <nav class="mainMenu">
-        <div class="dropdown">
-          <button class="mainMenuLink menuWay dropdownToggle" type="button">
-            Путь джуна
-          </button>
-          <div class="dropdownMenu">
-            <a class="mainMenuLink menuInterview" href="./pages/interview.html"
-              >Интервью HR</a
-            >
-          </div>
-        </div>
-        <a class="mainMenuLink menuAbout" href="./pages/about.html"
-          >О проекте</a
-        >
+    <header class="site_header">
+      <a class="logo_mark" href="./index.html" aria-label="Джунгли — главная">
+        <img src="./images/logo.svg" alt="" />
+      </a>
+      <nav class="header_navigation" aria-label="Главное меню">
+        <a class="pill_about" href="./pages/about.html"><span class="pill_about_text">о проекте</span></a>
+        <a class="pill_junior_path" href="./pages/interview.html"><span class="pill_junior_path_text">путь джуна</span></a>
+        <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+        <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
-      <div class="hero-bg"></div>
-      <div class="decor"></div>
-      <p class="text1">
-        Я не только <br />
-        хороший
-        <span
-          class="typed"
-          data-words="дизайнер, маркетолог, аналитик, разработчик, тестировщик, пиарщик"
-          ><span class="typedWord">дизайнер</span><span class="cursor"></span
-        ></span>
-      </p>
-      <p class="text2">
-        Но и крутой <br />
-        кандидат!
-      </p>
-    </section>
-    <section class="section2">
-      <div class="shapes"></div>
-      <p class="text3">
-        Портфолио, собеседования, <br />
-        реальные тестовые и инсайды от HR. <br />
-        Кажется, что много и сложно?
-      </p>
-      <p class="text4">
-        Разбираем все ньюансы, даже если <br />
-        ты пока ничего не понимаешь в найме.
-      </p>
-    </section>
+    </header>
 
-    <section class="section3">
-      <div class="wallpaper3"></div>
-      <p class="title3">
-        Всё начинается <br />
-        с точки!
-      </p>
+    <main>
+      <section class="home_hero">
+        <div class="hero_background_photo" aria-hidden="true"></div>
+        <div class="hero_glow_arc" aria-hidden="true"></div>
+        <h1 class="logo_wordmark_jungli"><img src="./images/name.svg" alt="Джунгли" /></h1>
+        <p class="hero_subtitle_text">
+          Медиа для тех, кто не знает<br />
+          как упаковать себя*
+        </p>
+        <div class="wrapper_hero_stickers">
+          <img class="sticker" src="./images/stiker_1.svg" alt="а в инсте* диз сказал что это вообще не для джунов задача!!! капец." />
+        </div>
+        <img class="sticker hero_sticker_right" src="./images/stiker_2.svg" alt="чет я боюсь гайз :((" />
+      </section>
 
-      <div class="cards">
-        <div class="card1">
-          <p class="cardTitle">Банк тестовых</p>
-          <p class="cardText">
-            Испытания компаний, <br />
-            что же действительно <br />
-            хотят от джуна?
+      <section class="banner_group" aria-labelledby="jungliBannerTitle">
+        <div class="banner_we_got_lost_too brand_chromatic_glow">
+          <h2 class="banner_we_got_lost_too_heading" id="jungliBannerTitle">и мы тоже<br />терялись!</h2>
+          <p class="banner_we_got_lost_too_text">
+            Мы знаем, как сложно показать себя,<br />
+            особенно, когда кажется, что у тебя<br />
+            ничего нет (спойлер: есть!)
           </p>
         </div>
+        <img class="banner_stickers" src="./images/banner_stikers.svg" alt="и с чего начать-то??" />
+        <span class="emoji_heart" aria-hidden="true"></span>
+      </section>
 
-        <div class="card2">
-          <p class="cardTitle">Статьи</p>
-          <p class="cardText cardTextBig">
-            Чего ТОЧНО не стоит бояться, интервью с HR, <br />
-            собесы, <span class="hideMobile">кейсы, </span>кого хотят видеть
-            перед собой<span class="hideMobile">
-              <br />
-              в компании</span
-            >!
-          </p>
+      <section class="junior_path" aria-labelledby="jungliPathTitle">
+        <h2 class="section_heading_jungle" id="jungliPathTitle">
+          <img class="section_heading_jungle_heading" src="./images/title1.svg" alt="Как выглядят джун-джунгли?" />
+        </h2>
+        <div class="junior_path_stages" role="group" tabindex="0" aria-label="Этапы пути джуна">
+          <article class="jungli_stage stage_underbrush">
+            <div class="stage_active_background" aria-hidden="true"></div>
+            <div class="stage_active_text">
+              <h3 class="stage_active_text_subheading">Подлесок</h3>
+              <p class="stage_draft_text">
+                Понять, что уже<br />
+                умеешь<br />
+                и что тебе интересно
+              </p>
+            </div>
+          </article>
+          <article class="jungli_stage stage_crossroads">
+            <div class="stage_active_background" aria-hidden="true"></div>
+            <div class="stage_active_text">
+              <h3 class="stage_crossroads_text">Развилка</h3>
+              <p class="stage_crossroads_text">
+                Выбрать роль,<br />
+                на которую хочешь<br />
+                откликнуться
+              </p>
+            </div>
+          </article>
+          <article class="jungli_stage stage_packaging">
+            <div class="stage_active_background" aria-hidden="true"></div>
+            <div class="stage_active_text">
+              <h3 class="stage_draft_title">Упаковка</h3>
+              <p class="stage_draft_text">
+                Собрать резюме,<br />
+                портфолио<br />
+                и свой рассказ
+              </p>
+            </div>
+          </article>
+          <article class="jungli_stage stage_first_outreach">
+            <div class="stage_active_background" aria-hidden="true"></div>
+            <div class="stage_active_text">
+              <h3 class="stage_draft_title">Первый выход</h3>
+              <p class="stage_draft_text">
+                Отправить отклик,<br />
+                представить себя<br />
+                и свои решения
+              </p>
+            </div>
+          </article>
+          <article class="jungli_stage stage_whats_next">
+            <div class="stage_active_background" aria-hidden="true"></div>
+            <div class="stage_active_text">
+              <h3 class="stage_whats_next_text">Что дальше</h3>
+              <p class="stage_whats_next_text">
+                Осмыслить ответ,<br />
+                сквозь джунгли<br />
+                пробираться к лучшей<br />
+                версии себя
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
 
-        <div class="card3">
-          <p class="cardTitle">Поддержка</p>
-          <p class="cardText">
-            Мы понимаем, что такое <br />
-            получать отказы или боятся <br />
-            начать...
-          </p>
-        </div>
+      <section class="cta_subscribe" aria-labelledby="jungliSubscribeTitle">
+        <h2 class="cta_subscribe_text" id="jungliSubscribeTitle">
+          Что?) где-то не сходится?<br />
+          присоединяйся, чтобы узнать, где<br />
+          допускаются самые частые косяки :))
+        </h2>
+        <form class="subscribe_form" id="subscribeForm" action="https://formspree.io/f/xeaaeebz" method="post">
+          <input
+            class="input_email_field"
+            type="email"
+            name="email"
+            placeholder="почта@"
+            aria-label="Твоя почта"
+            autocomplete="email"
+            required
+            data-fs-field
+          />
+          <button class="button_send" type="submit" aria-label="Подписаться" data-fs-submit-btn></button>
+          <p class="subscribe_form_message" role="status" data-fs-success>Спасибо! Теперь ты с нами.</p>
+          <p class="subscribe_form_message" role="alert" data-fs-error>Что-то пошло не так. Попробуй ещё раз.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer footer_background">
+      <nav class="footer_menu" aria-label="Меню в подвале">
+        <a class="footer_menu_menu_item" href="./pages/about.html">о проекте</a>
+        <details class="footer_menu_column">
+          <summary>путь джуна</summary>
+          <ul class="footer_menu_column_submenu">
+            <li><a href="./pages/interview.html">статьи</a></li>
+            <li>словарь</li>
+            <li>поддержка</li>
+          </ul>
+        </details>
+        <span class="footer_menu_menu_item">архив тестовых</span>
+        <span class="footer_menu_menu_item">поддержка</span>
+      </nav>
+      <p class="logo_wordmark_jungli">
+        <span class="wordmark_label">ДЖУНГЛИ</span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Д</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Ж</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>У</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Н</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Г</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Л</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>И</span></span>
+      </p>
+      <div class="socials">
+        <img src="./images/Telegram.svg" width="50" height="50" alt="Telegram" />
+        <img src="./images/VK.svg" width="50" height="50" alt="ВКонтакте" />
       </div>
+    </footer>
 
-      <div class="row">
-        <p class="step1">Цель</p>
-        <p class="step2">Поиск</p>
-        <p class="step3">Портфолио</p>
-        <p class="step4">Тестовое</p>
-        <p class="step5">???</p>
-        <p class="step6">Туда сюда крутой специалист</p>
-      </div>
-    </section>
-
-    <section class="section4">
-      <div class="wallpaper4"></div>
-      <p class="title4">Вместо десятка каналов</p>
-
-      <div class="channels">
-        <div class="channel1">
-          <div class="channelIcon"></div>
-          <span class="channelNum">01</span>
-          <p class="channelTitle">Что такое ПУТЬ ДЖУНА?</p>
-          <p class="channelText">
-            Пошаговый гид от первых попыток найти работу до заветного оффера:
-            без лишней теории, с реальными советами и опытом.
-          </p>
-          <div class="tags tags1">
-            <span class="tag">Интервью с HR</span>
-            <span class="tag">Разные направления</span>
-            <span class="tag">Портфолио</span>
-            <span class="tag">Спокойные собесы</span>
-          </div>
-        </div>
-
-        <div class="channel2">
-          <div class="channelIcon"></div>
-          <span class="channelNum">02</span>
-          <p class="channelTitle">А БАНК ТЕСТОВЫХ?</p>
-          <p class="channelText">
-            Коллекция реальных тестовых заданий от компаний, которая поможет
-            понять, чего ждать при отборе, потренироваться и увереннее пройти
-            путь к офферу.
-          </p>
-          <div class="tags tags2">
-            <span class="tag">Тестовые</span>
-            <span class="tag">Архивные кейсы</span>
-            <span class="tag">Разные направления</span>
-          </div>
-        </div>
-
-        <div class="channel3">
-          <div class="channelIcon"></div>
-          <span class="channelNum">03</span>
-          <p class="channelTitle">Окей, зачем ПОДДЕРЖКА?</p>
-          <p class="channelText">
-            Раздел, который поможет справиться с тревогой, перестать бояться
-            ошибок и почувствовать себя увереннее на пути к первой работе.
-          </p>
-          <div class="tags tags3">
-            <span class="tag">Страх ошибок</span>
-            <span class="tag">Тревоги перед тестовыми</span>
-          </div>
-        </div>
-
-        <div class="channel4">
-          <div class="channelIcon"></div>
-          <span class="channelNum">04</span>
-          <p class="channelTitle">РЕКЕЙС, почему же именно вы?</p>
-          <p class="channelText">
-            РЕ:КЕЙС поможет разобраться в тонкостях найма, избежать типичных
-            ошибок и пройти путь к первой работе с реальными знаниями, практикой
-            и уверенностью в себе.
-          </p>
-          <div class="tags tags4">
-            <span class="tag">Начало</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section5">
-      <p class="title5">Станьте частью РЕ:КЕЙС</p>
-      <p class="text5">
-        Ваша история, когда-то сохранившееся тестовое, <br />
-        старое решение решения кейса — мы ждём!
-      </p>
-      <p class="button5">Скоро</p>
-    </section>
-
-    <section class="section6">
-      <p class="title6">
-        Знай сейчас то, <br />
-        что будет в <span class="pink">будущем!</span>
-      </p>
-      <p class="text6">Не пропусти главное с командой РЕ:КЕЙС</p>
-
-      <form class="form" id="subscribeForm">
-        <input
-          class="formEmail"
-          type="email"
-          name="email"
-          placeholder="Твоя почта"
-          required
-          data-fs-field
-        />
-        <button class="formButton" type="submit" data-fs-submit-btn>
-          Подписаться
-        </button>
-      </form>
-      <p class="formMessage" data-fs-success>
-        Спасибо! Теперь ты стал частью РЕ:КЕЙСА
-      </p>
-      <p class="formMessage" data-fs-error>
-        Что-то пошло не так, попробуй ещё раз
-      </p>
-    </section>
-    <script>
-      window.formspree =
-        window.formspree ||
-        function () {
-          ;(formspree.q = formspree.q || []).push(arguments)
-        }
-      formspree('initForm', {
-        formElement: '#subscribeForm',
-        formId: 'xeaaeebz'
-      })
-    </script>
+    <script type="module" src="./javascripts/footer.js"></script>
+    <script type="module" src="./javascripts/subscribe.js"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
   </body>
 </html>

@@ -1,0 +1,563 @@
+/* ГЛАВНАЯ «ДЖУНГЛИ» */
+html.jungli {
+  font-size: calc(100vw / 151.2);
+}
+
+.jungli body {
+  background: #fff;
+  color: #f869c0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* шапка */
+.site_header {
+  --header-unit: calc(100vw / 1512);
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(84 * var(--header-unit));
+}
+
+.desktop_header {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .desktop_header {
+    display: block;
+  }
+
+  .desktop_header ~ .logo,
+  .desktop_header ~ .mainMenu,
+  .desktop_header ~ .burger {
+    display: none;
+  }
+}
+
+.logo_mark {
+  position: absolute;
+  top: calc(11 * var(--header-unit));
+  left: calc(112 * var(--header-unit));
+  width: calc(62 * var(--header-unit));
+  height: calc(62 * var(--header-unit));
+}
+
+.logo_mark img,
+.home_hero .logo_wordmark_jungli img,
+.section_heading_jungle_heading {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header_navigation {
+  --menu-width: calc(694 * var(--header-unit));
+  position: absolute;
+  top: calc(21 * var(--header-unit));
+  left: calc(409 * var(--header-unit));
+  width: var(--menu-width);
+  height: calc(41 * var(--header-unit));
+  background: url(../images/Header.svg) center / 100% 100% no-repeat;
+}
+
+.header_navigation > * {
+  position: absolute;
+  top: 0;
+  left: calc(var(--menu-offset) * var(--header-unit));
+  width: calc(var(--menu-item-width) * var(--header-unit));
+  height: 100%;
+  border-radius: calc(21 * var(--header-unit));
+}
+
+.header_navigation > :is(:hover, :focus-visible, :active, [aria-current='page']) {
+  background-image: url(../images/Header_active.svg);
+  background-position: calc(-1 * var(--menu-offset) * var(--header-unit)) 0;
+  background-size: var(--menu-width) 100%;
+  background-repeat: no-repeat;
+}
+
+.header_navigation > * > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pill_about {
+  --menu-offset: 0;
+  --menu-item-width: 120;
+}
+
+.pill_junior_path {
+  --menu-offset: 167;
+  --menu-item-width: 133;
+}
+
+.pill_test_archive {
+  --menu-offset: 347;
+  --menu-item-width: 167;
+}
+
+.pill_support {
+  --menu-offset: 561;
+  --menu-item-width: 133;
+}
+
+.site_header a:focus-visible,
+.jungli a:focus-visible,
+.jungli button:focus-visible,
+.jungli input:focus-visible,
+.jungli summary:focus-visible,
+.junior_path_stages:focus-visible {
+  outline: 0.2rem solid #6750b5;
+  outline-offset: 0.3rem;
+}
+
+/* первый экран */
+.home_hero {
+  position: relative;
+  height: 71.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+}
+
+.hero_background_photo,
+.hero_glow_arc {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero_background_photo {
+  background: url(../images/wallpaper_hero.svg) -4.5rem 8rem / 162.5rem 83.4rem no-repeat;
+  filter: blur(0.33rem);
+  transform: scaleY(1.09);
+  transform-origin: center 9.1rem;
+}
+
+.hero_glow_arc {
+  --hero-mask: linear-gradient(90deg, transparent 9rem, #000 25rem, #000 120rem, transparent 145rem);
+  background: radial-gradient(ellipse 117rem 15.6rem at 76rem 26.6rem,
+    transparent 94%, #ff49d83f 96%, #ffc1eee8 98.5%, #ff77db7a 100%, transparent 104%);
+  -webkit-mask-image: var(--hero-mask);
+  mask-image: var(--hero-mask);
+  mix-blend-mode: screen;
+  filter: blur(0.18rem);
+}
+
+.home_hero .logo_wordmark_jungli {
+  position: absolute;
+  top: 26.8rem;
+  left: 14.6rem;
+  width: 118.3rem;
+}
+
+.hero_subtitle_text {
+  position: absolute;
+  top: 49.2rem;
+  left: 87.6rem;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 3.3rem;
+}
+
+.wrapper_hero_stickers,
+.hero_sticker_right {
+  position: absolute;
+}
+
+.home_hero .sticker {
+  display: block;
+  height: auto;
+}
+
+.wrapper_hero_stickers .sticker {
+  width: 100%;
+}
+
+.wrapper_hero_stickers {
+  top: 43.5rem;
+  left: 10.4rem;
+  width: 38.7rem;
+}
+
+.hero_sticker_right {
+  top: 19.1rem;
+  left: 108.3rem;
+  width: 30.6rem;
+}
+
+/* оранжевый баннер */
+.banner_group {
+  position: relative;
+  height: 39.9rem;
+}
+
+.banner_we_got_lost_too {
+  position: absolute;
+  top: 6.8rem;
+  left: 10.8rem;
+  width: 128rem;
+  height: 24.6rem;
+  color: #fff;
+}
+
+.brand_chromatic_glow {
+  background: url(../images/banner.svg) center / 100% 100% no-repeat;
+}
+
+.banner_we_got_lost_too_heading {
+  position: absolute;
+  top: 6.1rem;
+  left: 12rem;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 6.3rem;
+}
+
+.banner_we_got_lost_too_text {
+  position: absolute;
+  top: 7.3rem;
+  left: 66.8rem;
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 3.4rem;
+}
+
+.banner_stickers {
+  --stickers-mask:
+    radial-gradient(ellipse 6.25rem 6.15rem at 7.15rem 6.95rem, #000 92%, transparent 100%),
+    linear-gradient(90deg, transparent 17rem, #000 18rem);
+  position: absolute;
+  top: 0;
+  left: 5.1rem;
+  width: 138.2rem;
+  height: auto;
+  -webkit-mask-image: var(--stickers-mask);
+  mask-image: var(--stickers-mask);
+  pointer-events: none;
+}
+
+.banner_group .emoji_heart {
+  position: absolute;
+  top: 0.95rem;
+  left: 6.1rem;
+  width: 12.2rem;
+  height: 12.05rem;
+  border-radius: 50%;
+  box-shadow: inset 0.38rem 0.15rem 0.42rem #d989ff, inset -0.32rem -0.09rem 0.45rem #ffd891;
+  filter: blur(0.15rem);
+  pointer-events: none;
+}
+
+/* карточки пути джуна */
+.junior_path {
+  position: relative;
+  height: 81.7rem;
+  overflow: hidden;
+}
+
+.section_heading_jungle {
+  position: absolute;
+  top: 7.1rem;
+  left: 47.4rem;
+  width: 56rem;
+}
+
+.junior_path_stages {
+  position: absolute;
+  top: 36rem;
+  left: 0;
+  width: 100%;
+  height: 46.5rem;
+  contain: paint;
+}
+
+.jungli_stage {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 17.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 35.5rem;
+  height: 30rem;
+  border-radius: 2rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 0.25rem #f869c0;
+  text-align: center;
+}
+
+.stage_active_background {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage_active_background::before {
+  content: '';
+  position: absolute;
+  top: -3.3rem;
+  left: -15.7rem;
+  width: 70.8rem;
+  height: 49.8rem;
+  background: var(--card-background) center / 100% 100% no-repeat;
+}
+
+.stage_active_background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 1.2rem 0.36rem var(--card-rim), inset 0 0 2.2rem var(--card-glow);
+}
+
+.stage_active_text {
+  position: relative;
+  z-index: 1;
+}
+
+.jungli_stage h3 {
+  margin-bottom: 1.8rem;
+  color: #6753b4;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.jungli_stage p {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stage_underbrush {
+  --card-background: url(../images/ramka1.svg);
+  --card-rim: #ffb8e4;
+  --card-glow: #fb7dcc;
+  --card-offset: 0;
+}
+
+.stage_crossroads {
+  --card-background: url(../images/ramka2.svg);
+  --card-rim: #ffedff;
+  --card-glow: #b8edff;
+  --card-offset: -4;
+}
+
+.stage_packaging {
+  --card-background: url(../images/ramka3.svg);
+  --card-rim: #ff9bda;
+  --card-glow: #ff86ca;
+  --card-offset: -3;
+}
+
+.stage_first_outreach {
+  --card-background: url(../images/ramka4.svg);
+  --card-rim: #ffc156;
+  --card-glow: #ffb04e;
+  --card-offset: -2;
+}
+
+.stage_whats_next {
+  --card-background: url(../images/ramka5.svg);
+  --card-rim: #fffdb7;
+  --card-glow: #fff982;
+  --card-offset: -1;
+  --card-text: #f869c0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .junior_path_stages {
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+  }
+
+  .jungli_stage {
+    position: relative;
+    left: auto;
+    width: 27.9rem;
+    height: 23.6rem;
+  }
+
+  .jungli_stage h3 {
+    font-size: 2rem;
+  }
+
+  .jungli_stage p {
+    font-size: 1.6rem;
+  }
+}
+
+/* подписка */
+.cta_subscribe {
+  position: relative;
+  height: 57.1rem;
+  text-align: center;
+}
+
+.cta_subscribe_text {
+  position: absolute;
+  top: 19.9rem;
+  width: 100%;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 3.35rem;
+}
+
+.subscribe_form {
+  position: absolute;
+  top: 33.9rem;
+  left: 49.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.input_email_field {
+  width: 41rem;
+  height: 5.5rem;
+  padding: 0 1.6rem;
+  border: 0.3rem solid #40ccf7;
+  border-radius: 1.8rem;
+  background: #f0fbff;
+  color: #6753b4;
+  font: inherit;
+  font-size: 2.4rem;
+}
+
+.input_email_field::placeholder {
+  color: #92e4ff;
+}
+
+.button_send {
+  width: 10.1rem;
+  height: 5.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.8rem;
+  background: url(../images/knopka.svg) center / 100% 100% no-repeat;
+  cursor: pointer;
+}
+
+.button_send:disabled {
+  cursor: wait;
+}
+
+.subscribe_form_message {
+  display: none;
+  position: absolute;
+  top: 6.6rem;
+  left: 0;
+  font-size: 1.6rem;
+  text-align: left;
+}
+
+.subscribe_form_message[data-fs-active] {
+  display: block;
+}
+
+/* подвал */
+.footer {
+  position: relative;
+  height: 57.8rem;
+  overflow: hidden;
+  color: #fff;
+}
+
+.footer_background {
+  background: url(../images/Footer.svg) -20.5rem -18.1rem / 215rem 81rem no-repeat;
+}
+
+.footer_menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 96.8rem;
+  margin: 0 auto;
+  padding-top: 7.6rem;
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 3.4rem;
+}
+
+.footer_menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer_menu_column summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.footer_menu_column summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer_menu_column_submenu {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 1.4rem;
+  color: #fff9;
+  font-size: 2.35rem;
+  line-height: 3rem;
+}
+
+:where(.footer) .logo_wordmark_jungli {
+  position: absolute;
+  left: 23.5rem;
+  bottom: 1.7rem;
+  display: flex;
+  justify-content: space-between;
+  width: 105.8rem;
+  color: #fff;
+  font-family: 'Ermilov', 'Inter', sans-serif;
+  font-size: 18.6rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transform: scaleY(1.13);
+}
+
+.wordmark_label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wordmark_letter,
+.wordmark_letter > span {
+  display: block;
+}
+
+.wordmark_letter_outline {
+  color: transparent;
+  -webkit-text-stroke: 0.56rem #fff;
+}
+
+.socials {
+  position: absolute;
+  right: 9.4rem;
+  bottom: 5.8rem;
+  display: flex;
+  gap: 1.4rem;
+}
+
+.socials img {
+  display: block;
+  width: 5rem;
+  height: 5rem;
+}

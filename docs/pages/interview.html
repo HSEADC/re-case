@@ -5,13 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/re-case/assets/favicon-Du3hMqPc.svg" />
     <title>Интервью HR</title>
-    <script type="module" crossorigin src="/re-case/assets/interview-BQd4ebs3.js"></script>
-    <link rel="modulepreload" crossorigin href="/re-case/assets/allStyles-BiHtArAl.js">
-    <link rel="stylesheet" crossorigin href="/re-case/assets/allStyles-DjSGk9kP.css">
+    <script type="module" crossorigin src="/re-case/assets/interview-CuqHLqnH.js"></script>
+    <link rel="modulepreload" crossorigin href="/re-case/assets/style-2dK5UETa.js">
+    <link rel="modulepreload" crossorigin href="/re-case/assets/subscribe-DEHb7Bv9.js">
+    <link rel="stylesheet" crossorigin href="/re-case/assets/style-DnsJn1HF.css">
   </head>
   <body class="interviewPage">
     <section class="interviewHero">
       <header class="header">
+        <div class="site_header desktop_header">
+          <a class="logo_mark" href="../index.html" aria-label="Джунгли — главная">
+            <img src="/re-case/assets/logo-CL8uhcvS.svg" alt="" />
+          </a>
+          <nav class="header_navigation" aria-label="Главное меню">
+            <a class="pill_about" href="./about.html"><span class="pill_about_text">о проекте</span></a>
+            <a class="pill_junior_path" href="./interview.html" aria-current="page"><span class="pill_junior_path_text">путь джуна</span></a>
+            <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+            <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
+          </nav>
+        </div>
         <a class="logo" href="../index.html"></a>
         <button class="burger" type="button" aria-label="Меню"></button>
         <nav class="mainMenu">
@@ -286,7 +298,7 @@
       </p>
       <p class="text6">Не пропусти главное с командой РЕ:КЕЙС</p>
 
-      <form class="form" id="subscribeForm">
+      <form class="form" id="subscribeForm" action="https://formspree.io/f/xeaaeebz" method="post">
         <input
           class="formEmail"
           type="email"
@@ -297,20 +309,9 @@
         />
         <button class="formButton" type="submit" data-fs-submit-btn>Подписаться</button>
       </form>
-      <p class="formMessage" data-fs-success>Спасибо! Теперь ты стал частью РЕ:КЕЙСА</p>
-      <p class="formMessage" data-fs-error>Что-то пошло не так, попробуй ещё раз</p>
+      <p class="formMessage" role="status" data-fs-success>Спасибо! Теперь ты стал частью РЕ:КЕЙСА</p>
+      <p class="formMessage" role="alert" data-fs-error>Что-то пошло не так, попробуй ещё раз</p>
     </section>
-    <script>
-      window.formspree =
-        window.formspree ||
-        function () {
-          (formspree.q = formspree.q || []).push(arguments)
-        }
-      formspree('initForm', {
-        formElement: '#subscribeForm',
-        formId: 'xeaaeebz'
-      })
-    </script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
   </body>
 </html>

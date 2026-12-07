@@ -1,0 +1,1 @@
+var e=document.querySelector("#subscribeForm"),r=new URL(e.action).pathname.split("/").pop();window.formspree=window.formspree||function(){window.formspree.q=window.formspree.q||[],window.formspree.q.push(arguments)};window.formspree("initForm",{formElement:e,formId:r,useDefaultStyles:!1});

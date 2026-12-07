@@ -1,224 +1,246 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="jungli">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
-    <title>О проекте</title>
+    <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+    <link rel="stylesheet" href="../stylesheets/style.css" />
+    <title>О проекте — Джунгли</title>
   </head>
-  <body class="aboutPage">
-    <header class="header">
-      <a class="logo" href="../index.html"></a>
-        <button class="burger" type="button" aria-label="Меню"></button>
-      <nav class="mainMenu">
-        <div class="dropdown">
-          <button class="mainMenuLink menuWay dropdownToggle" type="button">
-            Путь джуна
-          </button>
-          <div class="dropdownMenu">
-            <a class="mainMenuLink menuInterview" href="./interview.html"
-              >Интервью HR</a
-            >
-          </div>
-        </div>
-        <a class="mainMenuLink menuAbout active" href="./about.html" aria-current="page"
-          >О проекте</a
-        >
+  <body>
+    <header class="site_header">
+      <a class="logo_mark" href="../index.html" aria-label="Джунгли — главная">
+        <img src="../images/logo.svg" alt="" />
+      </a>
+      <nav class="header_navigation" aria-label="Главное меню">
+        <a class="pill_about" href="./about.html" aria-current="page"><span class="pill_about_text">о проекте</span></a>
+        <a class="pill_junior_path" href="./interview.html"><span class="pill_junior_path_text">путь джуна</span></a>
+        <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+        <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
 
-    <section class="aboutHero">
-      <h1 class="aboutHeroTitle"><span class="aboutHeroLogo">РЕ:КЕЙС</span> Кто мы?</h1>
-    </section>
+    <main>
+      <section class="jungliAboutHero">
+        <h1>
+          <img class="aboutWho" src="../images/about-title-who.svg" alt="Кто такие эти ваши" />
+          <img class="aboutWordmark" src="../images/name.svg" alt="Джунгли" />
+        </h1>
+        <p class="aboutHeroIntro">
+          Мы — твой медиа-гайд о том,<br />
+          как упаковать себя, не бояться<br />
+          собесов и жить жизнь джуна
+        </p>
+      </section>
 
-    <section class="about">
-      <h2 class="aboutTitle">Основное о нашем проекте</h2>
-      <p class="aboutIntro">
-        Медиагайд для тех, кто ищет первую работу.<br class="brTablet" /> Путь джуна, реальные тестовые,<br />
-        интервью с HR и поддержка — в одном месте и без лишней теории.
-      </p>
-
-      <div class="aboutBlock aboutWhy">
-        <h3 class="aboutHeading"><span class="aboutNum">01</span>Зачем мы это делаем</h3>
-        <div class="whyText">
-          <p>
-            Поиск первой работы часто похож на квест без карты<br />
-            и мы очень это понимаем, так как сами столкнулись когда-то<br />
-            с этим. Советы разбросаны по десяткам каналов, требования<br />
-            компаний непонятны, а каждый отказ ощущается как приговор<br />
-            и в какой-то момент хочется просто раствориться<br />
-            с бесконечным вечным.
-          </p>
-          <p>
-            РЕ:КЕЙС собирает всё, что нужно джуну (и даже HR) и в одном<br />
-            месте и объясняет найм изнутри: с реальными тестовыми,<br />
-            разборами и опытом тех, кто сам проходит этот путь, и тех,<br />
-            кто нанимает.
-          </p>
+      <section class="aboutReasons" aria-labelledby="aboutWhyTitle">
+        <h2 class="aboutWhyTitle" id="aboutWhyTitle">
+          <img src="../images/about-title-why.svg" alt="Зачем?" />
+        </h2>
+        <img class="aboutWhySticker" src="../images/about-sticker-channels.svg" alt="есть же тыща каналов ну типа??" />
+        <div class="aboutReasonRow aboutReasonRow1" role="group" aria-label="Почему мы делаем «Джунгли»" tabindex="0">
+          <div class="aboutReasonTrack">
+            <div class="aboutReasonRun">
+              <p class="aboutReasonCard">
+                Мы очень хотим поделиться опытом<br />
+                и рассказать, что на самом деле<br />
+                не всё так страшно и печально
+              </p>
+              <p class="aboutReasonCard">
+                ЭТО РЕАЛЬНО!!!<br />
+                Нам удалось найти работу, будучи<br />
+                студентами, и мы хотим<br />
+                рассказать, как это мы сделали
+              </p>
+              <p class="aboutReasonCard">
+                И ещё!!! Путь чувачка — это<br />
+                настоящие джунгли, но!!! Мы знаем<br />
+                короткую тропинку, которая может<br />
+                привести к цели!!
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="mission">
-          <p class="missionTitle">Наша миссия!!</p>
-          <p class="missionText">
-            «Благодаря РЕ:КЕЙС мы хотим снизить<br />
-            уровень тревожности у джунов, повысить<br />
-            осведомленность в найме и дать<br />
-            им возможность пройти этот путь<br />
-            с ощущением крутого сайд-квеста,<br />
-            а не тотального ада»
-          </p>
+        <div class="aboutReasonRow aboutReasonRow2" role="group" aria-label="О нашем опыте" tabindex="0">
+          <div class="aboutReasonTrack">
+            <div class="aboutReasonRun">
+              <p class="aboutReasonCard">
+                Первое впечатление может оказать<br />
+                негативный эффект<br />
+                на последующий путь, и мы не хотим,<br />
+                чтобы это произошло с тобой :)
+              </p>
+              <img class="aboutReasonStar1" src="../images/about-star-reason-left.svg" alt="" />
+              <p class="aboutReasonCard">
+                Мы прошли интересный опыт и мы<br />
+                понимаем, что наши кейсы могут<br />
+                кому-то помочь перестать бояться<br />
+                и начать действовать
+              </p>
+              <img class="aboutReasonStar2" src="../images/about-star-reason-right.svg" alt="" />
+              <p class="aboutReasonCard aboutReasonContacts">
+                У нас есть очень много крутых<br />
+                знакомых с большим опытом<br />
+                в дизайне, которые с удовольствием<br />
+                расскажут о себе и своём опыте!!
+              </p>
+              <img src="../images/about-star-reason-left.svg" alt="" />
+            </div>
+          </div>
         </div>
-        <div class="stars"></div>
-      </div>
+        <div class="aboutReasonRow aboutReasonRow3" role="group" aria-label="Что мы хотим собрать" tabindex="0">
+          <div class="aboutReasonTrack">
+            <div class="aboutReasonRun">
+              <div class="aboutReasonMood" aria-hidden="true">
+                <img class="aboutReasonFace2" src="../images/about-emoji-tired.svg" alt="" />
+                <span class="aboutBubble aboutReasonAngry">@#$67!</span>
+              </div>
+              <p class="aboutReasonCard">
+                Было бы реально круто сделать<br />
+                сборник всех актуальных косяков<br />
+                на момент 2026 года<br />
+                при трудоустройстве
+              </p>
+              <div class="aboutReasonMood" aria-hidden="true">
+                <div class="aboutReasonFace1"><span>X(</span></div>
+                <span class="aboutBubble aboutReasonTired">Я УСТАЛ</span>
+              </div>
+              <p class="aboutReasonCard">
+                У нас всегда была проблема, что<br />
+                вся нужная информация была<br />
+                раскидана по тгк, а хотелось, чтобы<br />
+                было всё в одном месте. Знакомо?
+              </p>
+              <div class="aboutReasonMood" aria-hidden="true">
+                <img class="aboutReasonFace2" src="../images/about-emoji-tired.svg" alt="" />
+                <span class="aboutBubble aboutReasonAngry">@#$67!</span>
+              </div>
+              <p class="aboutReasonCard">
+                Мы от многих слышим,<br />
+                что учебные проекты никак<br />
+                не упаковать в портфолио, но мы<br />
+                так не думаем!!! (почти)))))
+              </p>
+              <div class="aboutReasonMood" aria-hidden="true">
+                <div class="aboutReasonFace1"><span>X(</span></div>
+                <span class="aboutBubble aboutReasonTired">Я УСТАЛ</span>
+              </div>
+              <div class="aboutReasonRepeat" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <p class="aboutReasonNote">короче, причин ОЧЕНЬ много :))</p>
+      </section>
 
-      <div class="aboutBlock">
-        <h3 class="aboutHeading"><span class="aboutNum">02</span>Страшные столкновения</h3>
-        <div class="problems">
-          <div class="problem problem1">
-            <p class="problemNum">01</p>
-            <p class="problemTitle">Тотальный хаос <br />информации</p>
-            <p class="problemText">
-              Советы разбросаны по каналам, чатам <br />и статьям — непонятно, чему верить <br />и как начать.
+      <section class="aboutResearch" aria-labelledby="aboutResearchTitle">
+        <h2 class="aboutResearchTitle" id="aboutResearchTitle">
+          <img src="../images/about-title-interesting.svg" alt="И что самое интересное…" />
+        </h2>
+        <div class="aboutStats">
+          <div class="aboutStat aboutStat1">
+            <div class="aboutStatScene aboutStatScene62" role="img" aria-label="62%" tabindex="0">
+              <img class="aboutStatStar aboutStatStar1" src="../images/about-stars-stat-left.svg" alt="" />
+              <img class="aboutStatStar aboutStatStar2" src="../images/about-stars-stat-right.svg" alt="" />
+              <div class="aboutPercentScale">
+                <div class="aboutPercent aboutPercent62"><span>62%</span></div>
+              </div>
+            </div>
+            <h3>Считают что...</h3>
+            <p>
+              НЕДОСТАТОЧНО готовы<br />
+              к первым собеседованиям<br />
+              и пробам на работу
             </p>
           </div>
-          <div class="problem problem2">
-            <p class="problemNum">02</p>
-            <p class="problemTitle">Чёрный ящик найма</p>
-            <p class="problemText">
-              Неясно, что на самом деле оценивают <br />в тестовом, о чем думают HR и нужно <br />ли портфолио на собеседовании?
-            </p>
+          <div class="aboutStat aboutStat2">
+            <div class="aboutStatScene aboutStatScene75" role="img" aria-label="75%" tabindex="0">
+              <img class="aboutStatStar aboutStatStar1" src="../images/about-stars-stat-left.svg" alt="" />
+              <img class="aboutStatStar aboutStatStar2" src="../images/about-stars-stat-right.svg" alt="" />
+              <div class="aboutPercentScale">
+                <img class="aboutPercent aboutPercent75" src="../images/about-percent-75.png" alt="" />
+              </div>
+            </div>
+            <h3>Подростков...</h3>
+            <p>с 18 лет активно<br />пытаются искать работу</p>
           </div>
-          <div class="problem problem3">
-            <p class="problemNum">03</p>
-            <p class="problemTitle">Страх отказов</p>
-            <p class="problemText">
-              Первые «нет» выбивают из колеи, <br />и кажется, что проблема в тебе, <br />а не в процессе.
-            </p>
+          <div class="aboutStat aboutStat3">
+            <div class="aboutStatScene aboutStatScene30" role="img" aria-label="30%" tabindex="0">
+              <img class="aboutStatStar aboutStatStar1" src="../images/about-stars-stat-left.svg" alt="" />
+              <img class="aboutStatStar aboutStatStar2" src="../images/about-stars-stat-right.svg" alt="" />
+              <div class="aboutPercentScale">
+                <img class="aboutPercent aboutPercent30" src="../images/about-percent-30.svg" alt="" />
+              </div>
+            </div>
+            <h3>Чувствуют...</h3>
+            <p>Страх перед поиском,<br />собеседованиями и тестами</p>
           </div>
         </div>
+      </section>
+
+      <section class="aboutPromise" aria-label="Что мы предлагаем">
+        <img class="aboutPromiseSmile" src="../images/about-emoji-smile.svg" alt="" />
+        <div class="aboutPromiseWave" aria-hidden="true"></div>
+        <img class="aboutPromiseSticker" src="../images/about-sticker-good.svg" alt="ну короче всё гуд!!" />
+        <p class="aboutPromiseText1">
+          Мы предоставим доступ<br />
+          к интервью с крутыми ребятами<br />
+          из найма бигтех- и финтех-мира
+        </p>
+        <p class="aboutPromiseText2">
+          …и развеем очень много мифов<br />
+          и споров о том, как презентоваться
+        </p>
+        <p class="aboutPromiseText3">
+          даже если очень боишься<br />
+          и не уверен и ещё чото!!!
+        </p>
+      </section>
+
+      <section class="aboutAnswers" aria-labelledby="aboutAnswersTitle">
+        <img class="aboutAnswersHeart" src="../images/about-emoji-heart.svg" alt="" />
+        <h2 class="aboutAnswersTitle" id="aboutAnswersTitle">
+          <img src="../images/about-title-answers.svg" alt="Мы поможем найти ответы" />
+        </h2>
+        <img class="aboutAnswerStar1" src="../images/about-star-answer-blue.svg" alt="" />
+        <img class="aboutAnswerStar2" src="../images/about-star-answer-orange.svg" alt="" />
+        <p class="aboutBubble aboutAnswer1">очень много дизайнеров!!<br />Я никому НЕ НУЖЕН</p>
+        <p class="aboutBubble aboutBubbleFill aboutAnswer2">не знаю, что<br />и сказать...</p>
+        <p class="aboutBubble aboutAnswer3">да нет, всё надоело<br />даже стараться не буду</p>
+        <p class="aboutBubble aboutBubbleFill aboutAnswer4">ничего, better<br />luck next time)</p>
+        <p class="aboutBubble aboutAnswer5">ну я кинул<br />тестовое, хз ваще</p>
+        <p class="aboutBubble aboutAnswer6">Бро, я реально<br />НЕ ЗНАЮ что делать</p>
+      </section>
+    </main>
+
+    <footer class="footer footer_background">
+      <nav class="footer_menu" aria-label="Меню в подвале">
+        <a class="footer_menu_menu_item" href="./about.html" aria-current="page">о проекте</a>
+        <details class="footer_menu_column">
+          <summary>путь джуна</summary>
+          <ul class="footer_menu_column_submenu">
+            <li><a href="./interview.html">статьи</a></li>
+            <li>словарь</li>
+            <li>поддержка</li>
+          </ul>
+        </details>
+        <span class="footer_menu_menu_item">архив тестовых</span>
+        <span class="footer_menu_menu_item">поддержка</span>
+      </nav>
+      <a class="logo_wordmark_jungli aboutFooterHome" href="../index.html" aria-label="Джунгли — главная">
+        <span class="wordmark_letter" aria-hidden="true"><span>Д</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Ж</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>У</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Н</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Г</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Л</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>И</span></span>
+      </a>
+      <div class="socials">
+        <img src="../images/Telegram.svg" width="50" height="50" alt="Telegram" />
+        <img src="../images/VK.svg" width="50" height="50" alt="ВКонтакте" />
       </div>
-
-      <div class="aboutBlock">
-        <h3 class="aboutHeading"><span class="aboutNum">03</span>Для кого проект</h3>
-        <div class="audience">
-          <div class="forYou">
-            <p class="audienceTitle">Для тебя, если ты</p>
-            <ul class="checkList">
-              <li>Студент или выпускник и хочешь РАБОТАТЬ</li>
-              <li>Джун и хочешь сменить направление</li>
-              <li>ОЧЕЕЕНЬ боишься тестовых заданий и собеседований</li>
-              <li>Получаешь отказы и не понимаешь, что идёт не так</li>
-            </ul>
-          </div>
-          <div class="youGet">
-            <p class="audienceTitle">Что ты получишь</p>
-            <ul class="checkList">
-              <li>Реальные тестовые задания</li>
-              <li>Инсайды из интервью с HR разных компаний</li>
-              <li>Поддержку, когда уже совсем тяжело</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="aboutBlock">
-        <h3 class="aboutHeading"><span class="aboutNum">04</span>А что мы вообще делаем для этого???</h3>
-        <div class="doList">
-          <div class="doItem">
-            <button class="doTitle" type="button">Говорим с HR</button>
-            <div class="doBody">
-              <p class="doText">Берём интервью у рекрутеров и нанимающих менеджеров: что они ищут в джунах и что отталкивает.</p>
-            </div>
-          </div>
-          <div class="doItem">
-            <button class="doTitle" type="button">Мы собираем тестовые</button>
-            <div class="doBody">
-              <p class="doText">Копим реальные тестовые задания и решения, которыми делятся компании и кандидаты.</p>
-            </div>
-          </div>
-          <div class="doItem">
-            <button class="doTitle" type="button">Мы разбираем</button>
-            <div class="doBody">
-              <p class="doText">Объясняем, что оценивают в каждом задании и где чаще всего ошибаются.</p>
-            </div>
-          </div>
-          <div class="doItem">
-            <button class="doTitle" type="button">Мы поддерживаем</button>
-            <div class="doBody">
-              <p class="doText">Пишем о тревоге, страхе ошибок и о том, как пережить отказ и продолжить.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="aboutBlock">
-        <h3 class="aboutHeading">Знай их в лицо</h3>
-        <div class="team">
-          <div class="member member1">
-            <p class="memberRole">Аналитик и соцсети</p>
-            <p class="memberName">Диана Спиридонова</p>
-            <div class="memberFigureBox">
-              <div class="memberFigure"></div>
-            </div>
-          </div>
-          <div class="member member2">
-            <p class="memberRole">Дизайнер</p>
-            <p class="memberName">Нино Чехерия</p>
-            <div class="memberFigureBox">
-              <div class="memberFigure"></div>
-            </div>
-          </div>
-          <div class="member member3">
-            <p class="memberRole">Разработчик</p>
-            <p class="memberName">Света Сафронова</p>
-            <div class="memberFigureBox">
-              <div class="memberFigure"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section5">
-      <p class="title5">Станьте частью РЕ:КЕЙС</p>
-      <p class="text5">
-        Ваша история, когда-то сохранившееся тестовое, <br />
-        старое решение решения кейса — мы ждём!
-      </p>
-      <p class="button5">Скоро</p>
-    </section>
-
-    <section class="section6">
-      <p class="title6">
-        Знай сейчас то, <br />
-        что будет в <span class="pink">будущем!</span>
-      </p>
-      <p class="text6">Не пропусти главное с командой РЕ:КЕЙС</p>
-
-      <form class="form" id="subscribeForm">
-        <input
-          class="formEmail"
-          type="email"
-          name="email"
-          placeholder="Твоя почта"
-          required
-          data-fs-field
-        />
-        <button class="formButton" type="submit" data-fs-submit-btn>Подписаться</button>
-      </form>
-      <p class="formMessage" data-fs-success>Спасибо! Теперь ты стал частью РЕ:КЕЙСА</p>
-      <p class="formMessage" data-fs-error>Что-то пошло не так, попробуй ещё раз</p>
-    </section>
-    <script>
-      window.formspree =
-        window.formspree ||
-        function () {
-          (formspree.q = formspree.q || []).push(arguments)
-        }
-      formspree('initForm', {
-        formElement: '#subscribeForm',
-        formId: 'xeaaeebz'
-      })
-    </script>
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+    </footer>
+    <script type="module" src="../javascripts/about.js"></script>
+    <script type="module" src="../javascripts/footer.js"></script>
   </body>
 </html>

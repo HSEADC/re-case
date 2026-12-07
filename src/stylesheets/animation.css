@@ -1,18 +1,3 @@
-/* курсор */
-.cursor {
-  animation: blink 0.8s steps(1) infinite;
-}
-
-.typing .cursor {
-  animation: none;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
 /* компьютер в шапке  */
 .computer {
   animation: levitate 4s ease-in-out infinite;
@@ -103,20 +88,8 @@
   }
 }
 
-/* розовые звёздочки */
-.stars {
-  animation: levitate 4s ease-in-out infinite;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .computer,
-  .stars,
   .bubble {
     animation: none;
   }
@@ -124,4 +97,178 @@
   .bubble {
     opacity: 1;
   }
+}
+
+/* карусель карточек «Джунгли» */
+@media (prefers-reduced-motion: no-preference) {
+  .junior_path_stages {
+    --card-step: 2.5s;
+    --card-cycle: calc(5 * var(--card-step));
+  }
+
+  .jungli_stage {
+    --card-delay: calc(var(--card-offset) * var(--card-step));
+    animation: jungliCardMove var(--card-cycle) ease-in-out var(--card-delay) infinite;
+  }
+
+  .stage_active_background {
+    animation: jungliCardReveal var(--card-cycle) ease-in-out var(--card-delay) infinite;
+  }
+
+  .stage_active_text {
+    animation: jungliCardScale var(--card-cycle) ease-in-out var(--card-delay) infinite;
+  }
+
+  .stage_active_text p {
+    animation: jungliCardColor var(--card-cycle) step-end var(--card-delay) infinite;
+  }
+
+  .junior_path_stages:focus-visible .jungli_stage,
+  .junior_path_stages:focus-visible .stage_active_background,
+  .junior_path_stages:focus-visible .stage_active_text,
+  .junior_path_stages:focus-visible .stage_active_text p {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes jungliCardMove {
+  0%, 16%, 100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  20%, 36% {
+    opacity: 1;
+    transform: translateX(-49.45rem) scale(0.786);
+  }
+  40%, 56% {
+    opacity: 0;
+    transform: translateX(-79rem) scale(0.7);
+  }
+  57%, 76% {
+    opacity: 0;
+    transform: translateX(79rem) scale(0.7);
+  }
+  80%, 96% {
+    opacity: 1;
+    transform: translateX(52.45rem) scale(0.786);
+  }
+}
+
+@keyframes jungliCardReveal {
+  0%, 16%, 100% {
+    opacity: 1;
+  }
+  20%, 96% {
+    opacity: 0;
+  }
+}
+
+@keyframes jungliCardScale {
+  0%, 16%, 100% {
+    transform: scale(1);
+  }
+  20%, 96% {
+    transform: scale(0.78);
+  }
+}
+
+@keyframes jungliCardColor {
+  0%, 98%, 100% {
+    color: var(--card-text, #fff);
+  }
+  18% {
+    color: #f869c0;
+  }
+}
+
+/* ряды карточек «О проекте» */
+@media (prefers-reduced-motion: no-preference) {
+  .aboutReasonRow.ready .aboutReasonTrack {
+    animation: aboutReasonSlide var(--reason-duration) linear infinite;
+    animation-direction: var(--reason-direction, normal);
+    animation-play-state: paused;
+  }
+
+  .aboutReasonRow.inView:not(:focus-visible) .aboutReasonTrack {
+    animation-play-state: running;
+  }
+}
+
+@keyframes aboutReasonSlide {
+  from { transform: translateX(var(--reason-start)); }
+  to { transform: translateX(calc(var(--reason-start) - 50%)); }
+}
+
+/* звёзды и проценты */
+.aboutStatScene:is(:hover, :focus-visible) .aboutStatStar {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aboutPercentScale {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .aboutStatStar {
+    transform: scale(0.18) rotate(var(--start-angle));
+    transition: transform 0.52s cubic-bezier(0.22, 0.8, 0.3, 1.12), opacity 0.3s ease;
+  }
+
+  .aboutStatScene:is(:hover, :focus-visible) .aboutPercentScale {
+    transform: scale(1.1);
+  }
+
+  .aboutStatScene:is(:hover, :focus-visible) .aboutStatStar {
+    transform: scale(1) rotate(0);
+  }
+
+  .aboutStatScene:is(:hover, :focus-visible) .aboutPercent {
+    animation: aboutPercentSway 2.4s ease-in-out 0.15s infinite;
+  }
+}
+
+@keyframes aboutPercentSway {
+  0%, 50%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.8deg); }
+  75% { transform: rotate(2.8deg); }
+}
+
+/* подпункты в подвале */
+@media (prefers-reduced-motion: no-preference) {
+  .footer_menu_column[open] .footer_menu_column_submenu > li {
+    animation: jungliFooterSubmenuReveal 0.26s ease-out var(--submenu-delay, 0s) both;
+  }
+
+  .footer_menu_column_submenu > li:nth-child(2) {
+    --submenu-delay: 0.075s;
+  }
+
+  .footer_menu_column_submenu > li:nth-child(3) {
+    --submenu-delay: 0.15s;
+  }
+}
+
+@keyframes jungliFooterSubmenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.65rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* буквы в подвале */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wordmark_letter:hover > span {
+    animation: jungliFooterLetterJump 0.48s ease-out;
+  }
+}
+
+@keyframes jungliFooterLetterJump {
+  0%, 66%, 100% { transform: translateY(0); }
+  36% { transform: translateY(-1.06rem); }
+  83% { transform: translateY(-0.2rem); }
 }

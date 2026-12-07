@@ -1,32 +1,20 @@
-var doItems = document.querySelectorAll('.doItem')
+var reasonRows = document.querySelectorAll('.aboutReasonRow')
+var contactsCard = document.querySelector('.aboutReasonContacts')
+var repeat = document.querySelector('.aboutReasonRepeat')
 
-doItems.forEach(function (item) {
-  item.querySelector('.doTitle').addEventListener('click', function () {
-    var isOpen = item.classList.contains('open')
+repeat.append(contactsCard.cloneNode(true))
 
-    doItems.forEach(function (other) {
-      other.classList.remove('open')
-    })
-
-    if (!isOpen) {
-      item.classList.add('open')
-    }
+var reasonObserver = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    entry.target.classList.toggle('inView', entry.isIntersecting)
   })
-})
+}, { rootMargin: '100px 0px' })
 
-var members = document.querySelectorAll('.member')
-
-var observer = new IntersectionObserver(
-  function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show')
-      }
-    })
-  },
-  { threshold: 0.6 }
-)
-
-members.forEach(function (member) {
-  observer.observe(member)
+reasonRows.forEach(function (row) {
+  var track = row.querySelector('.aboutReasonTrack')
+  var copy = track.firstElementChild.cloneNode(true)
+  copy.setAttribute('aria-hidden', 'true')
+  track.append(copy)
+  row.classList.add('ready')
+  reasonObserver.observe(row)
 })
