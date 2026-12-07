@@ -1,7 +1,6 @@
 var footerPath = document.querySelector('.footer_menu_column')
 var footerButton = footerPath.querySelector('summary')
 var footerSubmenu = footerPath.querySelector('.footer_menu_column_submenu')
-var footerPinned = false
 
 footerPath.addEventListener('pointerenter', function (event) {
   if (event.pointerType !== 'mouse') return
@@ -16,19 +15,18 @@ footerPath.addEventListener('pointerenter', function (event) {
 })
 
 footerPath.addEventListener('pointerleave', function (event) {
-  if (event.pointerType === 'mouse' && !footerPinned && !footerSubmenu.contains(document.activeElement)) {
+  if (event.pointerType === 'mouse' && !footerPath.hasAttribute('data-pinned') && !footerSubmenu.contains(document.activeElement)) {
     footerPath.open = false
   }
 })
 
 footerPath.addEventListener('focusout', function (event) {
-  if (!footerPinned && !footerPath.matches(':hover') && !footerPath.contains(event.relatedTarget)) {
+  if (!footerPath.hasAttribute('data-pinned') && !footerPath.matches(':hover') && !footerPath.contains(event.relatedTarget)) {
     footerPath.open = false
   }
 })
 
 footerButton.addEventListener('click', function (event) {
   event.preventDefault()
-  footerPinned = !footerPinned
-  footerPath.open = footerPinned
+  footerPath.open = footerPath.toggleAttribute('data-pinned')
 })

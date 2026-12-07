@@ -15,7 +15,8 @@ export default defineConfig(({ command, isPreview }) => ({
       input: {
         main: path.resolve(root, 'index.html'),
         about: path.resolve(root, 'pages/about.html'),
-        interview: path.resolve(root, 'pages/interview.html')
+        interview: path.resolve(root, 'pages/interview.html'),
+        styleguide: path.resolve(root, 'pages/styleguide.html')
       }
     }
   },

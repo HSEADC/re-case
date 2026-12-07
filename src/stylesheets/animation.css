@@ -115,6 +115,10 @@
     animation: jungliCardReveal var(--card-cycle) ease-in-out var(--card-delay) infinite;
   }
 
+  .stage_active_background .decor_burst {
+    animation: stageStarSway var(--card-cycle) ease-in-out var(--card-delay) infinite;
+  }
+
   .stage_active_text {
     animation: jungliCardScale var(--card-cycle) ease-in-out var(--card-delay) infinite;
   }
@@ -125,6 +129,7 @@
 
   .junior_path_stages:focus-visible .jungli_stage,
   .junior_path_stages:focus-visible .stage_active_background,
+  .junior_path_stages:focus-visible .decor_burst,
   .junior_path_stages:focus-visible .stage_active_text,
   .junior_path_stages:focus-visible .stage_active_text p {
     animation-play-state: paused;
@@ -161,6 +166,12 @@
   20%, 96% {
     opacity: 0;
   }
+}
+
+@keyframes stageStarSway {
+  0%, 16%, 100% { transform: none; }
+  4%, 12% { transform: translate(var(--star-shift), -0.5rem) rotate(var(--star-tilt)); }
+  8% { transform: translate(calc(-0.4 * var(--star-shift)), 0.4rem) rotate(calc(-0.4 * var(--star-tilt))); }
 }
 
 @keyframes jungliCardScale {
@@ -233,8 +244,20 @@
   75% { transform: rotate(2.8deg); }
 }
 
-/* подпункты в подвале */
+/* меню в подвале */
+@media (hover: hover) {
+  .footer_menu :is(.footer_menu_menu_item, summary):hover,
+  .footer_menu_column_submenu > li > *:hover {
+    opacity: 0.8;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .footer_menu :is(.footer_menu_menu_item, summary),
+  .footer_menu_column_submenu > li > * {
+    transition: opacity 0.18s ease-out;
+  }
+
   .footer_menu_column[open] .footer_menu_column_submenu > li {
     animation: jungliFooterSubmenuReveal 0.26s ease-out var(--submenu-delay, 0s) both;
   }
@@ -263,12 +286,12 @@
 /* буквы в подвале */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .wordmark_letter:hover > span {
-    animation: jungliFooterLetterJump 0.48s ease-out;
+    animation: jungliFooterLetterJump 0.54s ease-out;
   }
 }
 
 @keyframes jungliFooterLetterJump {
   0%, 66%, 100% { transform: translateY(0); }
-  36% { transform: translateY(-1.06rem); }
-  83% { transform: translateY(-0.2rem); }
+  36% { transform: translateY(-1.8rem); }
+  83% { transform: translateY(-0.5rem); }
 }

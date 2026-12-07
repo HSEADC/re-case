@@ -301,14 +301,29 @@ html.jungli {
   pointer-events: none;
 }
 
-.stage_active_background::before {
-  content: '';
+.stage_active_background .decor_burst {
   position: absolute;
-  top: -3.3rem;
-  left: -15.7rem;
-  width: 70.8rem;
-  height: 49.8rem;
-  background: var(--card-background) center / 100% 100% no-repeat;
+  background: center / 100% 100% no-repeat;
+}
+
+.stage_active_background .decor_burst_left {
+  --star-shift: -0.75rem;
+  --star-tilt: -4deg;
+  top: -0.434rem;
+  left: -12.559rem;
+  width: 25.348rem;
+  height: 24.931rem;
+  background-image: var(--card-star-left, url(../images/stage-star-left.png));
+}
+
+.stage_active_background .decor_burst_right {
+  --star-shift: 0.75rem;
+  --star-tilt: 4deg;
+  top: 7.689rem;
+  left: 16.643rem;
+  width: 35.286rem;
+  height: 34.706rem;
+  background-image: var(--card-star-right);
 }
 
 .stage_active_background::after {
@@ -316,6 +331,7 @@ html.jungli {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  background: var(--card-color);
   box-shadow: inset 0 0 1.2rem 0.36rem var(--card-rim), inset 0 0 2.2rem var(--card-glow);
 }
 
@@ -339,35 +355,41 @@ html.jungli {
 }
 
 .stage_underbrush {
-  --card-background: url(../images/ramka1.svg);
+  --card-color: #ac91e3;
+  --card-star-right: url(../images/stage-star-right-1.png);
   --card-rim: #ffb8e4;
   --card-glow: #fb7dcc;
   --card-offset: 0;
 }
 
 .stage_crossroads {
-  --card-background: url(../images/ramka2.svg);
+  --card-color: #3ad7ff;
+  --card-star-right: url(../images/stage-star-right-2.png);
   --card-rim: #ffedff;
   --card-glow: #b8edff;
   --card-offset: -4;
 }
 
 .stage_packaging {
-  --card-background: url(../images/ramka3.svg);
+  --card-color: #f869c0;
+  --card-star-right: url(../images/stage-star-right-3.png);
   --card-rim: #ff9bda;
   --card-glow: #ff86ca;
   --card-offset: -3;
 }
 
 .stage_first_outreach {
-  --card-background: url(../images/ramka4.svg);
+  --card-color: #ff963a;
+  --card-star-left: url(../images/stage-star-left-blue.png);
+  --card-star-right: url(../images/stage-star-right-4.png);
   --card-rim: #ffc156;
   --card-glow: #ffb04e;
   --card-offset: -2;
 }
 
 .stage_whats_next {
-  --card-background: url(../images/ramka5.svg);
+  --card-color: #fff968;
+  --card-star-right: url(../images/stage-star-right-5.png);
   --card-rim: #fffdb7;
   --card-glow: #fff982;
   --card-offset: -1;
@@ -474,25 +496,40 @@ html.jungli {
 }
 
 .footer_background {
-  background: url(../images/Footer.svg) -20.5rem -18.1rem / 215rem 81rem no-repeat;
+  background: url(../images/Footer.svg) -20.45rem -18.1rem / 215rem 81rem no-repeat;
 }
 
 .footer_menu {
-  display: flex;
+  display: grid;
+  grid-template-columns: 13.4rem 15.7rem 21.6rem 15.5rem;
   justify-content: space-between;
   align-items: flex-start;
   width: 96.8rem;
   margin: 0 auto;
-  padding-top: 7.6rem;
+  padding-top: 7.5rem;
   text-align: center;
-  font-size: 2.8rem;
+  font-size: 2.763rem;
   font-weight: 700;
-  line-height: 3.4rem;
+  line-height: normal;
+  letter-spacing: -0.02em;
+}
+
+.home_desktop_1512 .footer_menu {
+  display: flex;
+}
+
+.footer_menu > .footer_menu_menu_item {
+  text-align: left;
 }
 
 .footer_menu a {
   color: inherit;
   text-decoration: none;
+}
+
+.footer_menu_column {
+  flex: none;
+  width: 15.7rem;
 }
 
 .footer_menu_column summary {
@@ -504,19 +541,23 @@ html.jungli {
   display: none;
 }
 
+.footer_menu_column_submenu > li > * {
+  display: block;
+}
+
 .footer_menu_column_submenu {
   display: grid;
-  gap: 0.6rem;
-  padding-top: 1.4rem;
-  color: #fff9;
-  font-size: 2.35rem;
-  line-height: 3rem;
+  gap: 0.7rem;
+  padding-top: 1.6rem;
+  color: rgb(255 255 255 / 0.5);
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
 }
 
 :where(.footer) .logo_wordmark_jungli {
   position: absolute;
   left: 23.5rem;
-  bottom: 1.7rem;
+  bottom: 1.3rem;
   display: flex;
   justify-content: space-between;
   width: 105.8rem;
@@ -526,7 +567,7 @@ html.jungli {
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  transform: scaleY(1.13);
+  transform: scaleY(1.22);
 }
 
 .wordmark_label {
