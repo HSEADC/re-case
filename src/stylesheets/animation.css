@@ -99,6 +99,28 @@
   }
 }
 
+/* сообщения на главной */
+@media (prefers-reduced-motion: no-preference) {
+  .wrapper_hero_stickers,
+  .hero_sticker_right,
+  .banner_sticker_message {
+    --float-x: 1.2rem;
+    --float-y: -1.6rem;
+    animation: stickerFloat 5.2s ease-in-out infinite;
+  }
+
+  .hero_sticker_right {
+    --float-x: -1.2rem;
+    animation-duration: 6s;
+    animation-delay: -2.35s;
+  }
+
+  .banner_sticker_message {
+    animation-duration: 5.6s;
+    animation-delay: -3.4s;
+  }
+}
+
 /* карусель карточек «Джунгли» */
 @media (prefers-reduced-motion: no-preference) {
   .junior_path_stages {
@@ -203,6 +225,14 @@
   .aboutReasonRow.inView:not(:focus-visible) .aboutReasonTrack {
     animation-play-state: running;
   }
+
+  .aboutReasonRow3.inView:has(.aboutReasonFace:hover) .aboutReasonTrack {
+    animation-play-state: paused;
+  }
+
+  .aboutReasonMood > .aboutBubble {
+    transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
+  }
 }
 
 @keyframes aboutReasonSlide {
@@ -242,6 +272,60 @@
   0%, 50%, 100% { transform: rotate(0); }
   25% { transform: rotate(-2.8deg); }
   75% { transform: rotate(2.8deg); }
+}
+
+/* облако, сообщения и звёзды «О проекте» */
+@media (prefers-reduced-motion: no-preference) {
+  .aboutPromiseWave::before {
+    transform: translateY(var(--wave-offset, 0px));
+  }
+
+  .aboutAnswers .aboutBubble {
+    animation: stickerFloat 5.2s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  .aboutAnswers .aboutAnswer2,
+  .aboutAnswers .aboutAnswer5 {
+    --float-x: -0.6rem;
+    animation-duration: 6s;
+    animation-delay: -2s;
+  }
+
+  .aboutAnswers .aboutAnswer3,
+  .aboutAnswers .aboutAnswer6 {
+    animation-duration: 6.8s;
+    animation-delay: -4s;
+  }
+
+  .aboutAnswers .aboutAnswer4 {
+    --float-x: -0.6rem;
+    animation-delay: -2.6s;
+  }
+
+  .aboutAnswerStar1,
+  .aboutAnswerStar2 {
+    animation: aboutAnswerStarRock 5.4s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  .aboutAnswerStar2 {
+    animation-delay: -2.7s;
+  }
+
+  .aboutAnswers.inView :is(.aboutBubble, .aboutAnswerStar1, .aboutAnswerStar2) {
+    animation-play-state: running;
+  }
+}
+
+@keyframes stickerFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: var(--float-x, 0.6rem) var(--float-y, -0.9rem); }
+}
+
+@keyframes aboutAnswerStarRock {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
 }
 
 /* меню в подвале */

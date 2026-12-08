@@ -283,6 +283,18 @@
   color: #fff;
 }
 
+.aboutReasonMood > .aboutBubble {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aboutReasonFace:hover + .aboutBubble,
+.aboutReasonRow3:focus-visible .aboutReasonMood > .aboutBubble {
+  visibility: visible;
+  opacity: 1;
+}
+
 .aboutReasonTired,
 .aboutReasonAngry {
   top: -2.2rem;
@@ -437,11 +449,17 @@
   --wave-mask: radial-gradient(ellipse 109rem 20.6rem at 75.6rem 113rem, transparent 98%, #000 139%);
   position: absolute;
   inset: 0;
+  -webkit-mask-image: var(--wave-mask);
+  mask-image: var(--wave-mask);
+}
+
+.aboutPromiseWave::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -15rem;
   background:
     url(../images/about-vine-round.svg) -20.8rem 27.5rem / 129.4rem auto no-repeat,
     url(../images/about-wave.svg) center top / 100% auto no-repeat;
-  -webkit-mask-image: var(--wave-mask);
-  mask-image: var(--wave-mask);
 }
 
 .aboutPromiseSmile {

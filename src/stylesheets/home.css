@@ -230,9 +230,7 @@ html.jungli {
 }
 
 .banner_stickers {
-  --stickers-mask:
-    radial-gradient(ellipse 6.25rem 6.15rem at 7.15rem 6.95rem, #000 92%, transparent 100%),
-    linear-gradient(90deg, transparent 17rem, #000 18rem);
+  --stickers-mask: radial-gradient(ellipse 6.25rem 6.15rem at 7.15rem 6.95rem, #000 92%, transparent 100%);
   position: absolute;
   top: 0;
   left: 5.1rem;
@@ -240,6 +238,16 @@ html.jungli {
   height: auto;
   -webkit-mask-image: var(--stickers-mask);
   mask-image: var(--stickers-mask);
+  pointer-events: none;
+}
+
+.banner_sticker_message {
+  position: absolute;
+  top: 26rem;
+  left: 111.3rem;
+  width: 32rem;
+  height: 11.2rem;
+  background: url(../images/banner_stikers.svg) right bottom / 138.2rem 37.2rem no-repeat;
   pointer-events: none;
 }
 
@@ -424,6 +432,15 @@ html.jungli {
   position: relative;
   height: 57.1rem;
   text-align: center;
+}
+
+.cta_subscribe .emoji {
+  position: absolute;
+  top: 7.5rem;
+  left: 70.2rem;
+  width: 8.7rem;
+  height: auto;
+  filter: drop-shadow(-0.15rem 0 0.13rem #67daff) drop-shadow(0.16rem 0 0.14rem #f69fe0);
 }
 
 .cta_subscribe_text {
