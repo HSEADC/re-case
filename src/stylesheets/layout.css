@@ -1,3 +1,16 @@
+:root {
+  --pink: #F869C0;
+  --orange: #FF963A;
+  --cyan: #3AD7FF;
+  --blue: #48CDFD;
+  --sky: #73B2F8;
+  --periwinkle: #9C9CEA;
+  --lilac: #AC91E3;
+  --violet: #6653B4;
+  --yellow: #FFE545;
+  --white: #FFFFFF;
+}
+
 /* общее */
 * {
   box-sizing: border-box;
@@ -8,7 +21,32 @@ html {
 }
 
 body {
+  font-family: 'Inter', sans-serif;
   font-size: 1.6rem;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* стикеры с репликами */
+.sticker {
+  position: absolute;
+  padding: 1.15rem;
+  border: 0.24rem solid var(--sticker-color, var(--pink));
+  border-radius: 2rem 2rem 0 2rem;
+  background-color: var(--white);
+  color: var(--sticker-color, var(--pink));
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.sticker_filled {
+  border-radius: 2rem 2rem 2rem 0;
+  background-color: var(--sticker-color, var(--pink));
+  color: var(--white);
 }
 
 /* шапка интервью */
@@ -16,7 +54,7 @@ body {
   position: absolute;
   width: 24.4rem;
   height: 5.2rem;
-  background-image: url(../images/logo.svg);
+  background-image: url(../images/logo_mark.svg);
   background-repeat: no-repeat;
   background-size: contain;
   top: 5.5rem;
@@ -24,7 +62,7 @@ body {
   z-index: 3;
 }
 
-.mainMenu {
+.main_menu {
   display: flex;
   align-items: center;
   gap: 7.1rem;
@@ -45,30 +83,29 @@ body {
   display: none;
 }
 
-.mainMenuLink {
+.main_menu_link {
   display: flex;
   align-items: center;
   gap: 0.9rem;
   position: relative;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 2rem;
-  color: #0f1d3a;
+  color: var(--violet);
   text-decoration: none;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   transition: all ease 0.2s;
 }
 
-.mainMenuLink:hover {
-  color: #ec2a7c;
+.main_menu_link:hover {
+  color: var(--pink);
 }
 
-.mainMenuLink:focus {
+.main_menu_link:focus {
   outline: none;
 }
 
-.mainMenuLink::before {
+.main_menu_link::before {
   content: '';
   position: absolute;
   background-repeat: no-repeat;
@@ -81,38 +118,38 @@ body {
   transition: all ease 0.2s;
 }
 
-.mainMenuLink:hover::before,
-.dropdown.open .menuWay::before {
+.main_menu_link:hover::before,
+.dropdown.open .menu_way::before {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
 
-.dropdown:has(.dropdownMenu:hover) .menuWay::before {
+.dropdown:has(.dropdown_menu:hover) .menu_way::before {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.9);
 }
 
-.menuWay::before,
-.menuInterview::before {
+.menu_way::before,
+.menu_interview::before {
   width: 15.8rem;
   height: 6.7rem;
   background-image: url(../images/Union1.svg);
 }
-.menuAbout::before {
+.menu_about::before {
   width: 12.9rem;
   height: 7.6rem;
   background-image: url(../images/Union4.svg);
 }
 
-.mainMenuLink.active {
-  color: #ec2a7c;
+.main_menu_link.active {
+  color: var(--pink);
 }
 
-.mainMenuLink.active::before {
+.main_menu_link.active::before {
   display: none;
 }
 
-.dropdownToggle.active::after {
+.dropdown_toggle.active::after {
   background-image: url(../images/galochka2.svg);
 }
 
@@ -120,19 +157,19 @@ body {
   position: relative;
 }
 
-.dropdownToggle {
+.dropdown_toggle {
   padding: 0;
   border: none;
   background-color: transparent;
   cursor: pointer;
 }
 
-.dropdown:hover .dropdownToggle,
-.dropdown.open .dropdownToggle {
-  color: #ec2a7c;
+.dropdown:hover .dropdown_toggle,
+.dropdown.open .dropdown_toggle {
+  color: var(--pink);
 }
 
-.dropdownToggle::after {
+.dropdown_toggle::after {
   content: '';
   width: 2.7rem;
   height: 1.6rem;
@@ -143,13 +180,13 @@ body {
   transition: all ease 0.2s;
 }
 
-.dropdown:hover .dropdownToggle::after,
-.dropdown.open .dropdownToggle::after {
+.dropdown:hover .dropdown_toggle::after,
+.dropdown.open .dropdown_toggle::after {
   background-image: url(../images/galochka2.svg);
   transform: rotate(0deg);
 }
 
-.dropdownMenu {
+.dropdown_menu {
   position: absolute;
   top: 100%;
   left: 0;
@@ -160,15 +197,15 @@ body {
   transition: all ease 0.2s;
 }
 
-.dropdown:hover .dropdownMenu,
-.dropdown.open .dropdownMenu {
+.dropdown:hover .dropdown_menu,
+.dropdown.open .dropdown_menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
 /* подписка в интервью */
-.section6 {
+.interview_signup {
   position: relative;
   width: 100vw;
   height: 57.5rem;
@@ -178,129 +215,199 @@ body {
   background-position: top;
 }
 
-.title6 {
+.signup_mobile_title {
   position: absolute;
   top: 10.6rem;
   left: 0;
   width: 100vw;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 5.7rem;
   line-height: 1.1;
-  color: #0f1d3a;
+  color: var(--violet);
   text-align: center;
   text-transform: uppercase;
 }
 
-.pink {
-  color: #ec2a7c;
+.text_pink {
+  color: var(--pink);
 }
 
-.text6 {
+.signup_mobile_text {
   position: absolute;
   top: 26rem;
   left: 0;
   width: 100vw;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 2.3rem;
-  color: #0f1d3a;
+  color: var(--violet);
   text-align: center;
 }
 
-.formEmail {
+/* общая форма подписки */
+.subscribe_form {
   position: absolute;
-  top: 33.7rem;
-  left: 51.6rem;
-  width: 42rem;
-  height: 7.3rem;
-  padding: 0 2rem 0 5.8rem;
-  border: 0.3rem solid #0f1d3a;
-  border-radius: 0;
-  outline: none;
-  background-color: #ffffff;
-  background-image: url(../images/mail.svg);
-  background-repeat: no-repeat;
-  background-size: 3.1rem 2.1rem;
-  background-position: 1.9rem 2.3rem;
-  font-family: 'Onest';
-  font-weight: 400;
-  font-size: 1.8rem;
-  color: #0f1d3a;
-  transition: all ease 0.2s;
-}
-
-.formEmail::placeholder {
-  color: #4a5370;
-}
-
-.formEmail:focus {
-  border-color: #ec2a7c;
-}
-
-.formButton {
+  top: 33.9rem;
+  left: 49.1rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 32.4rem;
-  left: 93.9rem;
-  width: 27.1rem;
-  height: 11.1rem;
-  padding: 1.5rem 4.3rem 2.6rem 1.3rem;
-  border: none;
+  gap: 1.2rem;
+}
+
+.input_email_field {
+  width: 41rem;
+  height: 5.5rem;
+  padding: 0 1.6rem;
+  border: 0.3rem solid var(--blue);
+  border-radius: 1.8rem;
+  background-color: color-mix(in srgb, var(--blue) 8%, var(--white));
+  color: var(--violet);
+  font: inherit;
+  font-size: 2.4rem;
+}
+
+.input_email_field::placeholder {
+  color: color-mix(in srgb, var(--blue) 60%, var(--white));
+}
+
+.button_send {
+  width: 10.1rem;
+  height: 5.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1.8rem;
   background-color: transparent;
-  background-image: url(../images/btform.svg);
+  background-image: url(../images/knopka.svg);
   background-repeat: no-repeat;
+  background-position: center;
   background-size: 100% 100%;
-  font-family: 'Ermilov';
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: 0.2rem;
-  color: #ffffff;
+  color: var(--violet);
   cursor: pointer;
-  transition: all ease 0.2s;
 }
 
-.formButton:hover {
-  background-image: url(../images/btformhov.svg);
+.button_send:disabled {
+  cursor: wait;
 }
 
-.formMessage {
+.subscribe_form_message {
   display: none;
   position: absolute;
-  top: 42.2rem;
-  left: 51.6rem;
-  font-family: 'Onest';
-  font-weight: 700;
-  font-size: 1.8rem;
-  color: #ec2a7c;
+  top: 6.6rem;
+  left: 0;
+  color: var(--pink);
+  font-size: 1.6rem;
   text-align: left;
 }
 
-.section6 .formMessage[data-fs-active] {
+.subscribe_form_message[data-fs-active] {
   display: block;
-  color: #ec2a7c;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: none;
+}
+
+.subscribe_form :is(input, button):focus {
+  outline: none;
+}
+
+.subscribe_form :is(input, button):focus-visible {
+  outline: 0.2rem solid var(--violet);
+  outline-offset: 0.3rem;
+}
+
+.input_email_field:autofill {
+  -webkit-text-fill-color: var(--violet);
+}
+
+/* прежняя форма интервью на телефоне и планшете */
+@media (max-width: 1199px) {
+  .interview_subscribe .subscribe_form {
+    position: static;
+    display: block;
+  }
+
+  .form_email {
+    position: absolute;
+    top: 33.7rem;
+    left: 51.6rem;
+    width: 42rem;
+    height: 7.3rem;
+    padding: 0 2rem 0 5.8rem;
+    border: 0.3rem solid var(--violet);
+    border-radius: 0;
+    outline: none;
+    background-color: var(--white);
+    background-image: url(../images/mail.svg);
+    background-repeat: no-repeat;
+    background-size: 3.1rem 2.1rem;
+    background-position: 1.9rem 2.3rem;
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: var(--violet);
+    transition: all ease 0.2s;
+  }
+
+  .form_email::placeholder {
+    color: var(--violet);
+  }
+
+  .form_email:focus {
+    border-color: var(--pink);
+  }
+
+  .form_button {
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 32.4rem;
+    left: 93.9rem;
+    width: 27.1rem;
+    height: 11.1rem;
+    padding: 1.5rem 4.3rem 2.6rem 1.3rem;
+    border: none;
+    background-color: transparent;
+    background-image: url(../images/btform.svg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 0.2rem;
+    color: var(--white);
+    cursor: pointer;
+    transition: all ease 0.2s;
+  }
+
+  .form_button::after {
+    content: attr(aria-label);
+  }
+
+  .form_button:hover {
+    background-image: url(../images/btformhov.svg);
+  }
+
+  .form_message {
+    display: none;
+    position: absolute;
+    top: 42.2rem;
+    left: 51.6rem;
+    font-weight: 700;
+    font-size: 1.8rem;
+    text-align: left;
+  }
 }
 
 /* СТРАНИЦА ИНТЕРВЬЮ */
-.interviewPage {
-  background-color: #f3f3f5;
+.interview_page {
+  background-color: var(--white);
   background-image: url(../images/pattern.svg);
   background-repeat: repeat;
   background-size: 64rem 64rem;
 }
 
-.interviewPage .section6 {
+.interview_page .interview_signup {
   background-image: none;
 }
 
 /* первый экран */
-.interviewHero {
+.interview_hero {
   position: relative;
   width: 100vw;
   height: 67.4rem;
@@ -335,14 +442,13 @@ body {
   position: absolute;
   top: 21.6rem;
   left: 23.4rem;
-  font-family: 'Onest';
   font-weight: 400;
   font-size: 1.6rem;
   line-height: 2rem;
-  color: #ffffff;
+  color: var(--white);
 }
 
-.heroTags {
+.tags {
   display: flex;
   gap: 1rem;
   position: absolute;
@@ -355,38 +461,36 @@ body {
   background-size: 100% 100%;
 }
 
-.heroTag {
+.chip {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   height: 3.6rem;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 1.4rem;
-  color: #0f1d3a;
+  color: var(--violet);
   white-space: nowrap;
 }
 
-.heroTag:nth-child(1) {
+.chip:nth-child(1) {
   width: 9.2rem;
 }
-.heroTag:nth-child(2) {
+.chip:nth-child(2) {
   width: 10.9rem;
 }
-.heroTag:nth-child(3) {
+.chip:nth-child(3) {
   width: 4.2rem;
 }
 
-.interviewTitle {
+.interview_title {
   position: absolute;
   top: 31.8rem;
   left: 23.4rem;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 7.6rem;
   line-height: 1;
-  color: #ffffff;
+  color: var(--white);
   white-space: nowrap;
 }
 
@@ -404,27 +508,25 @@ body {
   background-size: 100% 100%;
 }
 
-.metaItem {
+.meta_item {
   padding-right: 4rem;
 }
 
-.metaLabel {
-  font-family: 'Ermilov';
+.meta_label {
   font-weight: 700;
   font-size: 1.2rem;
   line-height: 1.6rem;
   letter-spacing: 0.1rem;
-  color: #ec2a7c;
+  color: var(--pink);
   text-transform: uppercase;
 }
 
-.metaText {
+.meta_text {
   margin-top: 1rem;
-  font-family: 'Onest';
   font-weight: 600;
   font-size: 1.6rem;
   line-height: 2.2rem;
-  color: #0f1d3a;
+  color: var(--violet);
 }
 
 .bubble {
@@ -435,35 +537,35 @@ body {
   pointer-events: none;
 }
 
-.bubble1 {
+.bubble_1 {
   top: 50rem;
   left: 118rem;
   width: 6.4rem;
   height: 7.7rem;
   background-image: url(../images/Object1.svg);
 }
-.bubble2 {
+.bubble_2 {
   top: 56rem;
   left: 121rem;
   width: 4.6rem;
   height: 4.7rem;
   background-image: url(../images/Object2.png);
 }
-.bubble3 {
+.bubble_3 {
   top: 54rem;
   left: 150rem;
   width: 7.7rem;
   height: 6.6rem;
   background-image: url(../images/Object3.svg);
 }
-.bubble4 {
+.bubble_4 {
   top: 58rem;
   left: 138rem;
   width: 4.3rem;
   height: 4.2rem;
   background-image: url(../images/Object4.svg);
 }
-.bubble5 {
+.bubble_5 {
   top: 52rem;
   left: 128rem;
   width: 4rem;
@@ -481,7 +583,7 @@ body {
   padding: 8.8rem 14.4rem 12rem;
 }
 
-.questionsMenu {
+.toc {
   position: sticky;
   top: 3rem;
   flex-shrink: 0;
@@ -489,217 +591,170 @@ body {
   height: min(131.4rem, calc(100vh - 6rem));
   padding: 0 2.2rem 2rem 1.7rem;
   overflow-y: auto;
-  background-color: #ffffff;
-  border: 0.3rem solid #0f1d3a;
-  scrollbar-width: thin;
-  scrollbar-color: #ec2a7c transparent;
+  background-color: var(--white);
+  border: 0.3rem solid var(--violet);
 }
 
-.questionsMenu::-webkit-scrollbar {
-  width: 0.4rem;
-}
-.questionsMenu::-webkit-scrollbar-thumb {
-  background-color: #ec2a7c;
-}
-.questionsMenu::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-.questionsTitle {
+.toc_title {
   margin: 2.2rem 0 2rem 0.3rem;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 2.5rem;
   line-height: 1;
-  color: #0f1d3a;
+  color: var(--violet);
   text-transform: uppercase;
 }
 
-.navToggle {
+.toc_toggle {
   display: none;
 }
 
-.questionsList {
+.toc_list {
   display: flex;
   flex-direction: column;
 }
 
-.questionLink {
+.toc_question {
   display: grid;
   grid-template-columns: 3.4rem 1fr;
   padding: 1.4rem 1.3rem;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 1.4rem;
   line-height: 1.7rem;
-  color: #0f1d3a;
+  color: var(--violet);
   text-decoration: none;
   transition: all ease 0.2s;
 }
 
-.questionLink:hover {
-  background-color: rgba(189, 247, 53, 0.4);
+.toc_question:hover {
+  background-color: color-mix(in srgb, var(--yellow) 40%, transparent);
 }
 
-.questionLink.active {
+.toc_question.active {
   font-size: 1.6rem;
   line-height: 2rem;
-  background-color: #bdf735;
+  background-color: var(--yellow);
 }
 
-.questionNum {
-  font-family: 'PixelifySan';
+.toc_number {
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.7rem;
-  color: #ec2a7c;
+  color: var(--pink);
 }
 
 /* вопросы и ответы */
-.answers {
+.interview_article {
   width: 109.6rem;
 }
 
-.qa {
+.question_block {
   display: grid;
   grid-template-columns: 21.4rem 88.2rem;
   margin-bottom: 8.4rem;
   scroll-margin-top: 3rem;
 }
 
-.qa:last-child {
+.question_block:last-child {
   margin-bottom: 0;
 }
 
-.qaLabel {
+.question_block_label {
   padding-top: 0.4rem;
-  font-family: 'Onest';
   font-weight: 700;
   font-size: 2rem;
   line-height: 2.4rem;
-  color: #ec2a7c;
+  color: var(--pink);
 }
 
-.qaQuestion {
+.question_card {
   padding: 2.1rem 3.2rem;
-  background-color: #ffffff;
-  border: 0.3rem solid #0f1d3a;
-  box-shadow: -0.6rem 0.6rem 0 #0f1d3a;
-  font-family: 'Onest';
+  background-color: var(--white);
+  border: 0.3rem solid var(--violet);
+  box-shadow: -0.6rem 0.6rem 0 var(--violet);
   font-weight: 700;
   font-size: 2rem;
   line-height: 3rem;
-  color: #0f1d3a;
+  color: var(--violet);
 }
 
-.qa .qaLabel:nth-of-type(3),
-.qaAnswer {
+.question_block .question_block_label:nth-of-type(3),
+.answer_text {
   margin-top: 2.8rem;
 }
 
-.qaAnswer {
+.answer_text {
   max-width: 83rem;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 2rem;
   line-height: 3.1rem;
-  color: #0f1d3a;
+  color: var(--violet);
 }
 
-.qaAnswer p + p {
+.answer_text p + p {
   margin-top: 3.1rem;
 }
 
-.qaResult {
+.question_result {
   grid-column: 1 / -1;
   min-height: 13.7rem;
   margin-top: 2rem;
   padding: 2.5rem 3rem;
-  background-color: #bdf735;
-  border: 0.3rem solid #0f1d3a;
-  font-family: 'Onest';
+  background-color: var(--yellow);
+  border: 0.3rem solid var(--violet);
   font-weight: 600;
   font-size: 1.8rem;
   line-height: 2.7rem;
-  color: #0f1d3a;
+  color: var(--violet);
 }
 
-.qaResult b {
+.question_result b {
   font-weight: 700;
 }
 
-.qaToggle {
+.answer_toggle {
   display: none;
 }
 
 /* ещё статьи */
-.moreArticles {
+.related_articles {
   position: relative;
   width: 100vw;
   height: 76.4rem;
 }
 
-.toTop {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 2.4rem;
-  left: 0;
-  width: 100vw;
-  height: 17.3rem;
-  padding-top: 0.5rem;
-  background-image: url(../images/buttview.svg);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  font-family: 'Ermilov';
-  font-weight: 700;
-  font-size: 2rem;
-  color: #ffffff;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all ease 0.2s;
-}
-
-.toTop:hover {
-  color: #bdf735;
-}
-
-.moreLabel {
+.related_label {
   position: absolute;
   top: 23.4rem;
   left: 14.5rem;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 1.5rem;
   line-height: 1;
-  color: #ec2a7c;
+  color: var(--pink);
   text-transform: uppercase;
 }
 
-.moreTitle {
+.related_heading {
   position: absolute;
   top: 26.6rem;
   left: 14.6rem;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 3.8rem;
   line-height: 1;
-  color: #0f1d3a;
+  color: var(--violet);
   text-transform: uppercase;
 }
 
-.article {
+.related_card {
   position: absolute;
   top: 35.2rem;
   width: 46.1rem;
   height: 29.9rem;
-  background-color: #ffffff;
-  border: 0.4rem solid #0f1d3a;
-  box-shadow: -0.8rem 0.8rem 0 #0f1d3a;
+  background-color: var(--white);
+  border: 0.4rem solid var(--violet);
+  box-shadow: -0.8rem 0.8rem 0 var(--violet);
 }
 
-.article::before {
+.related_card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -711,30 +766,30 @@ body {
   background-size: 7.2rem auto;
 }
 
-.article1 {
+.related_card_1 {
   left: 14.4rem;
 }
-.article1::before {
-  background-color: #bdf735;
+.related_card_1::before {
+  background-color: var(--yellow);
   background-image: url(../images/chat2.svg);
 }
-.article2 {
+.related_card_2 {
   left: 63.3rem;
 }
-.article2::before {
-  background-color: #ec2a7c;
+.related_card_2::before {
+  background-color: var(--pink);
   background-image: url(../images/rocket.svg);
 }
-.article3 {
+.related_card_3 {
   left: 112.2rem;
   height: 30rem;
 }
-.article3::before {
-  background-color: #0f1d3a;
+.related_card_3::before {
+  background-color: var(--violet);
   background-image: url(../images/team.svg);
 }
 
-.articleTags {
+.related_tags {
   display: flex;
   gap: 0.8rem;
   position: absolute;
@@ -745,64 +800,62 @@ body {
   background-size: 100% 100%;
 }
 
-.articleTags1 {
+.related_tags_1 {
   width: 29.8rem;
   background-image: url(../images/Tags2.1.svg);
 }
-.articleTags2 {
+.related_tags_2 {
   width: 18.2rem;
   background-image: url(../images/Tags2.2.svg);
 }
-.articleTags3 {
+.related_tags_3 {
   width: 20.3rem;
   background-image: url(../images/Tags2.3.svg);
 }
 
-.articleTag {
+.related_tag {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   height: 3.6rem;
-  font-family: 'Onest';
   font-weight: 500;
   font-size: 1.4rem;
-  color: #0f1d3a;
+  color: var(--violet);
   white-space: nowrap;
 }
 
-.articleTags1 .articleTag:nth-child(1) {
+.related_tags_1 .related_tag:nth-child(1) {
   width: 9.2rem;
 }
-.articleTags1 .articleTag:nth-child(2) {
+.related_tags_1 .related_tag:nth-child(2) {
   width: 8.1rem;
 }
-.articleTags1 .articleTag:nth-child(3) {
+.related_tags_1 .related_tag:nth-child(3) {
   width: 10.9rem;
 }
 
-.articleTags2 .articleTag:nth-child(1) {
+.related_tags_2 .related_tag:nth-child(1) {
   width: 13.2rem;
 }
-.articleTags2 .articleTag:nth-child(2) {
+.related_tags_2 .related_tag:nth-child(2) {
   width: 4.2rem;
 }
 
-.articleTags3 .articleTag:nth-child(1) {
+.related_tags_3 .related_tag:nth-child(1) {
   width: 9.2rem;
 }
-.articleTags3 .articleTag:nth-child(2) {
+.related_tags_3 .related_tag:nth-child(2) {
   width: 10.3rem;
 }
 
-.articleSoon {
+.article_soon {
   position: absolute;
   top: 24.2rem;
   left: 2.4rem;
-  font-family: 'Ermilov';
   font-weight: 700;
   font-size: 2.1rem;
   line-height: 1;
-  color: #0f1d3a;
+  color: var(--violet);
   text-transform: uppercase;
 }

@@ -4,9 +4,8 @@ html.jungli {
 }
 
 .jungli body {
-  background: #fff;
-  color: #f869c0;
-  font-family: 'Inter', sans-serif;
+  background-color: var(--white);
+  color: var(--pink);
 }
 
 /* шапка */
@@ -30,7 +29,7 @@ html.jungli {
   }
 
   .desktop_header ~ .logo,
-  .desktop_header ~ .mainMenu,
+  .desktop_header ~ .main_menu,
   .desktop_header ~ .burger {
     display: none;
   }
@@ -46,7 +45,7 @@ html.jungli {
 
 .logo_mark img,
 .home_hero .logo_wordmark_jungli img,
-.section_heading_jungle_heading {
+.section_heading_jungle .section_heading_jungle_heading {
   display: block;
   width: 100%;
   height: auto;
@@ -59,7 +58,10 @@ html.jungli {
   left: calc(409 * var(--header-unit));
   width: var(--menu-width);
   height: calc(41 * var(--header-unit));
-  background: url(../images/Header.svg) center / 100% 100% no-repeat;
+  background-image: url(../images/Header.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
 .header_navigation > * {
@@ -71,20 +73,81 @@ html.jungli {
   border-radius: calc(21 * var(--header-unit));
 }
 
-.header_navigation > :is(:hover, :focus-visible, :active, [aria-current='page']) {
+.header_navigation > :is(
+  :hover,
+  :focus-visible,
+  :active,
+  [aria-current='page'],
+  [open],
+  .header_path_current
+) {
   background-image: url(../images/Header_active.svg);
   background-position: calc(-1 * var(--menu-offset) * var(--header-unit)) 0;
   background-size: var(--menu-width) 100%;
   background-repeat: no-repeat;
 }
 
-.header_navigation > * > span {
+.header_navigation > * > span,
+.header_path_menu summary span {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.header_navigation > .header_path_menu {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .header_navigation > .header_path_menu {
+    display: block;
+  }
+
+  .header_navigation > .header_path_link {
+    display: none;
+  }
+}
+
+.header_path_menu summary {
+  height: 100%;
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+.header_path_menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.header_path_submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: grid;
+  gap: calc(8 * var(--header-unit));
+  width: 100%;
+  padding: calc(20 * var(--header-unit)) 0 calc(10 * var(--header-unit));
+  color: var(--violet);
+  font-weight: 700;
+  font-size: calc(17 * var(--header-unit));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.header_path_submenu a {
+  display: inline-block;
+  margin-bottom: calc(6 * var(--header-unit));
+  color: var(--pink);
+  font-size: calc(25 * var(--header-unit));
+  text-decoration: none;
+  transform: rotate(-10deg);
+}
+
+.header_path_submenu a:hover {
+  opacity: 0.8;
 }
 
 .pill_about {
@@ -108,12 +171,13 @@ html.jungli {
 }
 
 .site_header a:focus-visible,
+.site_header summary:focus-visible,
 .jungli a:focus-visible,
 .jungli button:focus-visible,
 .jungli input:focus-visible,
 .jungli summary:focus-visible,
 .junior_path_stages:focus-visible {
-  outline: 0.2rem solid #6750b5;
+  outline: 0.2rem solid var(--violet);
   outline-offset: 0.3rem;
 }
 
@@ -123,7 +187,7 @@ html.jungli {
   height: 71.6rem;
   overflow: hidden;
   isolation: isolate;
-  background: #fff;
+  background-color: var(--white);
 }
 
 .hero_background_photo,
@@ -134,16 +198,31 @@ html.jungli {
 }
 
 .hero_background_photo {
-  background: url(../images/wallpaper_hero.svg) -4.5rem 8rem / 162.5rem 83.4rem no-repeat;
+  background-image: url(../images/wallpaper_hero.svg);
+  background-repeat: no-repeat;
+  background-position: -4.5rem 8rem;
+  background-size: 162.5rem 83.4rem;
   filter: blur(0.33rem);
   transform: scaleY(1.09);
   transform-origin: center 9.1rem;
 }
 
 .hero_glow_arc {
-  --hero-mask: linear-gradient(90deg, transparent 9rem, #000 25rem, #000 120rem, transparent 145rem);
-  background: radial-gradient(ellipse 117rem 15.6rem at 76rem 26.6rem,
-    transparent 94%, #ff49d83f 96%, #ffc1eee8 98.5%, #ff77db7a 100%, transparent 104%);
+  --hero-mask: linear-gradient(
+    90deg,
+    transparent 9rem,
+    #000 25rem,
+    #000 120rem,
+    transparent 145rem
+  );
+  background-image: radial-gradient(
+    ellipse 117rem 15.6rem at 76rem 26.6rem,
+    transparent 94%,
+    color-mix(in srgb, var(--pink) 25%, transparent) 96%,
+    color-mix(in srgb, var(--pink) 43%, var(--white)) 98.5%,
+    color-mix(in srgb, var(--pink) 48%, transparent) 100%,
+    transparent 104%
+  );
   -webkit-mask-image: var(--hero-mask);
   mask-image: var(--hero-mask);
   mix-blend-mode: screen;
@@ -166,30 +245,34 @@ html.jungli {
   line-height: 3.3rem;
 }
 
-.wrapper_hero_stickers,
-.hero_sticker_right {
+.wrapper_hero_stickers {
   position: absolute;
-}
-
-.home_hero .sticker {
-  display: block;
-  height: auto;
+  top: 46.2rem;
+  left: 10.7rem;
+  width: 38rem;
+  transform: rotate(-9deg);
 }
 
 .wrapper_hero_stickers .sticker {
-  width: 100%;
+  --sticker-color: var(--sky);
+  position: relative;
+  width: fit-content;
+  border-radius: 1.5rem 1.5rem 0 1.5rem;
+  font-size: 1.7rem;
 }
 
-.wrapper_hero_stickers {
-  top: 43.5rem;
-  left: 10.4rem;
-  width: 38.7rem;
+.wrapper_hero_stickers .hero_sticker_reply {
+  margin-top: 1.4rem;
+  margin-left: -1.6rem;
+  border-radius: 1.5rem 1.5rem 1.5rem 0;
 }
 
 .hero_sticker_right {
-  top: 19.1rem;
-  left: 108.3rem;
-  width: 30.6rem;
+  --sticker-color: var(--periwinkle);
+  top: 23.45rem;
+  left: 108.5rem;
+  transform: rotate(17deg);
+  white-space: nowrap;
 }
 
 /* оранжевый баннер */
@@ -204,11 +287,14 @@ html.jungli {
   left: 10.8rem;
   width: 128rem;
   height: 24.6rem;
-  color: #fff;
+  color: var(--white);
 }
 
-.brand_chromatic_glow {
-  background: url(../images/banner.svg) center / 100% 100% no-repeat;
+.banner_we_got_lost_too.brand_chromatic_glow {
+  background-image: url(../images/banner.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
 .banner_we_got_lost_too_heading {
@@ -230,7 +316,11 @@ html.jungli {
 }
 
 .banner_stickers {
-  --stickers-mask: radial-gradient(ellipse 6.25rem 6.15rem at 7.15rem 6.95rem, #000 92%, transparent 100%);
+  --stickers-mask: radial-gradient(
+    ellipse 6.25rem 6.15rem at 7.15rem 6.95rem,
+    #000 92%,
+    transparent 100%
+  );
   position: absolute;
   top: 0;
   left: 5.1rem;
@@ -242,12 +332,10 @@ html.jungli {
 }
 
 .banner_sticker_message {
-  position: absolute;
-  top: 26rem;
-  left: 111.3rem;
-  width: 32rem;
-  height: 11.2rem;
-  background: url(../images/banner_stikers.svg) right bottom / 138.2rem 37.2rem no-repeat;
+  top: 28.9rem;
+  left: 111.9rem;
+  width: 30.9rem;
+  transform: rotate(8deg);
   pointer-events: none;
 }
 
@@ -258,7 +346,9 @@ html.jungli {
   width: 12.2rem;
   height: 12.05rem;
   border-radius: 50%;
-  box-shadow: inset 0.38rem 0.15rem 0.42rem #d989ff, inset -0.32rem -0.09rem 0.45rem #ffd891;
+  box-shadow:
+    inset 0.38rem 0.15rem 0.42rem color-mix(in srgb, var(--lilac) 72%, var(--pink)),
+    inset -0.32rem -0.09rem 0.45rem color-mix(in srgb, var(--orange) 52%, var(--white));
   filter: blur(0.15rem);
   pointer-events: none;
 }
@@ -296,8 +386,9 @@ html.jungli {
   width: 35.5rem;
   height: 30rem;
   border-radius: 2rem;
-  background: #fff;
-  box-shadow: inset 0 0 0 0.25rem #f869c0;
+  background-color: color-mix(in srgb, var(--pink) 8%, var(--white));
+  color: var(--pink);
+  box-shadow: inset 0 0 0 0.25rem var(--pink);
   text-align: center;
 }
 
@@ -311,7 +402,9 @@ html.jungli {
 
 .stage_active_background .decor_burst {
   position: absolute;
-  background: center / 100% 100% no-repeat;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
 .stage_active_background .decor_burst_left {
@@ -339,18 +432,27 @@ html.jungli {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--card-color);
+  background-color: var(--card-color);
+  background-image:
+    radial-gradient(ellipse at 50% 54%, var(--card-color) 45%, transparent 76%),
+    linear-gradient(
+      95deg,
+      var(--card-light, var(--card-color)),
+      var(--card-color) 23%,
+      var(--card-color) 75%,
+      var(--card-glow)
+    );
   box-shadow: inset 0 0 1.2rem 0.36rem var(--card-rim), inset 0 0 2.2rem var(--card-glow);
 }
 
 .stage_active_text {
   position: relative;
   z-index: 1;
+  padding-inline: 3.2rem;
 }
 
 .jungli_stage h3 {
   margin-bottom: 1.8rem;
-  color: #6753b4;
   font-size: 3.4rem;
   font-weight: 700;
   line-height: 1.24;
@@ -363,45 +465,50 @@ html.jungli {
 }
 
 .stage_underbrush {
-  --card-color: #ac91e3;
+  --card-color: var(--lilac);
   --card-star-right: url(../images/stage-star-right-1.png);
-  --card-rim: #ffb8e4;
-  --card-glow: #fb7dcc;
+  --card-rim: color-mix(in srgb, var(--pink) 48%, var(--white));
+  --card-glow: color-mix(in srgb, var(--pink) 86%, var(--white));
   --card-offset: 0;
+  --card-light: var(--cyan);
 }
 
 .stage_crossroads {
-  --card-color: #3ad7ff;
+  --card-color: var(--cyan);
   --card-star-right: url(../images/stage-star-right-2.png);
-  --card-rim: #ffedff;
-  --card-glow: #b8edff;
+  --card-rim: color-mix(in srgb, var(--pink) 12%, var(--white));
+  --card-glow: color-mix(in srgb, var(--cyan) 34%, var(--white));
   --card-offset: -4;
 }
 
 .stage_packaging {
-  --card-color: #f869c0;
+  --card-color: var(--pink);
   --card-star-right: url(../images/stage-star-right-3.png);
-  --card-rim: #ff9bda;
-  --card-glow: #ff86ca;
+  --card-rim: color-mix(in srgb, var(--pink) 67%, var(--white));
+  --card-glow: color-mix(in srgb, var(--pink) 80%, var(--white));
   --card-offset: -3;
 }
 
 .stage_first_outreach {
-  --card-color: #ff963a;
+  --card-color: var(--orange);
   --card-star-left: url(../images/stage-star-left-blue.png);
   --card-star-right: url(../images/stage-star-right-4.png);
-  --card-rim: #ffc156;
-  --card-glow: #ffb04e;
+  --card-rim: color-mix(in srgb, var(--yellow) 71%, var(--orange));
+  --card-glow: color-mix(in srgb, var(--orange) 78%, var(--white));
   --card-offset: -2;
 }
 
 .stage_whats_next {
-  --card-color: #fff968;
+  --card-color: var(--yellow);
+  --card-active-text: var(--violet);
   --card-star-right: url(../images/stage-star-right-5.png);
-  --card-rim: #fffdb7;
-  --card-glow: #fff982;
+  --card-rim: color-mix(in srgb, var(--yellow) 45%, var(--white));
+  --card-glow: color-mix(in srgb, var(--yellow) 67%, var(--white));
   --card-offset: -1;
-  --card-text: #f869c0;
+}
+
+.stage_whats_next p {
+  font-size: 2.26rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -428,7 +535,7 @@ html.jungli {
 }
 
 /* подписка */
-.cta_subscribe {
+.home_desktop_1512 .cta_subscribe {
   position: relative;
   height: 57.1rem;
   text-align: center;
@@ -440,7 +547,9 @@ html.jungli {
   left: 70.2rem;
   width: 8.7rem;
   height: auto;
-  filter: drop-shadow(-0.15rem 0 0.13rem #67daff) drop-shadow(0.16rem 0 0.14rem #f69fe0);
+  filter:
+    drop-shadow(-0.15rem 0 0.13rem color-mix(in srgb, var(--cyan) 73%, var(--white)))
+    drop-shadow(0.16rem 0 0.14rem color-mix(in srgb, var(--pink) 65%, var(--white)));
 }
 
 .cta_subscribe_text {
@@ -452,68 +561,19 @@ html.jungli {
   line-height: 3.35rem;
 }
 
-.subscribe_form {
-  position: absolute;
-  top: 33.9rem;
-  left: 49.1rem;
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.input_email_field {
-  width: 41rem;
-  height: 5.5rem;
-  padding: 0 1.6rem;
-  border: 0.3rem solid #40ccf7;
-  border-radius: 1.8rem;
-  background: #f0fbff;
-  color: #6753b4;
-  font: inherit;
-  font-size: 2.4rem;
-}
-
-.input_email_field::placeholder {
-  color: #92e4ff;
-}
-
-.button_send {
-  width: 10.1rem;
-  height: 5.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 1.8rem;
-  background: url(../images/knopka.svg) center / 100% 100% no-repeat;
-  cursor: pointer;
-}
-
-.button_send:disabled {
-  cursor: wait;
-}
-
-.subscribe_form_message {
-  display: none;
-  position: absolute;
-  top: 6.6rem;
-  left: 0;
-  font-size: 1.6rem;
-  text-align: left;
-}
-
-.subscribe_form_message[data-fs-active] {
-  display: block;
-}
-
 /* подвал */
 .footer {
   position: relative;
   height: 57.8rem;
   overflow: hidden;
-  color: #fff;
+  color: var(--white);
 }
 
 .footer_background {
-  background: url(../images/Footer.svg) -20.45rem -18.1rem / 215rem 81rem no-repeat;
+  background-image: url(../images/Footer.svg);
+  background-repeat: no-repeat;
+  background-position: -20.45rem -18.1rem;
+  background-size: 215rem 81rem;
 }
 
 .footer_menu {
@@ -578,7 +638,7 @@ html.jungli {
   display: flex;
   justify-content: space-between;
   width: 105.8rem;
-  color: #fff;
+  color: var(--white);
   font-family: 'Ermilov', 'Inter', sans-serif;
   font-size: 18.6rem;
   font-weight: 700;
@@ -603,7 +663,7 @@ html.jungli {
 
 .wordmark_letter_outline {
   color: transparent;
-  -webkit-text-stroke: 0.56rem #fff;
+  -webkit-text-stroke: 0.56rem var(--white);
 }
 
 .socials {
@@ -614,8 +674,31 @@ html.jungli {
   gap: 1.4rem;
 }
 
-.socials img {
+.social_icon {
+  position: relative;
   display: block;
   width: 5rem;
   height: 5rem;
+}
+
+.social_icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.social_icon img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.social_icon:hover img + img {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .social_icon img + img {
+    transition: opacity 0.35s ease-in-out;
+  }
 }

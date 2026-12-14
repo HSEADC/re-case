@@ -1,10 +1,10 @@
 <svg width="955" height="148" viewBox="0 0 955 148" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_d_51_4772)">
 <rect x="8" width="947" height="140" fill="white"/>
-<rect x="10" y="2" width="943" height="136" stroke="#0F1D3A" stroke-width="4"/>
-<rect x="244.5" y="4" width="3" height="132" fill="#E4E7EF"/>
-<rect x="480" y="4" width="3" height="132" fill="#E4E7EF"/>
-<rect x="715.5" y="4" width="3" height="132" fill="#E4E7EF"/>
+<rect x="10" y="2" width="943" height="136" stroke="#6653B4" stroke-width="4"/>
+<rect x="244.5" y="4" width="3" height="132" fill="#FFFFFF"/>
+<rect x="480" y="4" width="3" height="132" fill="#FFFFFF"/>
+<rect x="715.5" y="4" width="3" height="132" fill="#FFFFFF"/>
 </g>
 <defs>
 <filter id="filter0_d_51_4772" x="0" y="0" width="955" height="148" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">

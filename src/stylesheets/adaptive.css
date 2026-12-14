@@ -1,3 +1,49 @@
+/* вопросы интервью на телефоне и планшете */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1199px) {
+  .question_block .question_block_label:nth-of-type(3),
+  .answer_text,
+  .question_result {
+    display: none;
+  }
+
+  .question_block.open .answer_text,
+  .question_block.open .question_result {
+    display: block;
+  }
+
+  .answer_toggle {
+    display: block;
+    width: 35.8rem;
+    border: none;
+    background-color: transparent;
+    background-image: url(../images/btmob.svg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all ease 0.2s;
+  }
+
+  .question_block.open .answer_toggle {
+    background-image: url(../images/btmob2.svg);
+    color: var(--pink);
+  }
+
+  @media (hover: hover) {
+    .answer_toggle:hover {
+      background-image: url(../images/btmob2.svg);
+      color: var(--pink);
+    }
+
+    .question_block.open .answer_toggle:hover {
+      background-image: url(../images/btmobhover2.svg);
+      color: var(--white);
+    }
+  }
+}
+
 /* МОБИЛЬНАЯ ВЕРСИЯ */
 @media (max-width: 767px) {
   html {
@@ -31,18 +77,18 @@
     cursor: pointer;
   }
 
-  .menuOpen .burger {
+  .menu_open .burger {
     width: 2.7rem;
     height: 2.6rem;
     background-image: url(../images/close.svg);
   }
 
-  .menuOpen {
+  .menu_open {
     overflow: hidden;
   }
 
   /* меню: салатовая панель под шапкой */
-  .mainMenu {
+  .main_menu {
     display: none;
     flex-direction: column;
     justify-content: flex-start;
@@ -60,12 +106,12 @@
     transform: none;
   }
 
-  .menuOpen .mainMenu {
+  .menu_open .main_menu {
     display: flex;
   }
 
   /* бледная заливка страницы под открытым меню */
-  .menuOpen::before {
+  .menu_open::before {
     content: '';
     position: fixed;
     top: 7rem;
@@ -76,13 +122,13 @@
     background-color: rgba(255, 255, 255, 0.75);
   }
 
-  .mainMenuLink {
+  .main_menu_link {
     gap: 0.8rem;
     font-weight: 600;
     font-size: 1.8rem;
   }
 
-  .mainMenuLink::before {
+  .main_menu_link::before {
     display: none;
   }
 
@@ -92,52 +138,52 @@
     align-items: center;
   }
 
-  .dropdownToggle::after {
+  .dropdown_toggle::after {
     width: 2.4rem;
     height: 1.4rem;
     transform: rotate(0deg);
   }
 
-  .dropdown.open .dropdownToggle::after {
+  .dropdown.open .dropdown_toggle::after {
     transform: rotate(180deg);
   }
 
-  .dropdownMenu {
+  .dropdown_menu {
     position: static;
     display: none;
     padding-top: 2.4rem;
   }
 
-  .dropdown.open .dropdownMenu {
+  .dropdown.open .dropdown_menu {
     display: block;
   }
 
   /* переносы текста */
 
-  .hideMobile {
+  .hide_mobile {
     display: none;
   }
 
   /* подвал */
-  .section6 {
+  .interview_signup {
     height: 42.45rem;
     background-size: cover;
   }
 
-  .title6 {
+  .signup_mobile_title {
     top: 3.6rem;
     left: 4.5rem;
     width: 30rem;
     font-size: 2.5rem;
   }
 
-  .text6 {
+  .signup_mobile_text {
     top: 16.1rem;
     font-size: 1.6rem;
   }
 
   /* форма подписки */
-  .formEmail {
+  .form_email {
     top: 19.8rem;
     left: 1.6rem;
     width: 35.8rem;
@@ -148,7 +194,7 @@
     font-size: 1.4rem;
   }
 
-  .formButton {
+  .form_button {
     top: 26.5rem;
     left: 7.8rem;
     width: 26.2rem;
@@ -157,14 +203,14 @@
     font-size: 1.4rem;
   }
 
-  .formMessage {
+  .form_message {
     top: 37.4rem;
     left: 1.6rem;
     font-size: 1.4rem;
   }
 
   /* СТРАНИЦА ИНТЕРВЬЮ */
-  .interviewPage {
+  .interview_page {
     background-size: 32rem 32rem;
   }
 
@@ -173,7 +219,7 @@
     height: 7.35rem;
   }
 
-  .interviewHero {
+  .interview_hero {
     height: 53.55rem;
   }
 
@@ -183,7 +229,7 @@
     width: 35.8rem;
     height: 46.2rem;
     background-image: none;
-    background-color: #ec2a7c;
+    background-color: var(--pink);
   }
 
   .computer {
@@ -201,28 +247,28 @@
     line-height: 1.8rem;
   }
 
-  .heroTags {
+  .tags {
     top: 17.35rem;
     left: 3.4rem;
     width: 24.2rem;
     height: 3.6rem;
   }
 
-  .heroTag {
+  .chip {
     font-size: 1.3rem;
   }
 
-  .heroTag:nth-child(1) {
+  .chip:nth-child(1) {
     width: 8.3rem;
   }
-  .heroTag:nth-child(2) {
+  .chip:nth-child(2) {
     width: 9.8rem;
   }
-  .heroTag:nth-child(3) {
+  .chip:nth-child(3) {
     width: 4.1rem;
   }
 
-  .interviewTitle {
+  .interview_title {
     top: 22.95rem;
     left: 3.5rem;
     width: 29rem;
@@ -242,47 +288,47 @@
     background-image: url(../images/ramochkf.svg);
   }
 
-  .metaItem {
+  .meta_item {
     padding-right: 2.9rem;
   }
 
-  .metaLabel {
+  .meta_label {
     font-size: 1.1rem;
     line-height: 1.4rem;
   }
 
-  .metaText {
+  .meta_text {
     margin-top: 0.8rem;
     font-size: 1.4rem;
     line-height: 2rem;
   }
 
   /* звёздочки */
-  .bubble1 {
+  .bubble_1 {
     top: 22rem;
     left: 31.5rem;
     width: 2.6rem;
     height: 3.1rem;
   }
-  .bubble2 {
+  .bubble_2 {
     top: 25.5rem;
     left: 32.5rem;
     width: 1.8rem;
     height: 1.9rem;
   }
-  .bubble3 {
+  .bubble_3 {
     top: 24rem;
     left: 34.5rem;
     width: 2.6rem;
     height: 2.2rem;
   }
-  .bubble4 {
+  .bubble_4 {
     top: 25rem;
     left: 31rem;
     width: 1.6rem;
     height: 1.6rem;
   }
-  .bubble5 {
+  .bubble_5 {
     top: 23rem;
     left: 35.5rem;
     width: 1.5rem;
@@ -341,24 +387,24 @@
     padding: 4rem 1.6rem 0;
   }
 
-  .questionsMenu {
+  .toc {
     position: static;
     width: 35.8rem;
     height: auto;
     padding: 0;
     overflow: visible;
-    background-color: #bdf735;
+    background-color: var(--yellow);
   }
 
-  .questionsMenu.open {
-    background-color: #ffffff;
+  .toc.open {
+    background-color: var(--white);
   }
 
-  .questionsTitle {
+  .toc_title {
     display: none;
   }
 
-  .navToggle {
+  .toc_toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -367,16 +413,15 @@
     padding: 0 1.5rem 0 1.75rem;
     border: none;
     background-color: transparent;
-    font-family: 'Ermilov';
     font-weight: 700;
     font-size: 1.6rem;
     line-height: 1;
-    color: #0f1d3a;
+    color: var(--violet);
     text-transform: uppercase;
     cursor: pointer;
   }
 
-  .navToggle::after {
+  .toc_toggle::after {
     content: '';
     width: 3.8rem;
     height: 2.3rem;
@@ -386,20 +431,20 @@
     transition: all ease 0.2s;
   }
 
-  .questionsMenu.open .navToggle::after {
+  .toc.open .toc_toggle::after {
     transform: rotate(180deg);
   }
 
-  .questionsList {
+  .toc_list {
     display: none;
     padding: 0.45rem 1.6rem 2rem;
   }
 
-  .questionsMenu.open .questionsList {
+  .toc.open .toc_list {
     display: flex;
   }
 
-  .questionLink {
+  .toc_question {
     grid-template-columns: 3rem 1fr;
     padding: 0.8rem 1.35rem;
     font-weight: 700;
@@ -407,77 +452,61 @@
     line-height: 1.65rem;
   }
 
-  .questionLink.active {
+  .toc_question.active {
     padding: 0.7rem 1.35rem;
     font-size: 1.45rem;
     line-height: 1.95rem;
   }
 
-  .questionLink br {
+  .toc_question br {
     display: none;
   }
 
-  .questionNum {
+  .toc_number {
     padding-top: 0.1rem;
   }
 
   /* вопросы и ответы */
-  .answers {
+  .interview_article {
     width: auto;
     margin-top: 4rem;
   }
 
-  .qa {
+  .question_block {
     display: block;
     margin-bottom: 4.2rem;
     scroll-margin-top: 2rem;
   }
 
-  .qa:last-child {
-    margin-bottom: 0;
-  }
-
-  .qaLabel {
+  .question_block_label {
     padding-top: 0;
     font-size: 1.7rem;
     line-height: 2.2rem;
   }
 
-  .qaQuestion {
+  .question_card {
     margin-top: 0.8rem;
     padding: 1.5rem 1.2rem 1.5rem 1.6rem;
-    box-shadow: 6 0.55rem 0 #0f1d3a;
     font-size: 1.5rem;
     line-height: 2.2rem;
   }
 
-  .qa .qaLabel:nth-of-type(3),
-  .qaAnswer,
-  .qaResult {
-    display: none;
-  }
-
-  .qa.open .qaLabel:nth-of-type(3) {
+  .question_block.open .question_block_label:nth-of-type(3) {
     display: block;
     margin-top: 2.2rem;
   }
 
-  .qa.open .qaAnswer,
-  .qa.open .qaResult {
-    display: block;
-  }
-
-  .qaAnswer {
+  .answer_text {
     margin-top: 1rem;
     font-size: 1.5rem;
     line-height: 2.3rem;
   }
 
-  .qaAnswer p + p {
+  .answer_text p + p {
     margin-top: 2.3rem;
   }
 
-  .qaResult {
+  .question_result {
     min-height: 0;
     margin-top: 2.3rem;
     padding: 1.5rem 1.6rem;
@@ -486,45 +515,14 @@
     line-height: 2.1rem;
   }
 
-  /* кнопка открыть / закрыть */
-  .qaToggle {
-    display: block;
-    width: 35.8rem;
+  .answer_toggle {
     height: 5.3rem;
     margin-top: 2.4rem;
-    border: none;
-    background-color: transparent;
-    background-image: url(../images/btmob.svg);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    font-family: 'Ermilov';
-    font-weight: 700;
     font-size: 1.5rem;
-    color: #ffffff;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all ease 0.2s;
-  }
-
-  .qa.open .qaToggle {
-    background-image: url(../images/btmob2.svg);
-    color: #ec2a7c;
-  }
-
-  @media (hover: hover) {
-    .qaToggle:hover {
-      background-image: url(../images/btmob2.svg);
-      color: #ec2a7c;
-    }
-
-    .qa.open .qaToggle:hover {
-      background-image: url(../images/btmobhover2.svg);
-      color: #ffffff;
-    }
   }
 
   /* ещё статьи */
-  .moreArticles {
+  .related_articles {
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
@@ -532,27 +530,19 @@
     padding: 29.85rem 0 8rem 0.8rem;
   }
 
-  .toTop {
-    top: 3.55rem;
-    height: 17.3rem;
-    padding: 0 0 0.6rem;
-    background-image: url(../images/Stripemob.svg);
-    font-size: 1.8rem;
-  }
-
-  .moreLabel {
+  .related_label {
     top: 22.6rem;
     left: 1.6rem;
     font-size: 1.5rem;
   }
 
-  .moreTitle {
+  .related_heading {
     top: 25.5rem;
     left: 1.6rem;
     font-size: 2.35rem;
   }
 
-  .article {
+  .related_card {
     position: relative;
     top: 0;
     left: 0;
@@ -561,22 +551,22 @@
     margin-left: 0.8rem;
   }
 
-  .article3 {
+  .related_card_3 {
     height: 23.8rem;
   }
 
-  .article::before {
+  .related_card::before {
     height: 13rem;
   }
 
-  .articleTags {
+  .related_tags {
     top: 14.6rem;
     left: 1.6rem;
     transform: scale(0.906);
     transform-origin: left top;
   }
 
-  .articleSoon {
+  .article_soon {
     top: 19.4rem;
     left: 1.65rem;
     font-size: 1.7rem;
@@ -591,7 +581,7 @@
 
   /* первый экран */
 
-  :is(.sec1, .header) .logo {
+  .header .logo {
     top: 2.4rem;
     left: 3rem;
     width: 17.6rem;
@@ -599,7 +589,7 @@
   }
 
   /* бургер */
-  :is(.sec1, .header) .burger {
+  .header .burger {
     display: block;
     position: absolute;
     top: 2.6rem;
@@ -616,19 +606,19 @@
     cursor: pointer;
   }
 
-  .menuOpen :is(.sec1, .header) .burger {
+  .menu_open .header .burger {
     top: 2.5rem;
     width: 3.6rem;
     height: 3.5rem;
     background-image: url(../images/close.svg);
   }
 
-  .menuOpen {
+  .menu_open {
     overflow: hidden;
   }
 
   /* меню */
-  :is(.sec1, .header) .mainMenu {
+  .header .main_menu {
     display: none;
     flex-direction: column;
     justify-content: flex-start;
@@ -646,11 +636,11 @@
     transform: none;
   }
 
-  .menuOpen :is(.sec1, .header) .mainMenu {
+  .menu_open .header .main_menu {
     display: flex;
   }
 
-  .menuOpen::before {
+  .menu_open::before {
     content: '';
     position: fixed;
     top: 8.5rem;
@@ -661,48 +651,48 @@
     background-color: rgba(255, 255, 255, 0.75);
   }
 
-  :is(.sec1, .header) .mainMenuLink {
+  .header .main_menu_link {
     gap: 0.8rem;
     font-weight: 600;
     font-size: 2.2rem;
   }
 
-  :is(.sec1, .header) .mainMenuLink::before {
+  .header .main_menu_link::before {
     display: none;
   }
 
-  :is(.sec1, .header) .dropdown {
+  .header .dropdown {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  :is(.sec1, .header) .dropdownToggle::after {
+  .header .dropdown_toggle::after {
     width: 2.6rem;
     height: 1.5rem;
     transform: rotate(0deg);
   }
 
-  :is(.sec1, .header) .dropdown.open .dropdownToggle::after {
+  .header .dropdown.open .dropdown_toggle::after {
     transform: rotate(180deg);
   }
 
-  :is(.sec1, .header) .dropdownMenu {
+  .header .dropdown_menu {
     position: static;
     display: none;
     padding-top: 2.4rem;
   }
 
-  :is(.sec1, .header) .dropdown.open .dropdownMenu {
+  .header .dropdown.open .dropdown_menu {
     display: block;
   }
 
   /* подвал */
-  .section6 {
+  .interview_signup {
     height: 42.8rem;
   }
 
-  .section6 .title6 {
+  .interview_signup .signup_mobile_title {
     top: 5rem;
     left: 18.4rem;
     width: 40rem;
@@ -710,17 +700,17 @@
     line-height: 4rem;
   }
 
-  .section6 .title6 br {
+  .interview_signup .signup_mobile_title br {
     display: none;
   }
 
-  .section6 .text6 {
+  .interview_signup .signup_mobile_text {
     top: 19.4rem;
     font-size: 1.8rem;
   }
 
   /* форма подписки */
-  .section6 .formEmail {
+  .interview_signup .form_email {
     top: 23.1rem;
     left: 12.4rem;
     width: 52rem;
@@ -728,13 +718,13 @@
     background-position: 1.851rem center;
   }
 
-  .section6 .formMessage {
+  .interview_signup .form_message {
     top: 40.2rem;
     left: 12.4rem;
     font-size: 1.5rem;
   }
 
-  .section6 .formButton {
+  .interview_signup .form_button {
     top: 30rem;
     left: 27rem;
     width: 25.7rem;
@@ -744,16 +734,16 @@
   }
 
   /* СТРАНИЦА ИНТЕРВЬЮ */
-  .interviewPage {
+  .interview_page {
     background-size: 64rem 64rem;
   }
 
   /* первый экран */
-  .interviewPage .header {
+  .interview_page .header {
     height: 9rem;
   }
 
-  .interviewHero {
+  .interview_hero {
     height: 54.9rem;
   }
 
@@ -763,7 +753,7 @@
     width: 70.4rem;
     height: 45.9rem;
     background-image: none;
-    background-color: #ec2a7c;
+    background-color: var(--pink);
   }
 
   .computer {
@@ -780,14 +770,14 @@
     line-height: 2rem;
   }
 
-  .heroTags {
+  .tags {
     top: 17rem;
     left: 6.4rem;
     transform: scale(0.96);
     transform-origin: left top;
   }
 
-  .interviewTitle {
+  .interview_title {
     top: 22.4rem;
     left: 6.6rem;
     width: 42rem;
@@ -807,48 +797,48 @@
     background-image: url(../images/ramochkatab.svg);
   }
 
-  .metaItem {
+  .meta_item {
     padding-right: 2rem;
   }
 
-  .metaLabel {
+  .meta_label {
     font-size: 1.3rem;
     line-height: 1.6rem;
     letter-spacing: 0.04rem;
   }
 
-  .metaText {
+  .meta_text {
     margin-top: 0.3rem;
     font-size: 1.5rem;
     line-height: 2.2rem;
   }
 
   /* звёздочки */
-  .bubble1 {
+  .bubble_1 {
     top: 12.6rem;
     left: 41.2rem;
     width: 3.4rem;
     height: 4.1rem;
   }
-  .bubble2 {
+  .bubble_2 {
     top: 18rem;
     left: 43.6rem;
     width: 2.4rem;
     height: 2.5rem;
   }
-  .bubble3 {
+  .bubble_3 {
     top: 16rem;
     left: 45rem;
     width: 3.4rem;
     height: 2.9rem;
   }
-  .bubble4 {
+  .bubble_4 {
     top: 26rem;
     left: 44rem;
     width: 2.1rem;
     height: 2.1rem;
   }
-  .bubble5 {
+  .bubble_5 {
     top: 19rem;
     left: 42rem;
     width: 2rem;
@@ -861,24 +851,24 @@
     padding: 4.1rem 3.2rem 0;
   }
 
-  .questionsMenu {
+  .toc {
     position: static;
     width: 70.4rem;
     height: auto;
     padding: 0;
     overflow: visible;
-    background-color: #bdf735;
+    background-color: var(--yellow);
   }
 
-  .questionsMenu.open {
-    background-color: #ffffff;
+  .toc.open {
+    background-color: var(--white);
   }
 
-  .questionsTitle {
+  .toc_title {
     display: none;
   }
 
-  .navToggle {
+  .toc_toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -887,16 +877,15 @@
     padding: 0 1.3rem 0 1.8rem;
     border: none;
     background-color: transparent;
-    font-family: 'Ermilov';
     font-weight: 700;
     font-size: 1.8rem;
     line-height: 1;
-    color: #0f1d3a;
+    color: var(--violet);
     text-transform: uppercase;
     cursor: pointer;
   }
 
-  .navToggle::after {
+  .toc_toggle::after {
     content: '';
     width: 3.8rem;
     height: 2.3rem;
@@ -906,20 +895,20 @@
     transition: all ease 0.2s;
   }
 
-  .questionsMenu.open .navToggle::after {
+  .toc.open .toc_toggle::after {
     transform: rotate(180deg);
   }
 
-  .questionsList {
+  .toc_list {
     display: none;
     padding: 0.4rem 1.8rem 2rem;
   }
 
-  .questionsMenu.open .questionsList {
+  .toc.open .toc_list {
     display: flex;
   }
 
-  .questionLink {
+  .toc_question {
     grid-template-columns: 3.4rem 1fr;
     padding: 1rem 1.4rem;
     font-weight: 700;
@@ -927,73 +916,58 @@
     line-height: 2rem;
   }
 
-  .questionLink.active {
+  .toc_question.active {
     font-size: 1.6rem;
     line-height: 2.2rem;
   }
 
-  .questionLink br {
+  .toc_question br {
     display: none;
   }
 
   /* вопросы и ответы */
-  .answers {
+  .interview_article {
     width: auto;
     margin-top: 4.1rem;
   }
 
-  .qa {
+  .question_block {
     display: block;
     margin-bottom: 4.5rem;
     scroll-margin-top: 2rem;
   }
 
-  .qa:last-child {
-    margin-bottom: 0;
-  }
-
-  .qaLabel {
+  .question_block_label {
     padding-top: 0;
     font-size: 2rem;
     line-height: 2.4rem;
   }
 
-  .qaQuestion {
+  .question_card {
     margin-top: 0.8rem;
     padding: 1.4rem 1.6rem;
-    box-shadow: -0.6rem 0.6rem 0 #0f1d3a;
+    box-shadow: -0.6rem 0.6rem 0 var(--violet);
     font-size: 1.7rem;
     line-height: 2.5rem;
   }
 
-  .qa .qaLabel:nth-of-type(3),
-  .qaAnswer,
-  .qaResult {
-    display: none;
-  }
-
-  .qa.open .qaLabel:nth-of-type(3) {
+  .question_block.open .question_block_label:nth-of-type(3) {
     display: block;
     margin-top: 2.8rem;
   }
 
-  .qa.open .qaAnswer,
-  .qa.open .qaResult {
-    display: block;
-  }
-
-  .qaAnswer {
+  .answer_text {
     max-width: none;
     margin-top: 1.2rem;
     font-size: 1.7rem;
     line-height: 2.6rem;
   }
 
-  .qaAnswer p + p {
+  .answer_text p + p {
     margin-top: 2.6rem;
   }
 
-  .qaResult {
+  .question_result {
     min-height: 0;
     margin-top: 2.6rem;
     padding: 2rem 2.4rem;
@@ -1001,72 +975,33 @@
     line-height: 2.4rem;
   }
 
-  /* кнопка открыть / закрыть */
-  .qaToggle {
-    display: block;
-    width: 35.8rem;
+  .answer_toggle {
     height: 5.1rem;
     margin-top: 2.5rem;
-    border: none;
-    background-color: transparent;
-    background-image: url(../images/btmob.svg);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    font-family: 'Ermilov';
-    font-weight: 700;
     font-size: 1.6rem;
-    color: #ffffff;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all ease 0.2s;
-  }
-
-  .qa.open .qaToggle {
-    background-image: url(../images/btmob2.svg);
-    color: #ec2a7c;
-  }
-
-  @media (hover: hover) {
-    .qaToggle:hover {
-      background-image: url(../images/btmob2.svg);
-      color: #ec2a7c;
-    }
-
-    .qa.open .qaToggle:hover {
-      background-image: url(../images/btmobhover2.svg);
-      color: #ffffff;
-    }
   }
 
   /* ещё статьи */
-  .moreArticles {
+  .related_articles {
     display: flex;
     gap: 1.6rem;
     height: auto;
     padding: 30.6rem 0 1.3rem 3.2rem;
   }
 
-  .toTop {
-    top: 3.8rem;
-    height: 17.3rem;
-    padding: 0 0 0.6rem;
-    background-image: url(../images/Striptab.svg);
-    font-size: 1.7rem;
-  }
-
-  .moreLabel {
+  .related_label {
     top: 22.4rem;
     left: 3.2rem;
     font-size: 1.3rem;
   }
 
-  .moreTitle {
+  .related_heading {
     top: 25.4rem;
     left: 3.2rem;
     font-size: 2.2rem;
   }
 
-  .article {
+  .related_card {
     position: relative;
     top: 0;
     left: 0;
@@ -1074,16 +1009,16 @@
     height: 30.2rem;
   }
 
-  .article3 {
+  .related_card_3 {
     height: 30.2rem;
   }
 
-  .article::before {
+  .related_card::before {
     height: 12.9rem;
     background-size: 6.4rem auto;
   }
 
-  .articleTags {
+  .related_tags {
     flex-wrap: wrap;
     row-gap: 1rem;
     top: 14.5rem;
@@ -1092,30 +1027,30 @@
     transform-origin: left top;
   }
 
-  .articleTags1 {
+  .related_tags_1 {
     width: 18.1rem;
     height: 8.2rem;
     background-image: url(../images/tagstab1.svg);
   }
 
-  .articleTags3 {
+  .related_tags_3 {
     width: 10.3rem;
     height: 8.2rem;
     background-image: url(../images/tagstab3.svg);
   }
 
-  .articleTags3 .articleTag:nth-child(2) {
+  .related_tags_3 .related_tag:nth-child(2) {
     width: 10.3rem;
   }
 
-  .articleSoon {
+  .article_soon {
     top: 19.4rem;
     left: 1.6rem;
     font-size: 1.7rem;
   }
 
-  .article1 .articleSoon,
-  .article3 .articleSoon {
+  .related_card_1 .article_soon,
+  .related_card_3 .article_soon {
     top: 23.8rem;
   }
 }

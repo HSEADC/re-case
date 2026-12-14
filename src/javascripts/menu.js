@@ -1,5 +1,5 @@
 var dropdown = document.querySelector('.dropdown')
-var dropdownToggle = document.querySelector('.dropdownToggle')
+var dropdownToggle = document.querySelector('.dropdown_toggle')
 
 dropdownToggle.addEventListener('click', function () {
   dropdown.classList.toggle('open')
@@ -15,7 +15,7 @@ var burger = document.querySelector('.burger')
 
 if (burger) {
   burger.addEventListener('click', function () {
-    document.body.classList.toggle('menuOpen')
+    document.body.classList.toggle('menu_open')
     window.scrollTo(0, 0)
   })
 }

@@ -1,6 +1,9 @@
 /* компьютер в шапке  */
 .computer {
-  animation: levitate 4s ease-in-out infinite;
+  animation-name: levitate;
+  animation-duration: 4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
 @keyframes levitate {
@@ -16,28 +19,31 @@
 /* звёздочки в шапке */
 .bubble {
   opacity: 0;
-  animation: bubbleUp 8s ease-in infinite;
+  animation-name: bubbleUp;
+  animation-duration: 8s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
 }
 
-.bubble1 {
+.bubble_1 {
   animation-duration: 9s;
   animation-delay: -1s;
 }
-.bubble2 {
+.bubble_2 {
   animation-duration: 7s;
   animation-delay: -4s;
   animation-name: bubbleUpLeft;
 }
-.bubble3 {
+.bubble_3 {
   animation-duration: 10s;
   animation-delay: -6s;
 }
-.bubble4 {
+.bubble_4 {
   animation-duration: 6.5s;
   animation-delay: -2.5s;
   animation-name: bubbleUpLeft;
 }
-.bubble5 {
+.bubble_5 {
   animation-duration: 8s;
   animation-delay: -5s;
 }
@@ -106,7 +112,10 @@
   .banner_sticker_message {
     --float-x: 1.2rem;
     --float-y: -1.6rem;
-    animation: stickerFloat 5.2s ease-in-out infinite;
+    animation-name: stickerFloat;
+    animation-duration: 5.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
 
   .hero_sticker_right {
@@ -130,30 +139,41 @@
 
   .jungli_stage {
     --card-delay: calc(var(--card-offset) * var(--card-step));
-    animation: jungliCardMove var(--card-cycle) ease-in-out var(--card-delay) infinite;
+    animation-name: jungliCardMove;
+    animation-duration: var(--card-cycle);
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--card-delay);
+    animation-iteration-count: infinite;
   }
 
   .stage_active_background {
-    animation: jungliCardReveal var(--card-cycle) ease-in-out var(--card-delay) infinite;
+    animation-name: jungliCardReveal;
+    animation-duration: var(--card-cycle);
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--card-delay);
+    animation-iteration-count: infinite;
   }
 
   .stage_active_background .decor_burst {
-    animation: stageStarSway var(--card-cycle) ease-in-out var(--card-delay) infinite;
+    animation-name: stageStarSway;
+    animation-duration: var(--card-cycle);
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--card-delay);
+    animation-iteration-count: infinite;
   }
 
   .stage_active_text {
-    animation: jungliCardScale var(--card-cycle) ease-in-out var(--card-delay) infinite;
-  }
-
-  .stage_active_text p {
-    animation: jungliCardColor var(--card-cycle) step-end var(--card-delay) infinite;
+    animation-name: jungliCardScale;
+    animation-duration: var(--card-cycle);
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--card-delay);
+    animation-iteration-count: infinite;
   }
 
   .junior_path_stages:focus-visible .jungli_stage,
   .junior_path_stages:focus-visible .stage_active_background,
   .junior_path_stages:focus-visible .decor_burst,
-  .junior_path_stages:focus-visible .stage_active_text,
-  .junior_path_stages:focus-visible .stage_active_text p {
+  .junior_path_stages:focus-visible .stage_active_text {
     animation-play-state: paused;
   }
 }
@@ -161,10 +181,12 @@
 @keyframes jungliCardMove {
   0%, 16%, 100% {
     opacity: 1;
+    border-radius: 15rem;
     transform: translateX(0) scale(1);
   }
   20%, 36% {
     opacity: 1;
+    border-radius: 2rem;
     transform: translateX(-49.45rem) scale(0.786);
   }
   40%, 56% {
@@ -177,6 +199,7 @@
   }
   80%, 96% {
     opacity: 1;
+    border-radius: 2rem;
     transform: translateX(52.45rem) scale(0.786);
   }
 }
@@ -191,144 +214,212 @@
 }
 
 @keyframes stageStarSway {
-  0%, 16%, 100% { transform: none; }
-  4%, 12% { transform: translate(var(--star-shift), -0.5rem) rotate(var(--star-tilt)); }
-  8% { transform: translate(calc(-0.4 * var(--star-shift)), 0.4rem) rotate(calc(-0.4 * var(--star-tilt))); }
+  0%, 16%, 100% {
+    transform: none;
+  }
+  4%, 12% {
+    transform: translate(var(--star-shift), -0.5rem) rotate(var(--star-tilt));
+  }
+  8% {
+    transform:
+      translate(calc(-0.4 * var(--star-shift)), 0.4rem)
+      rotate(calc(-0.4 * var(--star-tilt)));
+  }
 }
 
 @keyframes jungliCardScale {
   0%, 16%, 100% {
+    color: var(--card-active-text, var(--white));
     transform: scale(1);
   }
   20%, 96% {
+    color: var(--pink);
     transform: scale(0.78);
-  }
-}
-
-@keyframes jungliCardColor {
-  0%, 98%, 100% {
-    color: var(--card-text, #fff);
-  }
-  18% {
-    color: #f869c0;
   }
 }
 
 /* ряды карточек «О проекте» */
 @media (prefers-reduced-motion: no-preference) {
-  .aboutReasonRow.ready .aboutReasonTrack {
-    animation: aboutReasonSlide var(--reason-duration) linear infinite;
+  .about_reason_row.ready .about_reason_track {
+    animation-name: aboutReasonSlide;
+    animation-duration: var(--reason-duration);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
     animation-direction: var(--reason-direction, normal);
     animation-play-state: paused;
   }
 
-  .aboutReasonRow.inView:not(:focus-visible) .aboutReasonTrack {
+  .about_reason_row.in_view:not(:focus-visible) .about_reason_track {
     animation-play-state: running;
   }
 
-  .aboutReasonRow3.inView:has(.aboutReasonFace:hover) .aboutReasonTrack {
+  .about_reason_row_2.in_view:has(.about_reason_run > img:hover) .about_reason_track,
+  .about_reason_row_3.in_view:has(.about_reason_face:hover) .about_reason_track {
     animation-play-state: paused;
   }
 
-  .aboutReasonMood > .aboutBubble {
+  .about_reason_mood > .sticker {
     transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
   }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about_reason_row_2 .about_reason_run > img {
+    animation-name: aboutReasonStarSpin;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+
+  .about_reason_row_2 .about_reason_run > img:hover {
+    animation-play-state: running;
+  }
+
+  .about_answers .sticker {
+    transition: transform 0.45s ease-out;
+  }
+
+  .about_answers .sticker_slot:hover .sticker {
+    transform: translateZ(-22rem) rotateX(27deg) rotateY(-17deg) rotate(var(--sticker-angle));
+  }
+}
+
+@keyframes aboutReasonStarSpin {
+  to {
+    rotate: 1turn;
+  }
+}
+
 @keyframes aboutReasonSlide {
-  from { transform: translateX(var(--reason-start)); }
-  to { transform: translateX(calc(var(--reason-start) - 50%)); }
+  from {
+    transform: translateX(var(--reason-start));
+  }
+  to {
+    transform: translateX(calc(var(--reason-start) - 50%));
+  }
 }
 
 /* звёзды и проценты */
-.aboutStatScene:is(:hover, :focus-visible) .aboutStatStar {
+.about_stat_scene:is(:hover, :focus-visible) .about_stat_star {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aboutPercentScale {
+  .about_percent_scale {
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
-  .aboutStatStar {
+  .about_stat_star {
     transform: scale(0.18) rotate(var(--start-angle));
     transition: transform 0.52s cubic-bezier(0.22, 0.8, 0.3, 1.12), opacity 0.3s ease;
   }
 
-  .aboutStatScene:is(:hover, :focus-visible) .aboutPercentScale {
+  .about_stat_scene:is(:hover, :focus-visible) .about_percent_scale {
     transform: scale(1.1);
   }
 
-  .aboutStatScene:is(:hover, :focus-visible) .aboutStatStar {
+  .about_stat_scene:is(:hover, :focus-visible) .about_stat_star {
     transform: scale(1) rotate(0);
   }
 
-  .aboutStatScene:is(:hover, :focus-visible) .aboutPercent {
-    animation: aboutPercentSway 2.4s ease-in-out 0.15s infinite;
+  .about_stat_scene:is(:hover, :focus-visible) .about_percent {
+    animation-name: aboutPercentSway;
+    animation-duration: 2.4s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0.15s;
+    animation-iteration-count: infinite;
   }
 }
 
 @keyframes aboutPercentSway {
-  0%, 50%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-2.8deg); }
-  75% { transform: rotate(2.8deg); }
+  0%, 50%, 100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-2.8deg);
+  }
+  75% {
+    transform: rotate(2.8deg);
+  }
 }
 
 /* облако, сообщения и звёзды «О проекте» */
 @media (prefers-reduced-motion: no-preference) {
-  .aboutPromiseWave::before {
-    transform: translateY(var(--wave-offset, 0px));
+  .about_promise_wave::before {
+    transform: translateY(max(-0.55rem, var(--wave-offset, 0px)));
   }
 
-  .aboutAnswers .aboutBubble {
-    animation: stickerFloat 5.2s ease-in-out infinite;
+  .about_answers .sticker_slot {
+    animation-name: stickerFloat;
+    animation-duration: 5.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
     animation-play-state: paused;
   }
 
-  .aboutAnswers .aboutAnswer2,
-  .aboutAnswers .aboutAnswer5 {
+  .about_answers .about_answer_2,
+  .about_answers .about_answer_5 {
     --float-x: -0.6rem;
     animation-duration: 6s;
     animation-delay: -2s;
   }
 
-  .aboutAnswers .aboutAnswer3,
-  .aboutAnswers .aboutAnswer6 {
+  .about_answers .about_answer_3,
+  .about_answers .about_answer_6 {
     animation-duration: 6.8s;
     animation-delay: -4s;
   }
 
-  .aboutAnswers .aboutAnswer4 {
+  .about_answers .about_answer_4 {
     --float-x: -0.6rem;
     animation-delay: -2.6s;
   }
 
-  .aboutAnswerStar1,
-  .aboutAnswerStar2 {
-    animation: aboutAnswerStarRock 5.4s ease-in-out infinite;
+  .about_answer_star_left,
+  .about_answer_star_right {
+    animation-name: aboutStarSway;
+    animation-duration: 5.4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
     animation-play-state: paused;
   }
 
-  .aboutAnswerStar2 {
+  .about_answer_star_right {
     animation-delay: -2.7s;
   }
 
-  .aboutAnswers.inView :is(.aboutBubble, .aboutAnswerStar1, .aboutAnswerStar2) {
+  .about_answers.in_view :is(
+    .sticker_slot:not(:hover),
+    .about_answer_star_left,
+    .about_answer_star_right
+  ) {
     animation-play-state: running;
   }
 }
 
 @keyframes stickerFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: var(--float-x, 0.6rem) var(--float-y, -0.9rem); }
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--float-x, 0.6rem) var(--float-y, -0.9rem);
+  }
 }
 
-@keyframes aboutAnswerStarRock {
-  0%, 100% { transform: rotate(-20deg); }
-  50% { transform: rotate(20deg); }
+@keyframes aboutStarSway {
+  0%, 100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -9deg;
+  }
+  75% {
+    rotate: 9deg;
+  }
 }
 
-/* меню в подвале */
+/* раскрытие «Пути джуна» */
 @media (hover: hover) {
   .footer_menu :is(.footer_menu_menu_item, summary):hover,
   .footer_menu_column_submenu > li > *:hover {
@@ -342,20 +433,27 @@
     transition: opacity 0.18s ease-out;
   }
 
+  .header_path_menu[open] .header_path_submenu > li,
   .footer_menu_column[open] .footer_menu_column_submenu > li {
-    animation: jungliFooterSubmenuReveal 0.26s ease-out var(--submenu-delay, 0s) both;
+    animation-name: pathMenuReveal;
+    animation-duration: 0.26s;
+    animation-timing-function: ease-out;
+    animation-delay: var(--submenu-delay, 0s);
+    animation-fill-mode: both;
   }
 
+  .header_path_submenu > li:nth-child(2),
   .footer_menu_column_submenu > li:nth-child(2) {
     --submenu-delay: 0.075s;
   }
 
+  .header_path_submenu > li:nth-child(3),
   .footer_menu_column_submenu > li:nth-child(3) {
     --submenu-delay: 0.15s;
   }
 }
 
-@keyframes jungliFooterSubmenuReveal {
+@keyframes pathMenuReveal {
   from {
     opacity: 0;
     transform: translateY(-0.65rem);
@@ -370,12 +468,20 @@
 /* буквы в подвале */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .wordmark_letter:hover > span {
-    animation: jungliFooterLetterJump 0.54s ease-out;
+    animation-name: jungliFooterLetterJump;
+    animation-duration: 0.54s;
+    animation-timing-function: ease-out;
   }
 }
 
 @keyframes jungliFooterLetterJump {
-  0%, 66%, 100% { transform: translateY(0); }
-  36% { transform: translateY(-1.8rem); }
-  83% { transform: translateY(-0.5rem); }
+  0%, 66%, 100% {
+    transform: translateY(0);
+  }
+  36% {
+    transform: translateY(-1.8rem);
+  }
+  83% {
+    transform: translateY(-0.5rem);
+  }
 }

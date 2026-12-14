@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="../images/logo_mark.svg" />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <link rel="stylesheet" href="../stylesheets/styleguide.css" />
     <title>Стайлгайд — Джунгли</title>
@@ -14,13 +14,28 @@
         <img src="../images/logo.svg" alt="" />
       </a>
       <nav class="header_navigation" aria-label="Главное меню">
-        <a class="pill_about" href="./about.html"><span class="pill_about_text">о проекте</span></a>
-        <a class="pill_junior_path" href="./interview.html"><span class="pill_junior_path_text">путь джуна</span></a>
-        <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+        <a class="pill_about" href="./about.html">
+          <span class="pill_about_text">о проекте</span>
+        </a>
+        <a class="pill_junior_path header_path_link" href="./interview.html">
+          <span class="pill_junior_path_text">путь джуна</span>
+        </a>
+        <details class="pill_junior_path header_path_menu">
+          <summary><span class="pill_junior_path_text">путь джуна</span></summary>
+          <ul class="header_path_submenu">
+            <li><a href="./interview.html">статьи</a></li>
+            <li>словарь</li>
+            <li>поддержка</li>
+          </ul>
+        </details>
+        <span class="pill_test_archive">
+          <span class="pill_test_archive_text">архив тестовых</span>
+        </span>
         <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
 
+    <script type="module" src="../javascripts/path-menu.js"></script>
     <script type="module" src="../javascripts/styleguide.js"></script>
   </body>
 </html>

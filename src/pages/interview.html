@@ -1,315 +1,726 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="interview_document">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="../images/logo_mark.svg" />
     <link rel="stylesheet" href="../stylesheets/style.css" />
-    <title>Интервью HR</title>
+    <link rel="stylesheet" href="../stylesheets/interview.css" />
+    <title>Интервью с HR ВТБ №1 — Джунгли</title>
   </head>
-  <body class="interviewPage">
-    <section class="interviewHero">
+  <body class="interview_page">
+    <section class="interview_hero">
       <header class="header">
         <div class="site_header desktop_header">
           <a class="logo_mark" href="../index.html" aria-label="Джунгли — главная">
-            <img src="../images/logo.svg" alt="" />
+            <img src="../images/logo_mark.svg" alt="" />
           </a>
           <nav class="header_navigation" aria-label="Главное меню">
-            <a class="pill_about" href="./about.html"><span class="pill_about_text">о проекте</span></a>
-            <a class="pill_junior_path" href="./interview.html" aria-current="page"><span class="pill_junior_path_text">путь джуна</span></a>
-            <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+            <a class="pill_about" href="./about.html">
+              <span class="pill_about_text">о проекте</span>
+            </a>
+            <details class="pill_junior_path header_path_menu header_path_current">
+              <summary><span class="pill_junior_path_text">путь джуна</span></summary>
+              <ul class="header_path_submenu">
+                <li><a href="./interview.html" aria-current="page">статьи</a></li>
+                <li>словарь</li>
+                <li>поддержка</li>
+              </ul>
+            </details>
+            <span class="pill_test_archive">
+              <span class="pill_test_archive_text">архив тестовых</span>
+            </span>
             <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
           </nav>
         </div>
-        <a class="logo" href="../index.html"></a>
+        <a class="logo" href="../index.html" aria-label="Джунгли — главная"></a>
         <button class="burger" type="button" aria-label="Меню"></button>
-        <nav class="mainMenu">
+        <nav class="main_menu">
           <div class="dropdown">
-            <button class="mainMenuLink menuWay dropdownToggle active" type="button">
+            <button class="main_menu_link menu_way dropdown_toggle active" type="button">
               Путь джуна
             </button>
-            <div class="dropdownMenu">
+            <div class="dropdown_menu">
               <a
-                class="mainMenuLink menuInterview active"
+                class="main_menu_link menu_interview active"
                 href="./interview.html"
                 aria-current="page"
                 >Интервью HR</a
               >
             </div>
           </div>
-          <a class="mainMenuLink menuAbout" href="./about.html">О проекте</a>
+          <a class="main_menu_link menu_about" href="./about.html">О проекте</a>
         </nav>
       </header>
 
       <div class="cover">
         <div class="computer"></div>
+        <img
+          class="decor_burst cover_decor_burst cover_decor_burst_small interview_desktop_only"
+          src="../images/interview-star-small.svg"
+          width="119"
+          height="117"
+          alt=""
+        />
+        <img
+          class="decor_burst cover_decor_burst cover_decor_burst_large interview_desktop_only"
+          src="../images/interview-star-large.svg"
+          width="293"
+          height="290"
+          alt=""
+        />
       </div>
 
       <p class="breadcrumbs">Путь Джуна  /  Советы от HR  /  IT</p>
 
-      <div class="heroTags">
-        <span class="heroTag">Интервью</span>
-        <span class="heroTag">Разработка</span>
-        <span class="heroTag">IT</span>
+      <div class="tags">
+        <span class="chip">Интервью</span>
+        <span class="chip">Разработка</span>
+        <span class="chip">IT</span>
       </div>
 
-      <h1 class="interviewTitle">Интервью с HR ВТБ №1</h1>
+      <h1 class="interview_title">Интервью с HR ВТБ №1</h1>
 
       <div class="meta">
-        <div class="metaItem">
-          <p class="metaLabel">Тема</p>
-          <p class="metaText">
-            Вопросы, которые хочется задать HR <br class="hideMobile" />перед первым шагом
+        <div class="meta_item">
+          <p class="meta_label">Тема</p>
+          <p class="meta_text">
+            Вопросы, которые хочется задать HR <br class="hide_mobile" />перед первым шагом
           </p>
         </div>
-        <div class="metaItem">
-          <p class="metaLabel">Интервьюер</p>
-          <p class="metaText">Чехерия Нино</p>
+        <div class="meta_item">
+          <p class="meta_label">Интервьюер</p>
+          <p class="meta_text">Чехерия Нино</p>
         </div>
-        <div class="metaItem">
-          <p class="metaLabel">Время чтения</p>
-          <p class="metaText">6-7 минут</p>
+        <div class="meta_item">
+          <p class="meta_label">Время чтения</p>
+          <p class="meta_text">6-7 минут</p>
         </div>
-        <div class="metaItem">
-          <p class="metaLabel">Формат</p>
-          <p class="metaText">Текст</p>
+        <div class="meta_item">
+          <p class="meta_label">Дата</p>
+          <p class="meta_text"><time datetime="2026-10-16">16.10.2026</time></p>
         </div>
       </div>
 
-      <div class="bubble bubble1"></div>
-      <div class="bubble bubble2"></div>
-      <div class="bubble bubble3"></div>
-      <div class="bubble bubble4"></div>
-      <div class="bubble bubble5"></div>
+      <div class="bubble bubble_1"></div>
+      <div class="bubble bubble_2"></div>
+      <div class="bubble bubble_3"></div>
+      <div class="bubble bubble_4"></div>
+      <div class="bubble bubble_5"></div>
     </section>
 
     <section class="interview" id="interview">
-      <aside class="questionsMenu">
-        <button class="navToggle" type="button">Навигация</button>
-        <p class="questionsTitle">Навигация</p>
-        <nav class="questionsList">
-          <a class="questionLink active" href="#q1">
-            <span class="questionNum">01</span>
-            <span class="questionText">
+      <aside class="toc">
+        <button
+          class="toc_toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="interviewQuestions"
+        >
+          Навигация
+        </button>
+        <p class="toc_title">Навигация</p>
+        <nav class="toc_list" id="interviewQuestions" aria-label="Вопросы интервью">
+          <a class="toc_question active" href="#q1">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>1</span>
+            <span class="toc_text">
               Сколько стажёров и джунов вы наняли за год и на какие позиции?
             </span>
           </a>
-          <a class="questionLink" href="#q2">
-            <span class="questionNum">02</span>
-            <span class="questionText">
-              Сколько откликов приходит на стажёрскую вакансию и устраивает ли вас их количество?
+          <a class="toc_question" href="#q2">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>2</span>
+            <span class="toc_text">
+              Сколько откликов приходит на стажёрскую вакансию и устраивает ли вас
+              их количество?
             </span>
           </a>
-          <a class="questionLink" href="#q3">
-            <span class="questionNum">03</span>
-            <span class="questionText">
-              Был ли опыт у последнего нанятого джуна или стажёра и на каком этапе отсеивается больше всего кандидатов?
+          <a class="toc_question" href="#q3">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>3</span>
+            <span class="toc_text">
+              Был ли опыт у последнего нанятого джуна или стажёра и на каком этапе отсеивается
+              больше всего кандидатов?
             </span>
           </a>
-          <a class="questionLink" href="#q4">
-            <span class="questionNum">04</span>
-            <span class="questionText">
-              Как часто вы нанимаете джунов без требуемого опыта и откликаются ли они на такие вакансии?
+          <a class="toc_question" href="#q4">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>4</span>
+            <span class="toc_text">
+              Как часто вы нанимаете джунов без требуемого опыта и откликаются ли они на такие
+              вакансии?
             </span>
           </a>
-          <a class="questionLink" href="#q5">
-            <span class="questionNum">05</span>
-            <span class="questionText">
-              Рассмотрели бы вы кандидата без опыта, но с отличным тестовым заданием?
+          <a class="toc_question" href="#q5">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>5</span>
+            <span class="toc_text">
+              Рассмотрели бы вы кандидата без опыта, но с отличным тестовым заданием?
             </span>
           </a>
-          <a class="questionLink" href="#q6">
-            <span class="questionNum">06</span>
-            <span class="questionText">
-              Бывали ли отказы кандидатам из-за возраста и влияет ли возраст на решение о найме?
+          <a class="toc_question" href="#q6">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>6</span>
+            <span class="toc_text">
+              Бывали ли отказы кандидатам из-за возраста и влияет ли возраст на решение о найме?
             </span>
           </a>
-          <a class="questionLink" href="#q7">
-            <span class="questionNum">07</span>
-            <span class="questionText">
-              Есть ли тестовые задания для стажёров и джунов и какой процент кандидатов их успешно выполняет?
+          <a class="toc_question" href="#q7">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>7</span>
+            <span class="toc_text">
+              Есть ли тестовые задания для стажёров и джунов и какой процент кандидатов
+              их успешно выполняет?
             </span>
           </a>
-          <a class="questionLink" href="#q8">
-            <span class="questionNum">08</span>
-            <span class="questionText">
+          <a class="toc_question" href="#q8">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>8</span>
+            <span class="toc_text">
               Какая самая частая ошибка джунов при собеседованиях?
             </span>
           </a>
-          <a class="questionLink" href="#q9">
-            <span class="questionNum">09</span>
-            <span class="questionText">
-              Что бы вы посоветовали новичкам, которые только начинают карьеру?
+          <a class="toc_question" href="#q9">
+            <span class="toc_number"><span class="interview_mobile_only">0</span>9</span>
+            <span class="toc_text">
+              Что бы вы посоветовали новичкам, которые только начинают карьеру?
             </span>
           </a>
         </nav>
       </aside>
 
-      <div class="answers">
-        <article class="qa" id="q1">
-          <p class="qaLabel">Вопрос 01</p>
-          <p class="qaQuestion">Сколько стажеров и джунов вы наняли за последний год и на какие позиции?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Признаюсь честно, последний год у меня не было стажёров и джунов, но вот предыдущий опыт в Альфа-Банке: я вела программу стажировок для студентов. В ТрансКапиталБанке, в финансовый департамент IT, мы подбирали студентов на практику, а потом трудоустраивали их в банк, то есть большие масштабы. Если говорить об Альфа-Банке, то мы там устраивали по 30–40 стажёров, в ТрансКапиталБанке было поменьше, там было, наверное, до пяти человек в месяц, то есть был более прицельный подбор.</p>
+      <div class="interview_article">
+        <article class="question_block" id="q1">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>1</span></span>
+            Вопрос<span class="interview_mobile_only"> 01</span>
+          </p>
+          <p class="question_card">
+            Сколько стажеров и джунов вы наняли за последний
+            год<br class="interview_desktop_only" /> и на какие позиции?
+          </p>
+          <p id="q1_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q1_answer" class="answer_text">
+            <p>
+              — Признаюсь честно, последний год у меня не было стажёров и джунов,
+              но вот предыдущий опыт в Альфа-Банке: я вела программу стажировок
+              для студентов.<br class="interview_desktop_only" /> В ТрансКапиталБанке,
+              в финансовый департамент IT, мы подбирали студентов на практику, а потом
+              трудоустраивали их в банк, то есть большие масштабы. Если говорить об Альфа-Банке,
+              то мы там устраивали по 30–40 стажёров, в ТрансКапиталБанке было поменьше,
+              там было, наверное, до пяти человек в месяц, то есть был более прицельный подбор.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Масштабы найма джунов и стажёров зависят от компании: где-то набирают десятки новичков, а где-то — единицы. Поэтому важно искать не только крупные программы стажировок, но и небольшие наборы с более прицельным отбором.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q1_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Масштабы найма джунов и стажёров зависят от компании: где-то набирают
+            десятки новичков, а где-то — единицы. Поэтому важно искать не только крупные
+            программы стажировок, но и небольшие наборы с более прицельным отбором.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q1_answer_label q1_answer q1_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q2">
-          <p class="qaLabel">Вопрос 02</p>
-          <p class="qaQuestion">Сколько откликов обычно приходит на одну стажерскую вакансию, достаточно ли или хотелось бы, чтобы было меньше?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Ну, чем больше, тем лучше всегда. И, как правило, эти заявки проходили после объявления набора, или мы участвовали в мероприятиях для студентов, выезжали в вузы, собирали эти заявки. И, ну, всегда понятно, что чем больше воронка, тем лучше, тем больше вероятность, что мы найдём перспективного, хорошего студента, она выше всегда. Но вот если посчитать по памяти статистику, из 10 один всегда проходил.</p>
+        <article class="question_block" id="q2">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>2</span></span>
+            Вопрос<span class="interview_mobile_only"> 02</span>
+          </p>
+          <p class="question_card">
+            Сколько откликов обычно приходит на одну стажерскую вакансию, достаточно
+            ли или хотелось бы чтобы было меньше?
+          </p>
+          <p id="q2_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q2_answer" class="answer_text">
+            <p>
+              — Ну, чем больше, тем лучше всегда. И, как правило, эти заявки проходили после
+              объявления набора, или мы участвовали в мероприятиях для студентов, выезжали
+              в вузы, собирали эти заявки. И, ну, всегда понятно, что чем больше воронка,
+              тем лучше, тем больше вероятность, что мы найдём перспективного, хорошего
+              студента, она выше всегда. Но вот если посчитать по памяти статистику, из 10 один
+              всегда проходил.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> По опыту HR, отбор проходит примерно каждый десятый кандидат. Поэтому джунам важно не ограничиваться одним откликом, а подавать заявки в разные компании и участвовать в карьерных мероприятиях, чтобы повысить свои шансы на трудоустройство.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q2_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> По опыту HR, отбор проходит примерно каждый десятый кандидат. Поэтому
+            джунам важно не ограничиваться одним откликом, а подавать заявки в разные компании
+            и участвовать в карьерных мероприятиях, чтобы повысить свои шансы
+            на трудоустройство.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q2_answer_label q2_answer q2_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q3">
-          <p class="qaLabel">Вопрос 03</p>
-          <p class="qaQuestion">Вспомните последнего джуна или стажёра, которого взяли. Был ли у него опыт? И на каком этапе отсеивается большое количество людей?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Так, ну, про джуна могу рассказать опыт. Это был HR-департамент. В рамках тоже какого-то мероприятия мы собирали эти заявки и выбрали девушку себе в подразделение. Она у нас стажировалась год, писала дипломную работу, потом устроилась на джуниора, HR-ассистента, потом она стала специалистом, потом руководителем подразделения. И вот сейчас мы до сих пор общаемся, она HR-бизнес-партнёр, то есть это высшая ступень, только уже не в Альфа-Банке, а в Газпромбанке. Это всегда так приятно, когда стоишь в начале и ведёшь за руку, и потом видишь результат, что человек добился успеха.</p>
-            <p>Что касается этапа, на чём сыпятся студенты, наверное, это на своей мотивации и на условиях, которые предлагает компания. Потому что где-то это очень гибкий график, где-то можно работать во время учёбы, где-то есть жёсткие рамки, например, работать в первую половину дня или определённое количество часов в неделю. И вот на этом этапе калибровки, когда мы смотрим, совпадает ли мотивация студента, совпадают ли условия, которые предлагает компания, где-то это платные стажировки, где-то бесплатные, вот на этом этапе из-за несовпадения мотивации и условий больше всего отваливается.</p>
+        <article class="question_block" id="q3">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>3</span></span>
+            Вопрос<span class="interview_mobile_only"> 03</span>
+          </p>
+          <p class="question_card">
+            Вспомните последнего джуна или стажера которого
+            взяли.<br class="interview_desktop_only" /> Был ли у него опыт? И на каком этапе
+            отсеивается большое количество людей?
+          </p>
+          <p id="q3_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q3_answer" class="answer_text">
+            <p>
+              — Так, ну, про джуна могу рассказать опыт. Это был HR-департамент. В рамках тоже
+              какого-то мероприятия мы собирали эти заявки и выбрали девушку себе
+              в подразделение. Она у нас стажировалась год, писала дипломную работу, потом
+              устроилась на джуниора, HR-ассистента, потом она стала специалистом, потом
+              руководителем подразделения. И вот сейчас мы до сих пор общаемся,
+              она HR-бизнес-партнёр, то есть это высшая ступень, только уже не в Альфа-Банке,
+              а в Газпромбанке. Это всегда так приятно, когда
+              стоишь<br class="interview_desktop_only" />
+              в начале<br class="interview_desktop_only" /> и ведёшь за руку, и потом видишь
+              результат, что человек добился успеха.
+            </p>
+            <p>
+              Что касается этапа, на чём сыпятся студенты, наверное, это на своей мотивации
+              и на условиях, которые предлагает компания. Потому что где-то это очень гибкий
+              график, где-то можно работать во время учёбы, где-то есть жёсткие рамки, например,
+              работать в первую половину дня или определённое количество часов в неделю.
+              И вот на этом этапе калибровки, когда мы смотрим, совпадает ли мотивация студента,
+              совпадают ли условия, которые предлагает компания, где-то это платные стажировки,
+              где-то бесплатные, вот на этом этапе из-за несовпадения мотивации и условий больше
+              всего отваливается.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Отсутствие опыта не мешает джуну построить успешную карьеру. Главное — заранее оценить условия стажировки: график, нагрузку и оплату. Именно несовпадение ожиданий с условиями компании чаще всего становится причиной отказа от дальнейшего отбора.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q3_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Отсутствие опыта не мешает джуну построить успешную карьеру. Главное —
+            заранее оценить условия стажировки: график, нагрузку и оплату. Именно несовпадение
+            ожиданий с условиями компании чаще всего становится причиной отказа от дальнейшего
+            отбора.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q3_answer_label q3_answer q3_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q4">
-          <p class="qaLabel">Вопрос 04</p>
-          <p class="qaQuestion">В вакансии написано, что требуется опыт «от одного года». Сколько из нанятых джунов по этому требованию реально соответствовали? Откликается ли кто-то без этого опыта?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Ну, вообще, мне кажется, для позиции джуна опыт работы не должен предусматриваться, на то он и джун, что без опыта. Но если действительно стоит требование — какой-то минимальный опыт работы или, может, стажировки, такое иногда бывает, откликаются и даже откликаются без опыта, но, допустим, пишут сопроводительное письмо, что были какие-то проекты, сам что-то делал для себя похожее. Таких кандидатов тоже рассматривали, почему нет?</p>
-            <p>Самое главное, чтобы кандидат отметил, что если, допустим, опыт не зафиксирован в трудовой книжке, не подтверждён, хотя бы должен написать, что в течение какого-то времени была работа в вузе, участвовал в проекте, будучи не оформленным в какую-то компанию, либо даже какая-то форма ИП — это тоже опыт, он тоже учитывается. И если кандидат может рассказать, подтвердить, закрепить рекомендациями от работодателя либо от преподавателей, которые принимали работу, то это обязательно надо указать в резюме.</p>
+        <article class="question_block" id="q4">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>4</span></span>
+            Вопрос<span class="interview_mobile_only"> 04</span>
+          </p>
+          <p class="question_card">
+            В вакансии написано, что требуется опыт «от одного
+            года».<br class="interview_desktop_only" /> Сколько из нанятых джунов по этому
+            требованию реально соответствовали?<br class="interview_desktop_only" /> Откликается
+            ли кто-то без этого опыта?
+          </p>
+          <p id="q4_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q4_answer" class="answer_text">
+            <p>
+              — Ну, вообще, мне кажется, для позиции джуна опыт работы не должен
+              предусматриваться, на то он и джун, что без опыта. Но если действительно стоит
+              требование — какой-то минимальный опыт работы или, может, стажировки, такое иногда
+              бывает, откликаются и даже откликаются без опыта, но, допустим, пишут
+              сопроводительное письмо, что были какие-то проекты, сам что-то делал для себя
+              похожее. Таких кандидатов тоже рассматривали, почему нет?
+            </p>
+            <p>
+              Самое главное, чтобы кандидат отметил, что если, допустим, опыт не зафиксирован
+              в трудовой книжке, не подтверждён, хотя бы должен написать, что в течение
+              какого-то времени была работа в вузе, участвовал в проекте, будучи не оформленным
+              в какую-то компанию, либо даже какая-то форма ИП — это тоже опыт, он тоже
+              учитывается. И если кандидат может рассказать, подтвердить, закрепить
+              рекомендациями от работодателя либо от преподавателей, которые принимали работу,
+              то это обязательно надо указать в резюме.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Даже если в вакансии указан опыт от года, нужно пробовать откликаться, даже если его нет. Учебные, личные проекты и стажировки тоже считаются опытом. Главное — указать их в резюме и суметь подтвердить свои навыки.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q4_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Даже если в вакансии указан опыт от года, нужно пробовать откликаться,
+            даже если его нет. Учебные, личные проекты и стажировки тоже считаются опытом.
+            Главное — указать их в резюме и суметь подтвердить свои навыки.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q4_answer_label q4_answer q4_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q5">
-          <p class="qaLabel">Вопрос 05</p>
-          <p class="qaQuestion">Допустим, ситуация: у человека совсем нет опыта (нигде не работал, не было проектов, может, он даже не студент) и он сам начал заниматься этим направлением и сделал отличное тестовое. Что делать с таким кандидатом?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Как правило, здесь решение за руководителем, который нанимает к себе в команду, насколько он гибкий в этом плане. Для кого-то это обязательно определённый вуз, факультет и, допустим, опыт работы, а для кого-то, если он видит, что кандидат выполнил тестовое задание на отлично и прошёл хорошо, и он уверен, что кандидат самостоятельно это сделал, тогда да. Опять же, это решение руководителя нанимающего. HR, конечно, может поспособствовать этому, если он видит потенциал и мотивацию кандидата, но последнее слово за руководителем всегда.</p>
+        <article class="question_block" id="q5">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>5</span></span>
+            Вопрос<span class="interview_mobile_only"> 05</span>
+          </p>
+          <p class="question_card">
+            Допустим, ситуация: у человека совсем нет опыта (нигде не работал, не было проектов,
+            может он даже не студент)<br class="interview_desktop_only" /> и он сам начал
+            заниматься этим направлением и сделал отличное тестовое. Что делать с таким
+            кандидатом?
+          </p>
+          <p id="q5_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q5_answer" class="answer_text">
+            <p>
+              — Как правило, здесь решение за руководителем, который нанимает к себе в команду,
+              насколько он гибкий в этом плане. Для кого-то это обязательно определённый вуз,
+              факультет и, допустим, опыт работы, а для кого-то, если он видит, что кандидат
+              выполнил тестовое задание на отлично и прошёл хорошо, и он уверен, что кандидат
+              самостоятельно это сделал, тогда да. Опять
+              же,<br class="interview_desktop_only" /> это решение руководителя нанимающего. HR,
+              конечно, может поспособствовать этому, если он видит потенциал и мотивацию
+              кандидата, но последнее слово<br class="interview_desktop_only" />
+              за руководителем всегда.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Даже без опыта работы у джуна есть шанс получить оффер, если он отлично выполнит тестовое и покажет свою мотивацию. Главное — продемонстрировать реальные навыки, но окончательное решение зависит от требований и гибкости руководителя.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q5_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Даже без опыта работы у джуна есть шанс получить оффер, если
+            он отлично выполнит тестовое и покажет свою мотивацию. Главное — продемонстрировать
+            реальные навыки, но окончательное решение зависит от требований и гибкости
+            руководителя.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q5_answer_label q5_answer q5_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q6">
-          <p class="qaLabel">Вопрос 06</p>
-          <p class="qaQuestion">Были ли случаи, когда отказывали из-за возраста (слишком молодой кандидат или слишком зрелый)? Допустим, студенту 18 лет, его не берут на работу, или это вообще никак не связано?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Связано, честно признаюсь. Сейчас мы, конечно, не можем указывать в объявлениях возрастную категорию, так как это является дискриминирующим фактором, но внутри каждой компании присутствует возрастной ценз. Даже сам руководитель говорит, что он не готов работать совсем с малышами, хотя бы чтобы было лет 20 кандидатам. Или, допустим, молодой руководитель говорит: «Мне 25 лет, я не смогу работать со взрослым человеком, сорокалетним, мне будет дискомфортно». Может быть, это, ну, не прямая речь, могут быть завуалированные объяснения, а вот молодые руководители предпочитают набирать в команду сверстников или помладше.</p>
-            <p>Для кого-то это не является стоп-фактором. Как правило, это опытные руководители, которые поработали с разными возрастными категориями, и поэтому для них это не является. Но, как показывает реальность, 95 из 100 ограничиваются какими-то возрастными категориями.</p>
+        <article class="question_block" id="q6">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>6</span></span>
+            Вопрос<span class="interview_mobile_only"> 06</span>
+          </p>
+          <p class="question_card">
+            Были ли случаи, когда отказывали из-за возраста (слишком молодой кандидат
+            или слишком зрелый)? Допустим, студенту 18 лет, его не берут на работу,
+            или это вообще никак не связано?
+          </p>
+          <p id="q6_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q6_answer" class="answer_text">
+            <p>
+              — Связано, честно признаюсь. Сейчас мы, конечно, не можем указывать в объявлениях
+              возрастную категорию, так как это является дискриминирующим фактором, но внутри
+              каждой компании присутствует возрастной ценз. Даже сам руководитель говорит,
+              что он не готов работать совсем с малышами, хотя бы чтобы было лет 20 кандидатам.
+              Или, допустим, молодой руководитель говорит: «Мне 25 лет, я не смогу работать
+              со взрослым человеком, сорокалетним,<br class="interview_desktop_only" />
+              мне будет дискомфортно». Может быть, это, ну, не прямая речь, могут быть
+              завуалированные объяснения, а вот молодые руководители предпочитают набирать
+              в команду сверстников или помладше.
+            </p>
+            <p>
+              Для кого-то это не является стоп-фактором. Как правило, это опытные руководители,
+              которые поработали с разными возрастными категориями, и поэтому
+              для них это не является. Но, как показывает реальность, 95 из 100 ограничиваются
+              какими-то возрастными категориями.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Возраст может влиять на решение о найме, даже если это не указывается в вакансии. По опыту HR, большинство руководителей имеют возрастные предпочтения, но для более опытных руководителей возраст чаще не становится препятствием.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q6_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Возраст может влиять на решение о найме, даже если это не указывается
+            в вакансии. По опыту HR, большинство руководителей имеют возрастные предпочтения,
+            но для более опытных руководителей возраст чаще не становится препятствием.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q6_answer_label q6_answer q6_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q7">
-          <p class="qaLabel">Вопрос 07</p>
-          <p class="qaQuestion">Есть ли тестовые на стажерских или джуновских позициях и какая доля кандидатов их сдаёт?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Да, конечно, по-другому не оценишь хард-скиллы, какие-то знания софтов или как человек умеет считать, какие-то расчёты, или, в случае с дизайном, как он умеет работать с графическими системами — и тестовое задание покажет.</p>
-            <p>И если тестовое задание по времени не объёмное, не на 2–3 дня, а на 2–4 часа, то кандидаты обычно выполняют это задание. А если оно большое, то приходят отказы. В основном это IT, когда даёшь тестовое задание на день, конечно, у кандидатов возникает сопротивление. Это, по сути, такая же работа, и есть опасения, что его труды будут использованы, а он не получит желаемого эффекта, результата.</p>
-            <p>Поэтому зависит от задания, насколько оно объёмное, и от опыта кандидата. Если это опытный сотрудник, то нужно смотреть, насколько это действительно ТЗ объёмное и насколько его будут готовы выполнять. Есть риски, что не будут готовы.</p>
+        <article class="question_block" id="q7">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>7</span></span>
+            Вопрос<span class="interview_mobile_only"> 07</span>
+          </p>
+          <p class="question_card">
+            Есть ли тестовые на стажерских или джуновских
+            позициях<br class="interview_desktop_only" /> и какая доля кандидатов его сдает?
+          </p>
+          <p id="q7_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q7_answer" class="answer_text">
+            <p>
+              — Да, конечно, по-другому не оценишь хард-скиллы, какие-то знания софтов
+              или как человек умеет считать, какие-то расчёты, или, в случае с дизайном,
+              как он умеет работать с графическими системами — и тестовое задание покажет.
+            </p>
+            <p>
+              И если тестовое задание по времени не объёмное, не на 2–3 дня, а на 2–4 часа,
+              то кандидаты обычно выполняют это задание. А если оно большое, то приходят отказы.
+              В основном это IT, когда даёшь тестовое задание на день, конечно, у кандидатов
+              возникает сопротивление. Это, по сути, такая же работа, и есть опасения,
+              что его труды будут использованы, а он не получит желаемого эффекта, результата.
+            </p>
+            <p>
+              Поэтому зависит от задания, насколько оно объёмное, и от опыта кандидата. Если
+              это опытный сотрудник, то нужно смотреть, насколько это действительно ТЗ объёмное
+              и насколько его будут готовы выполнять.<br class="interview_desktop_only" /> Есть
+              риски, что не будут готовы.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Для джунов тестовое задание — возможность показать свои навыки даже без опыта работы. Оптимальный объём — 2–4 часа. Если задание слишком большое, кандидат вправе отказаться, особенно если есть риск, что его работу используют бесплатно.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q7_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Для джунов тестовое задание — возможность показать свои навыки даже
+            без опыта работы. Оптимальный объём — 2–4 часа. Если задание слишком большое,
+            кандидат вправе отказаться, особенно если есть риск, что его работу используют
+            бесплатно.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q7_answer_label q7_answer q7_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q8">
-          <p class="qaLabel">Вопрос 08</p>
-          <p class="qaQuestion">Какая самая частая ошибка джунов при собеседованиях?</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Сложно, на самом деле, сказать... Наверное, всё-таки это мотивация основная. Если человек замотивирован работать и ему подходят условия, у такого больше шансов. А если он перебирает компании и сам не знает, чего он хочет, то есть у него ещё внутри нет понимания, наверное, с таким могут быть сложности.</p>
-            <p>И всё-таки, когда кандидат приходит на собеседование в компанию, у всех, наверное, и у руководителей, и у HR, есть такой пунктик: кандидат обязательно должен ознакомиться вообще, куда он собеседуется, зайти на сайт, посмотреть там, что из себя представляет компания, как давно на рынке существует, какие есть направления, какие есть достижения, чтобы как-то мотивировать своё желание работать в компании. На этом этапе тоже оценивается заинтересованность и мотивация кандидата: действительно ли он хочет или он просто перебирает. Рассказать о том, почему он здесь и сейчас на собеседовании, чем его привлекает работа в этой компании, чтобы показать свою осведомлённость, что он осознанно пришёл в эту компанию.</p>
-            <p>Даже если у вас там несколько собеседований в разные компании, к собеседованию лучше подготовиться, изучить информацию. Это всегда подкупает, когда кандидат так делает, показывает свою заинтересованность. Даже вот если у него там на дальнейших этапах интервью какие-то незначительные ошибки возникают, эта мотивация даёт большой плюс.</p>
+        <article class="question_block" id="q8">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>8</span></span>
+            Вопрос<span class="interview_mobile_only"> 08</span>
+          </p>
+          <p class="question_card">Какая самая частая ошибка джунов при собеседованиях?</p>
+          <p id="q8_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q8_answer" class="answer_text">
+            <p>
+              — Сложно, на самом деле, сказать... Наверное, всё-таки это мотивация основная.
+              Если человек замотивирован работать и ему подходят условия, у такого больше
+              шансов. А если он перебирает компании и сам не знает, чего он хочет,
+              то есть<br class="interview_desktop_only" /> у него ещё внутри нет понимания,
+              наверное, с таким могут быть сложности.
+            </p>
+            <p>
+              И всё-таки, когда кандидат приходит на собеседование в компанию, у всех, наверное,
+              и у руководителей, и у HR, есть такой пунктик: кандидат обязательно должен
+              ознакомиться вообще, куда он собеседуется, зайти
+              на сайт,<br class="interview_desktop_only" />
+              посмотреть<br class="interview_desktop_only" /> там, что из себя представляет
+              компания, как давно на рынке существует, какие есть направления, какие есть
+              достижения, чтобы как-то мотивировать своё желание работать в компании. На этом
+              этапе тоже оценивается заинтересованность<br class="interview_desktop_only" />
+              и мотивация кандидата: действительно ли он хочет или он просто перебирает.
+              Рассказать о том, почему он здесь и сейчас на собеседовании, чем его привлекает
+              работа в этой компании, чтобы показать свою осведомлённость, что он осознанно
+              пришёл в эту компанию.
+            </p>
+            <p>
+              Даже если у вас там несколько собеседований в разные компании, к собеседованию
+              лучше подготовиться, изучить информацию. Это всегда подкупает, когда кандидат
+              так делает, показывает свою заинтересованность. Даже вот если у него
+              там<br class="interview_desktop_only" /> на дальнейших этапах интервью
+              какие-то незначительные ошибки возникают, эта мотивация даёт большой плюс.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Главная ошибка — недостаточная подготовка к собеседованию. Перед встречей важно изучить компанию и понять, почему хочется работать именно в ней. Искренняя заинтересованность и мотивация могут компенсировать даже небольшие ошибки на интервью.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q8_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Главная ошибка — недостаточная подготовка к собеседованию. Перед
+            встречей важно изучить компанию и понять, почему хочется работать именно в ней.
+            Искренняя заинтересованность и мотивация могут компенсировать даже небольшие ошибки
+            на интервью.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q8_answer_label q8_answer q8_result"
+          >
+            Развернуть
+          </button>
         </article>
 
-        <article class="qa" id="q9">
-          <p class="qaLabel">Вопрос 09</p>
-          <p class="qaQuestion">Что бы вы порекомендовали новичкам? Буквально на 1–2 минуты спич.</p>
-          <p class="qaLabel">Ответ HR</p>
-          <div class="qaAnswer">
-            <p>— Нужно пробовать общаться с разными компаниями, изучать информацию, разговаривать, может быть, даже с сотрудниками компании, в которую идёте. Ну, то есть расширять свой нетворк, да, такой. Когда проводятся выставки различные, карьерные, тоже здорово походить, когда есть возможность офлайн пообщаться с HR, поспрашивать. Компании часто готовят презентации с рассказом, как у них проходят стажировки, какие этапы, и делать для себя такой сравнительный анализ, где хотелось бы работать, а куда точно не стоит идти тратить своё время. Посоветовала бы расширять кругозор и посещать такие специализированные мероприятия офлайн и онлайн.</p>
-            <p>Составить заранее список компаний, куда интересно было бы попасть, и потихонечку в соцсетях знакомиться с сотрудниками, уточнять, как там вообще внутри всё устроено, насколько корпоративная культура соответствует личным ценностям.</p>
+        <article class="question_block" id="q9">
+          <p class="question_block_label question_label">
+            <span class="emoji_62 interview_desktop_only"><span>9</span></span>
+            Вопрос<span class="interview_mobile_only"> 09</span>
+          </p>
+          <p class="question_card">Что бы вы порекомендовали новичкам? На 1–2 минуты.</p>
+          <p id="q9_answer_label" class="question_block_label answer_label">Ответ HR</p>
+          <div id="q9_answer" class="answer_text">
+            <p>
+              — Нужно пробовать общаться с разными компаниями, изучать информацию,
+              разговаривать, может быть, даже с сотрудниками компании, в которую идёте. Ну,
+              то есть расширять свой нетворк, да, такой. Когда проводятся выставки различные,
+              карьерные, тоже здорово походить, когда есть возможность офлайн пообщаться с HR,
+              поспрашивать. Компании часто готовят презентации с рассказом, как у них проходят
+              стажировки, какие этапы, и делать для себя такой сравнительный анализ,
+              где хотелось бы работать, а куда точно не стоит идти тратить своё
+              время.<br class="interview_desktop_only" /> Посоветовала бы расширять кругозор
+              и посещать такие специализированные мероприятия офлайн и онлайн.
+            </p>
+            <p>
+              Составить заранее список компаний, куда интересно было бы попасть, и потихонечку
+              в соцсетях знакомиться с сотрудниками, уточнять, как там вообще внутри
+              всё устроено, насколько корпоративная культура
+              соответствует<br class="interview_desktop_only" /> личным ценностям.
+            </p>
           </div>
-          <p class="qaResult"><b>ВЫВОД:</b> Не ограничивайся откликами на вакансии: посещай карьерные мероприятия, общайся с HR и сотрудниками компаний, расширяй круг знакомств. Составь список интересных работодателей и заранее изучи их условия и корпоративную культуру, чтобы найти подходящее место для старта карьеры.</p>
-          <button class="qaToggle" type="button">Открыть</button>
+          <p id="q9_result" class="question_result brand_chromatic_glow">
+            <b>ВЫВОД:</b> Не ограничивайся откликами на вакансии: посещай карьерные мероприятия,
+            общайся с HR и сотрудниками компаний, расширяй круг знакомств. Составь список
+            интересных работодателей и заранее изучи их условия и корпоративную культуру,
+            чтобы найти подходящее место для старта карьеры.
+          </p>
+          <button
+            class="answer_toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="q9_answer_label q9_answer q9_result"
+          >
+            Развернуть
+          </button>
         </article>
 
       </div>
     </section>
 
-    <section class="moreArticles">
-      <a class="toTop" href="#interview">Подняться наверх</a>
-
-      <p class="moreLabel">Бооооольше информации</p>
-      <h2 class="moreTitle">Ещё статьи</h2>
-
-      <div class="article article1">
-        <div class="articleTags articleTags1">
-          <span class="articleTag">Интервью</span>
-          <span class="articleTag">Дизайн</span>
-          <span class="articleTag">Разработка</span>
-        </div>
-        <p class="articleSoon">Скоро</p>
-      </div>
-
-      <div class="article article2">
-        <div class="articleTags articleTags2">
-          <span class="articleTag">Собеседование</span>
-          <span class="articleTag">IT</span>
-        </div>
-        <p class="articleSoon">Скоро</p>
-      </div>
-
-      <div class="article article3">
-        <div class="articleTags articleTags3">
-          <span class="articleTag">Интервью</span>
-          <span class="articleTag">Аналитика</span>
-        </div>
-        <p class="articleSoon">Скоро</p>
-      </div>
-    </section>
-
-    <section class="section6">
-      <p class="title6">
-        Знай сейчас то, <br />
-        что будет в <span class="pink">будущем!</span>
+    <section class="related_articles" aria-labelledby="moreArticlesTitle">
+      <p class="related_label">Бооооольше информации</p>
+      <h2 class="related_heading" id="moreArticlesTitle">
+        <span class="interview_mobile_only">Ещё статьи</span>
+        <img
+          class="section_heading_jungle_heading interview_desktop_only"
+          src="../images/interview-more-title.svg"
+          width="1099"
+          height="418"
+          alt="Ещё на почитать!"
+        />
+      </h2>
+      <p class="sticker related_sticker interview_desktop_only">
+        тут рил мноОООго<br />крутой инфы :)
       </p>
-      <p class="text6">Не пропусти главное с командой РЕ:КЕЙС</p>
 
-      <form class="form" id="subscribeForm" action="https://formspree.io/f/xeaaeebz" method="post">
+      <div class="related_card related_card_1">
+        <span class="article_glow" aria-hidden="true"></span>
+        <div class="related_tags related_tags_1">
+          <span class="related_tag">Интервью</span>
+          <span class="related_tag">Дизайн</span>
+          <span class="related_tag">Разработка</span>
+        </div>
+        <p class="article_soon">Скоро</p>
+      </div>
+
+      <div class="related_card related_card_2">
+        <span class="article_glow" aria-hidden="true"></span>
+        <div class="related_tags related_tags_2">
+          <span class="related_tag">Собеседование</span>
+          <span class="related_tag">IT</span>
+        </div>
+        <p class="article_soon">Скоро</p>
+      </div>
+
+      <div class="related_card related_card_3">
+        <span class="article_glow" aria-hidden="true"></span>
+        <div class="related_tags related_tags_3">
+          <span class="related_tag">Интервью</span>
+          <span class="related_tag">Аналитика</span>
+        </div>
+        <p class="article_soon">Скоро</p>
+      </div>
+    </section>
+
+    <section class="cta_subscribe interview_signup interview_subscribe">
+      <span class="emoji_d interview_desktop_only" aria-hidden="true">:D</span>
+      <h2 class="interview_subscribe_title interview_desktop_only">
+        Разбираться<br />
+        <span>уже сейчас!</span>
+      </h2>
+      <p class="signup_mobile_title">
+        Знай сейчас то, <br />
+        что будет в <span class="text_pink">будущем!</span>
+      </p>
+      <p class="signup_mobile_text">Не пропусти главное с командой РЕ:КЕЙС</p>
+
+      <form
+        class="subscribe_form"
+        id="subscribeForm"
+        action="https://formspree.io/f/xeaaeebz"
+        method="post"
+      >
         <input
-          class="formEmail"
+          class="input_email_field form_email"
           type="email"
           name="email"
-          placeholder="Твоя почта"
+          placeholder="почта@"
+          aria-label="Твоя почта"
+          autocomplete="email"
           required
           data-fs-field
         />
-        <button class="formButton" type="submit" data-fs-submit-btn>Подписаться</button>
+        <button
+          class="button_send form_button"
+          type="submit"
+          aria-label="Подписаться"
+          data-fs-submit-btn
+        ></button>
+        <p
+          class="subscribe_form_message form_message"
+          role="status"
+          data-fs-success
+        >
+          Спасибо! Теперь ты с нами :)
+        </p>
+        <p
+          class="subscribe_form_message form_message"
+          role="alert"
+          data-fs-error
+        >
+          Что-то пошло не так. Попробуй ещё раз.
+        </p>
       </form>
-      <p class="formMessage" role="status" data-fs-success>Спасибо! Теперь ты стал частью РЕ:КЕЙСА</p>
-      <p class="formMessage" role="alert" data-fs-error>Что-то пошло не так, попробуй ещё раз</p>
     </section>
+
+    <footer class="footer footer_background interview_desktop_only">
+      <nav class="footer_menu" aria-label="Меню в подвале">
+        <a class="footer_menu_menu_item" href="./about.html">о проекте</a>
+        <details class="footer_menu_column">
+          <summary>путь джуна</summary>
+          <ul class="footer_menu_column_submenu">
+            <li><a href="./interview.html">статьи</a></li>
+            <li><span>словарь</span></li>
+            <li><span>поддержка</span></li>
+          </ul>
+        </details>
+        <span class="footer_menu_menu_item">архив тестовых</span>
+        <span class="footer_menu_menu_item">поддержка</span>
+      </nav>
+      <a class="logo_wordmark_jungli" href="../index.html" aria-label="Джунгли — главная">
+        <span class="wordmark_letter" aria-hidden="true"><span>Д</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Ж</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>У</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Н</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Г</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Л</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>И</span>
+        </span>
+      </a>
+      <div class="socials">
+        <span class="social_icon icon_telegram">
+          <img src="../images/icon_telegram.svg" width="50" height="50" alt="Telegram" />
+          <img src="../images/icon_telegram_hover.svg" width="50" height="50" alt="" />
+        </span>
+        <span class="social_icon icon_vk">
+          <img src="../images/icon_vk.svg" width="50" height="50" alt="ВКонтакте" />
+          <img src="../images/icon_vk_hover.svg" width="50" height="50" alt="" />
+        </span>
+      </div>
+    </footer>
+
     <script type="module" src="../javascripts/menu.js"></script>
+    <script type="module" src="../javascripts/path-menu.js"></script>
     <script type="module" src="../javascripts/interview.js"></script>
     <script type="module" src="../javascripts/subscribe.js"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>

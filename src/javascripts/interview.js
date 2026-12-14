@@ -1,22 +1,29 @@
-var questionsMenu = document.querySelector('.questionsMenu')
-var questionLinks = document.querySelectorAll('.questionLink')
-var questions = document.querySelectorAll('.qa')
+var questionsMenu = document.querySelector('.toc')
+var questionsList = document.querySelector('.toc_list')
+var questionLinks = document.querySelectorAll('.toc_question')
+var questions = document.querySelectorAll('.question_block')
 
 function setActive(index) {
   questionLinks.forEach(function (link, i) {
+    questions[i].classList.toggle('is_current', i === index)
     link.classList.toggle('active', i === index)
+    if (i === index) {
+      link.setAttribute('aria-current', 'location')
+    } else {
+      link.removeAttribute('aria-current')
+    }
   })
 
   var link = questionLinks[index]
-  var menuTop = questionsMenu.scrollTop
-  var menuBottom = menuTop + questionsMenu.clientHeight
+  var menuTop = questionsList.scrollTop
+  var menuBottom = menuTop + questionsList.clientHeight
 
   if (
     link.offsetTop < menuTop ||
     link.offsetTop + link.offsetHeight > menuBottom
   ) {
-    questionsMenu.scrollTo({
-      top: link.offsetTop - questionsMenu.clientHeight / 3,
+    questionsList.scrollTo({
+      top: link.offsetTop - questionsList.clientHeight / 3,
       behavior: 'smooth'
     })
   }
@@ -42,7 +49,33 @@ function update() {
   }
 }
 
-window.addEventListener('scroll', update)
+var scrollbarTimer
+
+function showQuestionsScrollbar() {
+  questionsList.classList.add('show_scrollbar')
+  clearTimeout(scrollbarTimer)
+  scrollbarTimer = setTimeout(function () {
+    questionsList.classList.remove('show_scrollbar')
+  }, 500)
+}
+
+function positionQuestionsScrollbar() {
+  var distance = questionsList.scrollHeight - questionsList.clientHeight
+  var progress = distance > 0 ? Math.min(1, Math.max(0, questionsList.scrollTop / distance)) : 0
+  questionsList.style.setProperty('--questions-thumb-position', progress * 100 + '%')
+}
+
+questionsList.addEventListener('scroll', function () {
+  positionQuestionsScrollbar()
+  showQuestionsScrollbar()
+}, { passive: true })
+window.addEventListener('resize', positionQuestionsScrollbar)
+questionsMenu.addEventListener('mouseleave', showQuestionsScrollbar)
+questionsMenu.addEventListener('focusout', function (event) {
+  if (!questionsMenu.contains(event.relatedTarget)) showQuestionsScrollbar()
+})
+
+window.addEventListener('scroll', update, { passive: true })
 
 update()
 
@@ -51,34 +84,47 @@ questionLinks.forEach(function (link, i) {
     event.preventDefault()
     var question = questions[i]
     if (questionsMenu.classList.contains('open')) {
-      questionsMenu.classList.remove('open')
-      setAnswer(question, true)
+      setQuestionsMenu(false)
     }
+    setAnswer(question, true)
     question.scrollIntoView({ behavior: 'smooth' })
     history.replaceState(null, '', link.getAttribute('href'))
   })
 })
 
-var toTop = document.querySelector('.toTop')
+var navToggle = document.querySelector('.toc_toggle')
 
-toTop.addEventListener('click', function (event) {
-  event.preventDefault()
-  document.querySelector('#interview').scrollIntoView({ behavior: 'smooth' })
-})
-
-var navToggle = document.querySelector('.navToggle')
+function setQuestionsMenu(open) {
+  questionsMenu.classList.toggle('open', open)
+  navToggle.setAttribute('aria-expanded', open)
+}
 
 navToggle.addEventListener('click', function () {
-  questionsMenu.classList.toggle('open')
+  setQuestionsMenu(!questionsMenu.classList.contains('open'))
 })
 
 function setAnswer(question, open) {
   question.classList.toggle('open', open)
-  question.querySelector('.qaToggle').textContent = open ? 'Закрыть' : 'Открыть'
+  var button = question.querySelector('.answer_toggle')
+  button.textContent = open ? 'Свернуть' : 'Развернуть'
+  button.setAttribute('aria-expanded', open)
 }
 
 questions.forEach(function (question) {
-  question.querySelector('.qaToggle').addEventListener('click', function () {
-    setAnswer(question, !question.classList.contains('open'))
+  question.querySelector('.answer_toggle').addEventListener('click', function () {
+    var open = !question.classList.contains('open')
+    setAnswer(question, open)
+    if (!open) question.scrollIntoView({ block: 'nearest' })
+    update()
   })
+})
+
+var articleObserver = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    entry.target.classList.toggle('in_view', entry.isIntersecting)
+  })
+})
+
+document.querySelectorAll('.related_articles .related_card').forEach(function (article) {
+  articleObserver.observe(article)
 })

@@ -6,32 +6,6 @@
 }
 
 @font-face {
-  font-family: 'Onest';
-  src: url('../fonts/Onest-Bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Onest';
-  src: url('../fonts/Onest-Medium.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Onest';
-  src: url('../fonts/Onest-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'PixelifySan';
-  src: url('../fonts/PixelifySans-Bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'Inter';
   src: url('../fonts/InterVariable.woff2') format('woff2');
   font-weight: 100 900;

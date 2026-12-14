@@ -3,19 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="./images/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="./images/logo_mark.svg" />
     <link rel="stylesheet" href="./stylesheets/style.css" />
     <title>Джунгли</title>
   </head>
   <body>
     <header class="site_header">
       <a class="logo_mark" href="./index.html" aria-label="Джунгли — главная">
-        <img src="./images/logo.svg" alt="" />
+        <img src="./images/logo_mark.svg" alt="" />
       </a>
       <nav class="header_navigation" aria-label="Главное меню">
-        <a class="pill_about" href="./pages/about.html"><span class="pill_about_text">о проекте</span></a>
-        <a class="pill_junior_path" href="./pages/interview.html"><span class="pill_junior_path_text">путь джуна</span></a>
-        <span class="pill_test_archive"><span class="pill_test_archive_text">архив тестовых</span></span>
+        <a class="pill_about" href="./pages/about.html">
+          <span class="pill_about_text">о проекте</span>
+        </a>
+        <a class="pill_junior_path header_path_link" href="./pages/interview.html">
+          <span class="pill_junior_path_text">путь джуна</span>
+        </a>
+        <details class="pill_junior_path header_path_menu">
+          <summary><span class="pill_junior_path_text">путь джуна</span></summary>
+          <ul class="header_path_submenu">
+            <li><a href="./pages/interview.html">статьи</a></li>
+            <li>словарь</li>
+            <li>поддержка</li>
+          </ul>
+        </details>
+        <span class="pill_test_archive">
+          <span class="pill_test_archive_text">архив тестовых</span>
+        </span>
         <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
@@ -26,32 +40,41 @@
         <div class="hero_glow_arc" aria-hidden="true"></div>
         <h1 class="logo_wordmark_jungli"><img src="./images/name.svg" alt="Джунгли" /></h1>
         <p class="hero_subtitle_text">
-          Медиа для тех, кто не знает<br />
+          Медиа для тех, кто не знает<br />
           как упаковать себя*
         </p>
         <div class="wrapper_hero_stickers">
-          <img class="sticker" src="./images/stiker_1.svg" alt="а в инсте* диз сказал что это вообще не для джунов задача!!! капец." />
+          <p class="sticker hero_sticker_message">
+            а в инсте* диз сказал<br />что это вообще не для джунов задача!!!
+          </p>
+          <p class="sticker sticker_filled hero_sticker_reply">капец.</p>
         </div>
-        <img class="sticker hero_sticker_right" src="./images/stiker_2.svg" alt="чет я боюсь гайз :((" />
+        <p class="sticker hero_sticker_right">чет я боюсь гайз :((</p>
       </section>
 
       <section class="banner_group" aria-labelledby="jungliBannerTitle">
         <div class="banner_we_got_lost_too brand_chromatic_glow">
-          <h2 class="banner_we_got_lost_too_heading" id="jungliBannerTitle">и мы тоже<br />терялись!</h2>
+          <h2 class="banner_we_got_lost_too_heading" id="jungliBannerTitle">
+            и мы тоже<br />терялись!
+          </h2>
           <p class="banner_we_got_lost_too_text">
             Мы знаем, как сложно показать себя,<br />
-            особенно, когда кажется, что у тебя<br />
+            особенно, когда кажется, что у тебя<br />
             ничего нет (спойлер: есть!)
           </p>
         </div>
         <img class="banner_stickers" src="./images/banner_stikers.svg" alt="" />
-        <span class="sticker banner_sticker_message" role="img" aria-label="и с чего начать-то??"></span>
+        <p class="sticker banner_sticker_message">и с чего начать-то??</p>
         <span class="emoji_heart" aria-hidden="true"></span>
       </section>
 
       <section class="junior_path" aria-labelledby="jungliPathTitle">
         <h2 class="section_heading_jungle" id="jungliPathTitle">
-          <img class="section_heading_jungle_heading" src="./images/title1.svg" alt="Как выглядят джун-джунгли?" />
+          <img
+            class="section_heading_jungle_heading"
+            src="./images/title1.svg"
+            alt="Как выглядят джун-джунгли?"
+          />
         </h2>
         <div class="junior_path_stages" role="group" tabindex="0" aria-label="Этапы пути джуна">
           <article class="jungli_stage stage_underbrush">
@@ -62,8 +85,8 @@
             <div class="stage_active_text">
               <h3 class="stage_active_text_subheading">Подлесок</h3>
               <p class="stage_draft_text">
-                Понять, что уже<br />
-                умеешь<br />
+                Понять, что<br />
+                уже умеешь<br />
                 и что тебе интересно
               </p>
             </div>
@@ -131,11 +154,16 @@
       <section class="cta_subscribe" aria-labelledby="jungliSubscribeTitle">
         <img class="emoji" src="./images/Emoji.svg" width="87" height="87" alt="" />
         <h2 class="cta_subscribe_text" id="jungliSubscribeTitle">
-          Что?) где-то не сходится?<br />
-          присоединяйся, чтобы узнать, где<br />
+          Что?) где-то не сходится?<br />
+          присоединяйся, чтобы узнать, где<br />
           допускаются самые частые косяки :))
         </h2>
-        <form class="subscribe_form" id="subscribeForm" action="https://formspree.io/f/xeaaeebz" method="post">
+        <form
+          class="subscribe_form"
+          id="subscribeForm"
+          action="https://formspree.io/f/xeaaeebz"
+          method="post"
+        >
           <input
             class="input_email_field"
             type="email"
@@ -146,16 +174,33 @@
             required
             data-fs-field
           />
-          <button class="button_send" type="submit" aria-label="Подписаться" data-fs-submit-btn></button>
-          <p class="subscribe_form_message" role="status" data-fs-success>Спасибо! Теперь ты с нами.</p>
-          <p class="subscribe_form_message" role="alert" data-fs-error>Что-то пошло не так. Попробуй ещё раз.</p>
+          <button
+            class="button_send"
+            type="submit"
+            aria-label="Подписаться"
+            data-fs-submit-btn
+          ></button>
+          <p
+            class="subscribe_form_message"
+            role="status"
+            data-fs-success
+          >
+            Спасибо! Теперь ты с нами :)
+          </p>
+          <p
+            class="subscribe_form_message"
+            role="alert"
+            data-fs-error
+          >
+            Что-то пошло не так. Попробуй ещё раз.
+          </p>
         </form>
       </section>
     </main>
 
     <footer class="footer footer_background">
       <nav class="footer_menu" aria-label="Меню в подвале">
-        <a class="footer_menu_menu_item" href="./pages/about.html">о проекте</a>
+        <a class="footer_menu_menu_item" href="./pages/about.html">о проекте</a>
         <details class="footer_menu_column">
           <summary>путь джуна</summary>
           <ul class="footer_menu_column_submenu">
@@ -174,17 +219,29 @@
         <span class="wordmark_letter" aria-hidden="true"><span>Ж</span></span>
         <span class="wordmark_letter" aria-hidden="true"><span>У</span></span>
         <span class="wordmark_letter" aria-hidden="true"><span>Н</span></span>
-        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Г</span></span>
-        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>Л</span></span>
-        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true"><span>И</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Г</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Л</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>И</span>
+        </span>
       </p>
       <div class="socials">
-        <img src="./images/Telegram.svg" width="50" height="50" alt="Telegram" />
-        <img src="./images/VK.svg" width="50" height="50" alt="ВКонтакте" />
+        <span class="social_icon icon_telegram">
+          <img src="./images/icon_telegram.svg" width="50" height="50" alt="Telegram" />
+          <img src="./images/icon_telegram_hover.svg" width="50" height="50" alt="" />
+        </span>
+        <span class="social_icon icon_vk">
+          <img src="./images/icon_vk.svg" width="50" height="50" alt="ВКонтакте" />
+          <img src="./images/icon_vk_hover.svg" width="50" height="50" alt="" />
+        </span>
       </div>
     </footer>
 
-    <script type="module" src="./javascripts/footer.js"></script>
+    <script type="module" src="./javascripts/path-menu.js"></script>
     <script type="module" src="./javascripts/subscribe.js"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
   </body>
