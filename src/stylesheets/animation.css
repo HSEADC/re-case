@@ -346,8 +346,10 @@
 
 /* облако, сообщения и звёзды «О проекте» */
 @media (prefers-reduced-motion: no-preference) {
-  .about_promise_wave::before {
-    transform: translateY(max(-0.55rem, var(--wave-offset, 0px)));
+  .about_promise_wave::before,
+  .about_promise_smile,
+  .about_promise_sticker {
+    translate: 0 max(-0.55rem, var(--wave-offset, 0px));
   }
 
   .about_answers .sticker_slot {
@@ -433,8 +435,7 @@
     transition: opacity 0.18s ease-out;
   }
 
-  .header_path_menu[open] .header_path_submenu > li,
-  .footer_menu_column[open] .footer_menu_column_submenu > li {
+  .header_path_menu[open] .header_path_submenu > li {
     animation-name: pathMenuReveal;
     animation-duration: 0.26s;
     animation-timing-function: ease-out;
@@ -442,13 +443,11 @@
     animation-fill-mode: both;
   }
 
-  .header_path_submenu > li:nth-child(2),
-  .footer_menu_column_submenu > li:nth-child(2) {
+  .header_path_submenu > li:nth-child(2) {
     --submenu-delay: 0.075s;
   }
 
-  .header_path_submenu > li:nth-child(3),
-  .footer_menu_column_submenu > li:nth-child(3) {
+  .header_path_submenu > li:nth-child(3) {
     --submenu-delay: 0.15s;
   }
 }

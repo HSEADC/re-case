@@ -502,7 +502,7 @@
 
 .about_promise_smile {
   position: absolute;
-  top: 11.8rem;
+  top: 20.8rem;
   left: 96.5rem;
   width: 46.5rem;
   filter:
@@ -512,7 +512,7 @@
 
 .about_promise_sticker {
   position: absolute;
-  top: 13.5rem;
+  top: 22.5rem;
   left: 126.5rem;
   --sticker-color: var(--blue);
   width: 19.4rem;

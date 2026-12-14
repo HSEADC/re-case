@@ -446,7 +446,10 @@
   /* рекомендации */
   .related_articles {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      minmax(0, var(--card-left, var(--card-side, 1fr)))
+      minmax(0, var(--card-middle, var(--card-side, 1fr)))
+      minmax(0, var(--card-right, var(--card-side, 1fr)));
     gap: 2.4rem;
     width: 132rem;
     height: auto;
@@ -609,6 +612,41 @@
   }
 }
 
+/* выделение карточек «Скоро» */
+@media (min-width: 1200px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .related_articles {
+    transition: grid-template-columns 0.34s ease;
+  }
+
+  .interview_page .related_card {
+    transition: opacity 0.34s ease, box-shadow 0.34s ease;
+  }
+
+  .related_articles:has(.related_card:hover) {
+    --card-side: 0.9fr;
+  }
+
+  .related_articles:has(.related_card_1:hover) {
+    --card-left: 1.2fr;
+  }
+
+  .related_articles:has(.related_card_2:hover) {
+    --card-middle: 1.2fr;
+  }
+
+  .related_articles:has(.related_card_3:hover) {
+    --card-right: 1.2fr;
+  }
+
+  .interview_page .related_card:hover {
+    box-shadow: 0 1.3rem 2.6rem color-mix(in srgb, var(--violet) 26%, transparent);
+  }
+
+  .related_articles:has(.related_card:hover) .related_card:not(:hover) {
+    opacity: 0.68;
+  }
+}
+
 /* перелив поверх надписи «Скоро» */
 .article_glow {
   display: none;
@@ -638,7 +676,7 @@
   .interview_page .related_card::before {
     background-image: var(--cover-ink);
     background-position: center top;
-    background-size: 100% auto;
+    background-size: contain;
   }
 
   .article_glow {

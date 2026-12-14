@@ -2,7 +2,6 @@ var reasonRows = document.querySelectorAll('.about_reason_row')
 var contactsCard = document.querySelector('.about_reason_contacts')
 var repeat = document.querySelector('.about_reason_repeat')
 var aboutPromise = document.querySelector('.about_promise')
-var aboutWave = aboutPromise.querySelector('.about_promise_wave')
 var aboutAnswers = document.querySelector('.about_answers')
 var aboutMotion = window.matchMedia('(prefers-reduced-motion: no-preference)')
 var waveFrame = null
@@ -17,7 +16,7 @@ function updateWave() {
   var scrollInside = Math.max(-viewportHeight, Math.min(bounds.height, -bounds.top))
   var offset = scrollInside * bounds.height * 0.32 / (viewportHeight + bounds.height)
 
-  aboutWave.style.setProperty('--wave-offset', offset.toFixed(2) + 'px')
+  aboutPromise.style.setProperty('--wave-offset', offset.toFixed(2) + 'px')
 }
 
 function scheduleWave() {

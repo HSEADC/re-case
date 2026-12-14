@@ -578,7 +578,7 @@ html.jungli {
 
 .footer_menu {
   display: grid;
-  grid-template-columns: 13.4rem 15.7rem 21.6rem 15.5rem;
+  grid-template-columns: 13.4rem 15.7rem 14.2rem 15.5rem;
   justify-content: space-between;
   align-items: flex-start;
   width: 96.8rem;
@@ -589,10 +589,6 @@ html.jungli {
   font-weight: 700;
   line-height: normal;
   letter-spacing: -0.02em;
-}
-
-.home_desktop_1512 .footer_menu {
-  display: flex;
 }
 
 .footer_menu > .footer_menu_menu_item {
