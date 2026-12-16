@@ -1,0 +1,644 @@
+/* Шапка, подвал и главная */
+@media (600px <= width < 1200px) {
+  html.jungli:is(.home_desktop_1512, .about_desktop_1512),
+  html.interview_document {
+    font-size: calc(100vw / 76.8);
+  }
+
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header {
+    --header-unit: calc(100vw / 960);
+    height: 7.5rem;
+  }
+
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .logo_mark {
+    top: 1.6rem;
+    left: 2.4rem;
+  }
+
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .header_navigation {
+    top: 2.5rem;
+    right: 2.4rem;
+    left: auto;
+  }
+
+  .footer {
+    --footer-inset: 3.8rem;
+    height: 36.5rem;
+    border-radius: 6rem 6rem 0 0;
+  }
+
+  .footer_background {
+    background-image: linear-gradient(90deg, var(--pink), var(--sky), var(--cyan));
+    background-position: center;
+    background-size: cover;
+  }
+
+  .footer_background::before {
+    --vine-image: url(../images/footer_tablet_vine_left.svg);
+    --vine-top: 8.38rem;
+    --vine-left: -10.07rem;
+    --vine-width: 50.512rem;
+    --vine-height: 35.785rem;
+  }
+
+  .footer_background::after {
+    --vine-image: url(../images/footer_tablet_vine_right.svg);
+    --vine-top: 3.15rem;
+    --vine-right: 0.22rem;
+    --vine-width: 44.17rem;
+    --vine-height: 25.68rem;
+  }
+
+  :where(.footer) .logo_wordmark_jungli {
+    top: 20.16rem;
+    bottom: auto;
+    height: 12.35rem;
+    background-color: var(--white);
+    mask: url(../images/jungli.svg) center / 100% auto no-repeat;
+    transform: none;
+  }
+
+  .footer .wordmark_letter {
+    visibility: hidden;
+  }
+
+  .footer_menu {
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    padding: 5.2rem 1rem 0;
+    font-size: 2rem;
+  }
+
+  .footer_menu_column {
+    width: auto;
+  }
+
+  .footer_menu_column_submenu {
+    gap: 0.55rem;
+    padding-top: 1.2rem;
+    font-size: 1.6rem;
+  }
+
+  .footer .socials {
+    right: 3.8rem;
+    bottom: 1.8rem;
+    gap: 1.1rem;
+  }
+
+  .footer .social_icon {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .cta_subscribe {
+    --subscribe-width: 52.3rem;
+    --subscribe-height: 5.5rem;
+    --subscribe-gap: 1.2rem;
+    --subscribe-radius: 1.8rem;
+    --subscribe-padding: 1.6rem;
+    --subscribe-button: 10.1rem;
+    --subscribe-font: 2.4rem;
+  }
+
+  /* главная */
+  .home_hero {
+    height: 49.3rem;
+  }
+
+  .hero_background_photo {
+    background-position: center 7.4rem;
+    background-size: 85rem auto;
+  }
+
+  .hero_glow_arc {
+    display: none;
+  }
+
+  .home_hero .logo_wordmark_jungli {
+    top: 17.7rem;
+    left: 2.4rem;
+    width: 72rem;
+  }
+
+  .hero_subtitle_text {
+    top: 34.5rem;
+    left: 42.4rem;
+    font-size: 2.25rem;
+    line-height: 2.7rem;
+  }
+
+  .hero_sticker_right {
+    top: 15rem;
+    right: 1.5rem;
+    left: auto;
+    font-size: 1.6rem;
+  }
+
+  .wrapper_hero_stickers {
+    top: 32.8rem;
+    left: 2.4rem;
+    width: 27rem;
+  }
+
+  .wrapper_hero_stickers .sticker {
+    padding: 0.95rem;
+    border-width: 0.19rem;
+    font-size: 1.2rem;
+  }
+
+  .wrapper_hero_stickers .hero_sticker_reply {
+    margin-top: 1rem;
+    margin-left: -0.8rem;
+  }
+
+  .banner_group {
+    height: 32rem;
+  }
+
+  .banner_we_got_lost_too {
+    top: 3.8rem;
+    left: 2.4rem;
+    width: 72rem;
+    height: 18.5rem;
+  }
+
+  .banner_we_got_lost_too.brand_chromatic_glow {
+    border-radius: 2rem;
+    background-color: var(--orange);
+    background-image: none;
+    box-shadow: inset 0 0 1.1rem 0.15rem var(--yellow);
+  }
+
+  .banner_we_got_lost_too_heading {
+    top: 4.9rem;
+    left: 4rem;
+    font-size: 4rem;
+    line-height: 4.4rem;
+  }
+
+  .banner_we_got_lost_too_text {
+    top: 5.45rem;
+    left: 32.2rem;
+    font-size: 2rem;
+    line-height: 2.55rem;
+  }
+
+  .banner_stickers {
+    top: -0.6rem;
+    left: 0.6rem;
+    width: 98rem;
+    -webkit-mask-size: 100% auto;
+    mask-size: 100% auto;
+    --stickers-mask: radial-gradient(circle 4.4rem at 5.1rem 4.95rem, #000 92%, transparent);
+  }
+
+  .banner_group .emoji_heart {
+    display: none;
+  }
+
+  .banner_sticker_message {
+    top: 22.75rem;
+    left: 49.8rem;
+    width: 23.2rem;
+    min-height: 5.664rem;
+    padding: 1.15rem 1.3rem;
+    border-width: 0.225rem;
+    border-radius: 1.82rem 1.82rem 0 1.82rem;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+  }
+
+  .junior_path {
+    height: 51.8rem;
+    --stage-width: 30rem;
+    --stage-height: 25rem;
+    --stage-step: 39.1rem;
+    --stage-title: 3.6rem;
+    --stage-text: 2.35rem;
+    --stage-radius: 2rem;
+    --stage-side-radius: 1.45rem;
+  }
+
+  .junior_path > .section_heading_jungle {
+    top: 1.9rem;
+    left: 50%;
+    width: 39rem;
+    transform: translateX(-50%);
+  }
+
+  .junior_path_stages {
+    top: 24.4rem;
+    height: 36rem;
+    contain: none;
+  }
+
+  .home_desktop_1512 .cta_subscribe {
+    --subscribe-top: 46.5rem;
+    height: 67.9rem;
+  }
+
+  .cta_subscribe .emoji {
+    top: 20.45rem;
+    left: calc(50% - 4.2rem);
+    width: 8rem;
+  }
+
+  .cta_subscribe_text {
+    top: 32.8rem;
+    font-size: 2.8rem;
+    line-height: 3.3rem;
+  }
+}
+
+/* О проекте */
+@media (600px <= width < 1200px) {
+  .about_desktop_1512 {
+    --about-inset: 3.8rem;
+  }
+
+  .about_hero {
+    height: 50rem;
+  }
+
+  .about_hero::before {
+    top: 7rem;
+    left: 1.1rem;
+    width: 74.6rem;
+    height: 44.9rem;
+  }
+
+  .about_who {
+    top: 8.3rem;
+    left: 24.9rem;
+    width: 27rem;
+  }
+
+  .about_wordmark {
+    top: 21rem;
+    left: 7.8rem;
+    width: 63.8rem;
+  }
+
+  .about_hero_intro {
+    top: 34rem;
+    left: 45.5rem;
+    font-size: 1.65rem;
+    line-height: 2.1rem;
+  }
+
+  .about_reasons {
+    --reason-star-size: 8.1rem;
+    --reason-mood-width: 17.2rem;
+    --reason-face-size: 7.6rem;
+    height: 58rem;
+  }
+
+  .about_why_title {
+    top: 0;
+    width: 41rem;
+  }
+
+  .about_why_sticker {
+    top: 5.7rem;
+    left: 51.8rem;
+    width: 12.1rem;
+    padding: 0.8rem;
+    border-width: 0.16rem;
+    border-radius: 1.2rem 1.2rem 0 1.2rem;
+    font-size: 1.03rem;
+  }
+
+  .about_reason_row_1 {
+    --reason-start: -8.5rem;
+    --reason-gap: 2.7rem;
+    --reason-width: 32.2rem;
+    --reason-height: 12.5rem;
+    --reason-radius: 1.2rem;
+    --reason-padding: 2.05rem 2.65rem;
+    --reason-font: 1.5rem;
+    --reason-line: 2rem;
+    top: 14.2rem;
+  }
+
+  .about_reason_row_2 {
+    --reason-start: -21.6rem;
+    --reason-gap: 3.75rem;
+    --reason-width: 27.4rem;
+    --reason-height: 10.7rem;
+    --reason-radius: 1.1rem;
+    --reason-padding: 1.8rem 2.2rem;
+    --reason-font: 1.3rem;
+    --reason-line: 1.7rem;
+    top: 29.3rem;
+  }
+
+  .about_reason_row_3 {
+    --reason-start: -2.35rem;
+    --reason-width: 23.3rem;
+    --reason-height: 9.2rem;
+    --reason-radius: 0.85rem;
+    --reason-padding: 0.75rem 1.85rem;
+    --reason-font: 1.1rem;
+    --reason-line: 1.45rem;
+    top: 42.7rem;
+  }
+
+  .about_reason_row_3 .about_reason_card {
+    align-content: center;
+  }
+
+  .about_reason_row_3 .about_reason_card br {
+    display: none;
+  }
+
+  .about_reason_note {
+    top: 55.8rem;
+  }
+
+  .about_research {
+    height: 53.2rem;
+  }
+
+  .about_research_title {
+    top: 8.7rem;
+    width: 36.5rem;
+  }
+
+  .about_stats {
+    --percent-diameter: 11rem;
+  }
+
+  .about_stat {
+    top: 41.5rem;
+    width: 24rem;
+  }
+
+  .about_stat_scene {
+    top: calc(-1 * var(--percent-diameter) - 2.8rem);
+  }
+
+  .about_stat_1 {
+    left: 1.7rem;
+  }
+
+  .about_stat_2 {
+    --percent-diameter: 13.9rem;
+    left: calc(50% - 12rem);
+  }
+
+  .about_stat_3 {
+    right: 0.9rem;
+    left: auto;
+  }
+
+  .about_stat h3 {
+    margin-bottom: 0.65rem;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .about_stat p {
+    max-width: 17.5rem;
+    margin-inline: auto;
+    font-size: 1.42rem;
+    line-height: 1.18;
+  }
+
+  .about_promise {
+    --promise-font: 1.75rem;
+    --promise-vine-position: -13rem 12rem;
+    --promise-wave-position: center top;
+    --promise-vine-size: 65.7rem auto;
+    --promise-wave-size: 100% auto;
+    height: 50.2rem;
+  }
+
+  .about_promise_smile {
+    top: 0.8rem;
+    left: 44.5rem;
+    width: 25.8rem;
+  }
+
+  .about_promise_sticker {
+    top: 4.1rem;
+    left: 61.8rem;
+    width: 10.8rem;
+    padding: 0.7rem;
+    border-width: 0.16rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0;
+    font-size: 1.53rem;
+  }
+
+  .about_promise_text_1 {
+    top: 20.7rem;
+    left: 3.3rem;
+  }
+
+  .about_promise_text_2 {
+    top: 29.8rem;
+    left: 23.2rem;
+  }
+
+  .about_promise_text_3 {
+    top: 36.7rem;
+    left: 49.8rem;
+  }
+
+  .about_answers {
+    height: 47rem;
+  }
+
+  .about_answers_heart {
+    top: 9.7rem;
+    left: calc(50% - 2.25rem);
+    width: 4.5rem;
+  }
+
+  .about_answers_title {
+    top: 15.15rem;
+    width: 33rem;
+  }
+
+  .about_answer_star_left {
+    top: 25.1rem;
+    left: 5.8rem;
+    width: 10.5rem;
+  }
+
+  .about_answer_star_right {
+    top: 13.9rem;
+    left: 65.4rem;
+    width: 9.4rem;
+  }
+
+  .about_answers .sticker {
+    padding: 0.67rem;
+    border-width: 0.13rem;
+    border-radius: 1.25rem 1.25rem 0 1.25rem;
+    font-size: 1.34rem;
+  }
+
+  .about_answers :is(.about_answer_1, .about_answer_3) .sticker {
+    font-size: 1.28rem;
+    letter-spacing: -0.01em;
+  }
+
+  .about_answer_1 {
+    top: 9.7rem;
+    left: 6.5rem;
+    width: 19.2rem;
+    height: 5.1rem;
+  }
+  .about_answer_2 {
+    top: 19.9rem;
+    left: 4.1rem;
+    width: 11.6rem;
+    height: 5.1rem;
+  }
+  .about_answer_3 {
+    top: 29.1rem;
+    left: 10.8rem;
+    width: 17.7rem;
+    height: 5.2rem;
+  }
+  .about_answer_4 {
+    top: 7.1rem;
+    left: 51.3rem;
+    width: 12.3rem;
+    height: 5.1rem;
+  }
+  .about_answer_5 {
+    top: 17.2rem;
+    left: 55.5rem;
+    width: 13.8rem;
+    height: 5.2rem;
+  }
+  .about_answer_6 {
+    top: 27.5rem;
+    left: 48.2rem;
+    width: 16.9rem;
+    height: 5.1rem;
+  }
+}
+
+/* Интервью */
+@media (600px <= width < 1200px) {
+  .interview_page {
+    --interview-inset: 2.4rem;
+    --interview-hero-height: 53.55rem;
+    --cover-top: 9.9rem;
+    --cover-height: 38.8rem;
+    --cover-radius: 4rem;
+    --interview-cover: url(../images/interview_cover_tablet.svg);
+    --interview-vines:
+      url(../images/interview_cover_vine_tablet_left.svg),
+      url(../images/interview_cover_vine_tablet_right.svg);
+    --interview-vine-position: -3.04rem 27.18rem, 41.61rem -5.59rem;
+    --interview-vine-size: 23.943rem auto, 38.352rem auto;
+    --cover-star-top: 15.15rem;
+    --cover-star-width: 8.8rem;
+    --cover-star-large: 13.1rem;
+    --interview-tags-top: 14rem;
+    --interview-chip-height: 3.2rem;
+    --interview-chip-padding: 1.45rem;
+    --interview-chip-font: 1.4rem;
+    --interview-title-top: 21rem;
+    --interview-title-width: 69rem;
+    --interview-title-font: 5.2rem;
+    --interview-meta-top: 29rem;
+    --interview-meta-width: 64rem;
+    --interview-meta-height: 14.2rem;
+    --interview-meta-padding: 2.4rem 1.4rem;
+    --interview-meta-columns: 4;
+    --interview-meta-gap: 1.4rem;
+    --interview-toc-height: 19.7rem;
+    --interview-toc-side: 2rem;
+    --interview-toc-padding: 2.4rem var(--interview-toc-side) 1.5rem;
+    --interview-toc-card: 23.8rem;
+    --interview-answer-font: 1.85rem;
+    --interview-card-padding: 2.25rem 2.8rem;
+    --interview-result-padding: 2.8rem 3.35rem;
+    --question-number-right: auto;
+    --question-number-size: 5.35rem;
+    --question-font: 1.85rem;
+    --related-gap: 2.4rem;
+    --related-margin: 9rem;
+    --related-top: 24.2rem;
+    --related-title-width: 78rem;
+    --related-sticker-top: 13.6rem;
+    --related-sticker-left: 46.3rem;
+    --related-sticker-width: 16.9rem;
+    --related-sticker-font: 1.4rem;
+    --related-height: 30rem;
+    --related-cover-height: 17.2rem;
+    --related-tag-top: 19.5rem;
+    --interview-subscribe-height: 56.8rem;
+    --interview-smile-top: 11.6rem;
+    --interview-smile-size: 7.3rem;
+    --interview-subscribe-title: 21.25rem;
+    --interview-subscribe-font: 4.6rem;
+  }
+
+  .interview_subscribe {
+    --subscribe-top: 37.4rem;
+  }
+
+  .interview_page .toc_title {
+    margin-bottom: 1.6rem;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .interview_page .toc_list {
+    align-items: flex-start;
+  }
+
+  .interview_page .question_block {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .interview_page .question_label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .interview_page .question_label .emoji_62 {
+    left: 12.9rem;
+  }
+
+  .interview_page .question_card {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .interview_page .answer_toggle {
+    grid-column: 2;
+  }
+
+  .interview_page .related_articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .interview_page .related_sticker {
+    padding: 1.3rem 0.9rem;
+    border-width: 0.2rem;
+    border-radius: 1.4rem 1.4rem 0 1.4rem;
+  }
+
+  .interview_page .related_card_3 {
+    grid-column: 1 / -1;
+    height: 25.9rem;
+  }
+
+  .interview_page .related_card_3::before {
+    background-size: auto 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interview_page .related_card_3::before {
+      background-size: cover;
+    }
+  }
+}

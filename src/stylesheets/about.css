@@ -473,9 +473,11 @@
     transparent 98%,
     #000 139%
   );
+  --promise-wave-mask: var(--wave-mask), linear-gradient(to bottom, #000 84%, transparent 98%);
   position: absolute;
   inset: 0;
-  mask-image: var(--wave-mask), linear-gradient(to bottom, #000 84%, transparent 98%);
+  -webkit-mask-image: var(--promise-wave-mask);
+  mask-image: var(--promise-wave-mask);
   mask-composite: intersect;
 }
 

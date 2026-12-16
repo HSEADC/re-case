@@ -1,20 +1,30 @@
 var pathMenus = document.querySelectorAll('.header_path_menu, .footer_menu_column')
+var tabletMenu = window.matchMedia('(600px <= width < 1200px)')
+var adaptivePage = document.documentElement.matches(
+  '.home_desktop_1512, .about_desktop_1512, .interview_document'
+)
 var menuMotion = window.matchMedia('(prefers-reduced-motion: no-preference)')
 
-pathMenus.forEach(function (menu) {
+export function setupPathMenu(menu) {
   var button = menu.querySelector('summary')
   var submenu = menu.querySelector('ul')
   var footer = menu.classList.contains('footer_menu_column')
+  var mobile = Boolean(menu.closest('.mobile_menu'))
+  var stagger = footer || mobile
   var pending = []
   var expanded = menu.open
   var hidden = { opacity: 0, transform: 'translateY(-0.65rem)' }
   var visible = { opacity: 1, transform: 'translateY(0)' }
 
+  function opensOnHover() {
+    return !mobile && (footer || !adaptivePage || !tabletMenu.matches)
+  }
+
   function setOpen(open) {
     if (expanded === open) return
     expanded = open
 
-    if (!footer || !menuMotion.matches) {
+    if (!stagger || !menuMotion.matches) {
       var previous = pending
       pending = []
       previous.forEach(function (animation) { animation.cancel() })
@@ -53,7 +63,7 @@ pathMenus.forEach(function (menu) {
   }
 
   menu.addEventListener('pointerenter', function (event) {
-    if (event.pointerType !== 'mouse') return
+    if (event.pointerType !== 'mouse' || !opensOnHover()) return
 
     setOpen(true)
     if (footer) return
@@ -68,6 +78,7 @@ pathMenus.forEach(function (menu) {
   menu.addEventListener('pointerleave', function (event) {
     if (
       event.pointerType === 'mouse' &&
+      opensOnHover() &&
       !menu.hasAttribute('data-pinned') &&
       !submenu.contains(document.activeElement)
     ) {
@@ -77,6 +88,7 @@ pathMenus.forEach(function (menu) {
 
   menu.addEventListener('focusout', function (event) {
     if (
+      !mobile &&
       !menu.hasAttribute('data-pinned') &&
       !menu.matches(':hover') &&
       !menu.contains(event.relatedTarget)
@@ -91,10 +103,21 @@ pathMenus.forEach(function (menu) {
   })
 
   menu.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape' || !menu.open) return
+    if (mobile || event.key !== 'Escape' || !menu.open) return
 
     menu.removeAttribute('data-pinned')
     setOpen(false)
     button.focus()
   })
-})
+
+  return function resetMenu() {
+    var previous = pending
+    pending = []
+    previous.forEach(function (animation) { animation.cancel() })
+    expanded = false
+    menu.open = false
+    menu.removeAttribute('data-pinned')
+  }
+}
+
+pathMenus.forEach(setupPathMenu)

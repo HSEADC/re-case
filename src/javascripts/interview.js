@@ -2,6 +2,8 @@ var questionsMenu = document.querySelector('.toc')
 var questionsList = document.querySelector('.toc_list')
 var questionLinks = document.querySelectorAll('.toc_question')
 var questions = document.querySelectorAll('.question_block')
+var horizontalMenu = window.matchMedia('(width < 1200px)')
+var scrollMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function setActive(index) {
   questionLinks.forEach(function (link, i) {
@@ -15,6 +17,19 @@ function setActive(index) {
   })
 
   var link = questionLinks[index]
+  if (horizontalMenu.matches) {
+    var menuBounds = questionsList.getBoundingClientRect()
+    var linkBounds = link.getBoundingClientRect()
+    var shift = linkBounds.left < menuBounds.left
+      ? linkBounds.left - menuBounds.left
+      : Math.max(0, linkBounds.right - menuBounds.right)
+
+    if (shift) {
+      questionsList.scrollBy({ left: shift, behavior: scrollMotion.matches ? 'instant' : 'smooth' })
+    }
+    return
+  }
+
   var menuTop = questionsList.scrollTop
   var menuBottom = menuTop + questionsList.clientHeight
 
@@ -31,8 +46,12 @@ function setActive(index) {
 
 function findCurrent() {
   var current = 0
+  var line = horizontalMenu.matches
+    ? questionsMenu.getBoundingClientRect().height + 30
+    : window.innerHeight / 3
+
   questions.forEach(function (question, i) {
-    if (question.getBoundingClientRect().top < window.innerHeight / 3) {
+    if (question.getBoundingClientRect().top < line) {
       current = i
     }
   })
@@ -60,6 +79,17 @@ function showQuestionsScrollbar() {
 }
 
 function positionQuestionsScrollbar() {
+  if (horizontalMenu.matches) {
+    var viewport = questionsList.clientWidth
+    var total = questionsList.scrollWidth
+    var width = total > viewport ? Math.max(20, viewport * viewport / total) : 0
+    var distanceX = total - viewport
+    var progressX = distanceX > 0 ? Math.min(1, Math.max(0, questionsList.scrollLeft / distanceX)) : 0
+    questionsMenu.style.setProperty('--questions-thumb-width', width + 'px')
+    questionsMenu.style.setProperty('--questions-thumb-offset', (viewport - width) * progressX + 'px')
+    return
+  }
+
   var distance = questionsList.scrollHeight - questionsList.clientHeight
   var progress = distance > 0 ? Math.min(1, Math.max(0, questionsList.scrollTop / distance)) : 0
   questionsList.style.setProperty('--questions-thumb-position', progress * 100 + '%')
@@ -70,12 +100,17 @@ questionsList.addEventListener('scroll', function () {
   showQuestionsScrollbar()
 }, { passive: true })
 window.addEventListener('resize', positionQuestionsScrollbar)
+positionQuestionsScrollbar()
 questionsMenu.addEventListener('mouseleave', showQuestionsScrollbar)
 questionsMenu.addEventListener('focusout', function (event) {
   if (!questionsMenu.contains(event.relatedTarget)) showQuestionsScrollbar()
 })
 
 window.addEventListener('scroll', update, { passive: true })
+horizontalMenu.addEventListener('change', function () {
+  activeIndex = -1
+  update()
+})
 
 update()
 
@@ -83,24 +118,10 @@ questionLinks.forEach(function (link, i) {
   link.addEventListener('click', function (event) {
     event.preventDefault()
     var question = questions[i]
-    if (questionsMenu.classList.contains('open')) {
-      setQuestionsMenu(false)
-    }
     setAnswer(question, true)
-    question.scrollIntoView({ behavior: 'smooth' })
+    question.scrollIntoView({ behavior: scrollMotion.matches ? 'instant' : 'smooth' })
     history.replaceState(null, '', link.getAttribute('href'))
   })
-})
-
-var navToggle = document.querySelector('.toc_toggle')
-
-function setQuestionsMenu(open) {
-  questionsMenu.classList.toggle('open', open)
-  navToggle.setAttribute('aria-expanded', open)
-}
-
-navToggle.addEventListener('click', function () {
-  setQuestionsMenu(!questionsMenu.classList.contains('open'))
 })
 
 function setAnswer(question, open) {

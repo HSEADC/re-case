@@ -6,6 +6,9 @@
     <link rel="icon" type="image/svg+xml" href="../images/logo_mark.svg" />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <link rel="stylesheet" href="../stylesheets/interview.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive-tablet.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive-mobile.css" />
     <title>Интервью с HR ВТБ №1 — Джунгли</title>
   </head>
   <body class="interview_page">
@@ -33,24 +36,6 @@
             <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
           </nav>
         </div>
-        <a class="logo" href="../index.html" aria-label="Джунгли — главная"></a>
-        <button class="burger" type="button" aria-label="Меню"></button>
-        <nav class="main_menu">
-          <div class="dropdown">
-            <button class="main_menu_link menu_way dropdown_toggle active" type="button">
-              Путь джуна
-            </button>
-            <div class="dropdown_menu">
-              <a
-                class="main_menu_link menu_interview active"
-                href="./interview.html"
-                aria-current="page"
-                >Интервью HR</a
-              >
-            </div>
-          </div>
-          <a class="main_menu_link menu_about" href="./about.html">О проекте</a>
-        </nav>
       </header>
 
       <div class="cover">
@@ -79,7 +64,7 @@
         <span class="chip">IT</span>
       </div>
 
-      <h1 class="interview_title">Интервью с HR ВТБ №1</h1>
+      <h1 class="interview_title">Интервью с HR ВТБ <span>№1</span></h1>
 
       <div class="meta">
         <div class="meta_item">
@@ -111,14 +96,6 @@
 
     <section class="interview" id="interview">
       <aside class="toc">
-        <button
-          class="toc_toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="interviewQuestions"
-        >
-          Навигация
-        </button>
         <p class="toc_title">Навигация</p>
         <nav class="toc_list" id="interviewQuestions" aria-label="Вопросы интервью">
           <a class="toc_question active" href="#q1">
@@ -678,7 +655,7 @@
       </form>
     </section>
 
-    <footer class="footer footer_background interview_desktop_only">
+    <footer class="footer footer_background">
       <nav class="footer_menu" aria-label="Меню в подвале">
         <a class="footer_menu_menu_item" href="./about.html">о проекте</a>
         <details class="footer_menu_column">
@@ -719,7 +696,7 @@
       </div>
     </footer>
 
-    <script type="module" src="../javascripts/menu.js"></script>
+    <script type="module" src="../javascripts/adaptive-menu.js"></script>
     <script type="module" src="../javascripts/path-menu.js"></script>
     <script type="module" src="../javascripts/interview.js"></script>
     <script type="module" src="../javascripts/subscribe.js"></script>

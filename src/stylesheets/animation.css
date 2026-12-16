@@ -484,3 +484,21 @@
     transform: translateY(-0.5rem);
   }
 }
+
+@keyframes articleLava {
+  0%, 100% {
+    border-radius: 23% 77% 31% 69% / 54% 37% 63% 46%;
+    background-position: 0% 40%;
+    transform: translate(-5%, -2%) scale(1.09, 0.82) skewX(-16deg);
+  }
+  36% {
+    border-radius: 64% 36% 72% 28% / 43% 68% 32% 57%;
+    background-position: 70% 70%;
+    transform: translate(4%, 4%) scale(0.83, 1.14) skewX(15deg);
+  }
+  71% {
+    border-radius: 35% 65% 58% 42% / 66% 38% 62% 34%;
+    background-position: 100% 20%;
+    transform: translate(0, -5%) scale(1.12, 0.93) skewX(-7deg);
+  }
+}

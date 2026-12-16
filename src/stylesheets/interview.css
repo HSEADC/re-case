@@ -8,20 +8,6 @@
   display: none;
 }
 
-@media (max-width: 1199px) {
-  .interview_page .related_articles {
-    padding-top: 10rem;
-  }
-
-  .interview_page .related_label {
-    top: 3.8rem;
-  }
-
-  .interview_page .related_heading {
-    top: 6.5rem;
-  }
-}
-
 @media (min-width: 1200px) {
   html.interview_document {
     font-size: calc(100vw / 151.2);
@@ -652,7 +638,7 @@
   display: none;
 }
 
-@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .interview_page .related_card {
     --cover-ink: url(../images/article_soon_1.svg);
     --lava-one: var(--orange);
@@ -673,17 +659,19 @@
     --lava-delay: -4.2s;
   }
 
-  .interview_page .related_card::before {
-    background-image: var(--cover-ink);
-    background-position: center top;
-    background-size: contain;
+  @media (min-width: 1200px) {
+    .interview_page .related_card::before {
+      background-image: var(--cover-ink);
+      background-position: center top;
+      background-size: contain;
+    }
   }
 
   .article_glow {
     position: absolute;
     inset: 0 0 auto;
     display: block;
-    height: 17rem;
+    height: var(--related-cover-height, 17rem);
     overflow: hidden;
     pointer-events: none;
   }
@@ -726,23 +714,5 @@
   .related_card.in_view .article_glow::before,
   .related_card.in_view .article_glow::after {
     animation-play-state: running;
-  }
-}
-
-@keyframes articleLava {
-  0%, 100% {
-    border-radius: 23% 77% 31% 69% / 54% 37% 63% 46%;
-    background-position: 0% 40%;
-    transform: translate(-5%, -2%) scale(1.09, 0.82) skewX(-16deg);
-  }
-  36% {
-    border-radius: 64% 36% 72% 28% / 43% 68% 32% 57%;
-    background-position: 70% 70%;
-    transform: translate(4%, 4%) scale(0.83, 1.14) skewX(15deg);
-  }
-  71% {
-    border-radius: 35% 65% 58% 42% / 66% 38% 62% 34%;
-    background-position: 100% 20%;
-    transform: translate(0, -5%) scale(1.12, 0.93) skewX(-7deg);
   }
 }

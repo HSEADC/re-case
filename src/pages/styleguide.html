@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="../images/logo_mark.svg" />
     <link rel="stylesheet" href="../stylesheets/style.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive.css" />
     <link rel="stylesheet" href="../stylesheets/styleguide.css" />
     <title>Стайлгайд — Джунгли</title>
   </head>
   <body>
     <header class="site_header">
       <a class="logo_mark" href="../index.html" aria-label="Джунгли — главная">
-        <img src="../images/logo.svg" alt="" />
+        <img src="../images/logo_mark.svg" alt="" />
       </a>
       <nav class="header_navigation" aria-label="Главное меню">
         <a class="pill_about" href="./about.html">
@@ -20,7 +21,7 @@
         <a class="pill_junior_path header_path_link" href="./interview.html">
           <span class="pill_junior_path_text">путь джуна</span>
         </a>
-        <details class="pill_junior_path header_path_menu">
+        <details class="pill_junior_path header_path_menu header_path_current">
           <summary><span class="pill_junior_path_text">путь джуна</span></summary>
           <ul class="header_path_submenu">
             <li><a href="./interview.html">статьи</a></li>
@@ -34,6 +35,437 @@
         <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
+
+    <main>
+      <section class="styleguide_hero" aria-labelledby="styleguideTitle">
+        <h1 id="styleguideTitle">
+          <img
+            src="../images/styleguide_title.svg"
+            width="1115"
+            height="406"
+            alt="Стайлгайд Джунглей"
+          />
+        </h1>
+        <img
+          class="styleguide_hero_sticker styleguide_hero_sticker_pink"
+          src="../images/styleguide_sticker_pink.svg"
+          width="346"
+          height="161"
+          alt="жоско!!!!"
+        />
+        <img
+          class="styleguide_hero_sticker styleguide_hero_sticker_lilac"
+          src="../images/styleguide_sticker_lilac.svg"
+          width="306"
+          height="149"
+          alt="внутрянка дизайна"
+        />
+      </section>
+
+      <div class="styleguide_layout">
+        <nav class="styleguide_toc" aria-labelledby="styleguideContents">
+          <h2 id="styleguideContents">содержание</h2>
+          <ol class="styleguide_toc_list">
+            <li><a href="#media" aria-current="location"><span>1</span>о медиа</a></li>
+            <li><a href="#logo"><span>2</span>логотип</a></li>
+            <li><a href="#gradients"><span>3</span>цвета</a></li>
+            <li><span><span>4</span>типографика</span></li>
+            <li><span><span>5</span>сетка</span></li>
+            <li><span><span>6</span>графика</span></li>
+            <li><span><span>7</span>интерфейс</span></li>
+            <li><span><span>8</span>носители</span></li>
+          </ol>
+        </nav>
+
+        <div class="styleguide_content">
+          <section class="styleguide_media" id="media" aria-labelledby="styleguideMediaTitle">
+            <h2 class="styleguide_heading" id="styleguideMediaTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>1</span></span>
+              о медиа
+            </h2>
+            <p>
+              «Джунгли» — медиа для тех, кто ищет первую работу в дизайне и IT.
+              Помогаем собрать портфолио, разобраться с тестовым и подготовиться
+              к собеседованию.
+            </p>
+          </section>
+
+          <section class="styleguide_logo" id="logo" aria-labelledby="styleguideLogoTitle">
+            <h2 class="styleguide_heading" id="styleguideLogoTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>2</span></span>
+              логотип
+            </h2>
+
+            <div class="styleguide_wordmark_block">
+              <div class="styleguide_wordmark" role="img" aria-label="Логотип «Джунгли»">
+                <img
+                  class="styleguide_wordmark_base"
+                  src="../images/styleguide_wordmark.svg"
+                  width="952"
+                  height="164"
+                  alt=""
+                />
+                <img
+                  class="styleguide_wordmark_fill"
+                  src="../images/styleguide_wordmark.svg"
+                  width="952"
+                  height="164"
+                  alt=""
+                />
+                <svg
+                  class="styleguide_wordmark_outline"
+                  viewBox="0 0 952 164"
+                  fill="none"
+                  stroke="#40D2FE"
+                  stroke-width="5.73627"
+                  aria-hidden="true"
+                >
+                <path class="styleguide_letter_g" pathLength="1"
+                  d="M606.797 65V2.86816H686.529V29.0262H639.936V118.07H606.797Z
+                  "
+                />
+                <path class="styleguide_letter_l" pathLength="1"
+                  d="M692.48 118.711V94.0476H698.933C706.444 94.0476 710.199 90.9158 710.199
+                    84.6521V2.86816H812.133V118.07H778.993V30.6277H743.338V87.428C743.338
+                    98.2471 740.349 106.361 734.37 111.771C728.464 117.109 720.042 119.779
+                    709.105 119.779C702.251 119.779 696.709 119.423 692.48 118.711Z
+                  "
+                />
+                <path class="styleguide_letter_i" pathLength="1"
+                  d="M949 2.86816V118.07H915.861V52.515L870.362
+                    118.07H837.879V2.86816H871.018V69.4911L916.736 2.86816H949Z
+                  "
+                />
+                </svg>
+              </div>
+              <div class="styleguide_wordmark_notes">
+                <div>
+                  <div class="styleguide_bracket styleguide_bracket_jun" aria-hidden="true">
+                    <img
+                      src="../images/styleguide_star_orange.svg"
+                      width="52"
+                      height="51"
+                      alt=""
+                    />
+                  </div>
+                  <h3 class="styleguide_jun">«ДЖУН»</h3>
+                  <p>
+                    Выделение нашим фирменным градиентом, указание на целевую аудиторию
+                    уже в самом названии
+                  </p>
+                </div>
+                <div>
+                  <div class="styleguide_bracket styleguide_bracket_gli" aria-hidden="true">
+                    <img
+                      src="../images/styleguide_star_blue.svg"
+                      width="52"
+                      height="51"
+                      alt=""
+                    />
+                  </div>
+                  <h3 class="styleguide_gli">«ГЛИ»</h3>
+                  <p>
+                    Выделение только нашим подобранным цветом
+                    <span class="styleguide_outline_color">#40D2FE</span> — контур букв
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="styleguide_downloads">
+              <a
+                class="styleguide_button"
+                href="../images/styleguide_wordmark.svg"
+                download="JUNGLI.svg"
+                data-download="wordmarkSvg"
+              >SVG-wordmark <span aria-hidden="true">↓</span></a>
+              <a
+                class="styleguide_button"
+                href="../images/styleguide_wordmark.png"
+                download="JUNGLI.png"
+                data-download="wordmarkPng"
+              >PNG-wordmark <span aria-hidden="true">↓</span></a>
+            </div>
+
+            <div class="styleguide_usage styleguide_usage_correct">
+              <h3>ЭТО ОКЕЙНО :3</h3>
+              <div class="styleguide_examples" aria-hidden="true">
+                <img
+                  class="styleguide_example_left"
+                  src="../images/styleguide_correct_left.png"
+                  width="331"
+                  height="152"
+                  alt=""
+                />
+                <img
+                  class="styleguide_example_right"
+                  src="../images/styleguide_correct_right.png"
+                  width="331"
+                  height="152"
+                  alt=""
+                />
+                <img
+                  class="styleguide_example_middle"
+                  src="../images/styleguide_correct_middle.png"
+                  width="468"
+                  height="215"
+                  alt=""
+                />
+              </div>
+              <p>
+                Использование белого текстового логотипа на сложных видах градиента
+                и однотонных тёмных или контрастных фонах
+              </p>
+            </div>
+
+            <div class="styleguide_usage styleguide_usage_incorrect">
+              <h3>ну не(</h3>
+              <div class="styleguide_examples" aria-hidden="true">
+                <img
+                  class="styleguide_example_left"
+                  src="../images/styleguide_incorrect_left.svg"
+                  width="331"
+                  height="152"
+                  alt=""
+                />
+                <img
+                  class="styleguide_example_right"
+                  src="../images/styleguide_incorrect_right.svg"
+                  width="331"
+                  height="152"
+                  alt=""
+                />
+                <img
+                  class="styleguide_example_middle"
+                  src="../images/styleguide_incorrect_middle.svg"
+                  width="468"
+                  height="215"
+                  alt=""
+                />
+              </div>
+              <p>
+                Использование градиентного текстового логотипа на низких по контрасту
+                фонах, использование белого на белом, использование серого и его оттенков
+              </p>
+            </div>
+
+            <div class="styleguide_brand">
+              <h3>фирменный знак</h3>
+              <div class="styleguide_mark_scene">
+                <img
+                  src="../images/logo_mark.svg"
+                  width="253"
+                  height="253"
+                  alt="Фирменный знак «Пальма»"
+                />
+              </div>
+              <p>
+                Использование иконки «Пальма» только в том случае, если мало места
+                для полного логотипа — в навигации сайта, фавиконе, аватарках
+                социальных сетей и на небольших носителях.
+              </p>
+              <div class="styleguide_downloads">
+                <a
+                  class="styleguide_button"
+                  href="../images/logo_mark.svg"
+                  download="JUNGLI-Palm.svg"
+                  data-download="palmSvg"
+                >SVG-знак <span aria-hidden="true">↓</span></a>
+                <a
+                  class="styleguide_button"
+                  href="../images/styleguide_palm.png"
+                  download="JUNGLI-Palm.png"
+                  data-download="palmPng"
+                >PNG-знак <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </section>
+
+          <section class="styleguide_gradients" id="gradients"
+            aria-labelledby="styleguideColorsTitle">
+            <h2 class="styleguide_heading" id="styleguideColorsTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>3</span></span>
+              цвета
+            </h2>
+            <h3 class="styleguide_gradient_banner">градиенты</h3>
+            <details class="styleguide_gradient_details">
+              <summary class="styleguide_button">
+                <span class="styleguide_closed_label">раскрыть полностью</span>
+                <span class="styleguide_open_label">скрыть полностью</span>
+              </summary>
+              <div class="styleguide_gradient_examples" role="group" aria-label="Градиенты">
+                <article class="styleguide_gradient_example">
+                  <h4>«Путь джуна»</h4>
+                  <div id="styleguideGradient1">
+                    <img
+                      class="styleguide_gradient_preview"
+                      src="../images/styleguide_gradient_junior.svg"
+                      width="971"
+                      height="118"
+                      alt="Розово-голубой градиент"
+                    />
+                    <div class="styleguide_gradient_stops">
+                      <div class="styleguide_stop styleguide_stop_pink">
+                        <h5>«Оффер»</h5>
+                        <p>Начало градиента</p>
+                        <p class="styleguide_hex">#F869C0</p>
+                        <button class="styleguide_button styleguide_copy" type="button"
+                          data-color="#F869C0">скопировать</button>
+                      </div>
+                      <div class="styleguide_stop styleguide_stop_blue">
+                        <h5>«Мечты»</h5>
+                        <p>Конец градиента</p>
+                        <p class="styleguide_hex">#40D2FE</p>
+                        <button class="styleguide_button styleguide_copy" type="button"
+                          data-color="#40D2FE">скопировать</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    class="styleguide_button styleguide_gradient_toggle"
+                    type="button"
+                    aria-controls="styleguideGradient1"
+                    aria-expanded="true"
+                  >скрыть</button>
+                </article>
+
+                <article class="styleguide_gradient_example">
+                  <h4>«Да я по приколу и получилось»</h4>
+                  <div id="styleguideGradient2">
+                    <img
+                      class="styleguide_gradient_preview"
+                      src="../images/styleguide_gradient_fun.svg"
+                      width="971"
+                      height="118"
+                      alt="Розово-оранжево-жёлтый градиент"
+                    />
+                    <div class="styleguide_gradient_stops">
+                      <div class="styleguide_stop styleguide_stop_pink">
+                        <h5>«Оффер»</h5>
+                        <p>Начало градиента</p>
+                        <p class="styleguide_hex">#F869C0</p>
+                        <button class="styleguide_button styleguide_copy" type="button"
+                          data-color="#F869C0">скопировать</button>
+                      </div>
+                      <div class="styleguide_stop styleguide_stop_orange">
+                        <h5>«Тревожность»</h5>
+                        <p>Середина градиента</p>
+                        <p class="styleguide_hex">#FF963A</p>
+                        <button class="styleguide_button styleguide_copy" type="button"
+                          data-color="#FF963A">скопировать</button>
+                      </div>
+                      <div class="styleguide_stop styleguide_stop_yellow">
+                        <h5>«Аффирмация»</h5>
+                        <p>Конец градиента</p>
+                        <p class="styleguide_hex">#FFE545</p>
+                        <button class="styleguide_button styleguide_copy" type="button"
+                          data-color="#FFE545">скопировать</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    class="styleguide_button styleguide_gradient_toggle"
+                    type="button"
+                    aria-controls="styleguideGradient2"
+                    aria-expanded="true"
+                  >скрыть</button>
+                </article>
+              </div>
+            </details>
+
+            <h3 class="styleguide_palette_banner">цвета</h3>
+            <details class="styleguide_palette_details">
+              <summary class="styleguide_button">
+                <span class="styleguide_closed_label">раскрыть полностью</span>
+                <span class="styleguide_open_label">скрыть полностью</span>
+              </summary>
+              <ul class="styleguide_palette_grid">
+                <li class="styleguide_swatch" style="--swatch-color: var(--pink)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#F869C0">скопировать</button>
+                  </div>
+                  <h4>«Оффер»</h4>
+                  <p class="styleguide_hex">#F869C0</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--orange)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#FF963A">скопировать</button>
+                  </div>
+                  <h4>«Тревожность»</h4>
+                  <p class="styleguide_hex">#FF963A</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--cyan)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#3AD7FF">скопировать</button>
+                  </div>
+                  <h4>«Прочитано»</h4>
+                  <p class="styleguide_hex">#3AD7FF</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--blue)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#48CDFD">скопировать</button>
+                  </div>
+                  <h4>«Мечты»</h4>
+                  <p class="styleguide_hex">#48CDFD</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--violet)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#6653B4">скопировать</button>
+                  </div>
+                  <h4>«Ночь в Фигме»</h4>
+                  <p class="styleguide_hex">#6653B4</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--sky)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#73B2F8">скопировать</button>
+                  </div>
+                  <h4>«Прочитано»</h4>
+                  <p class="styleguide_hex">#73B2F8</p>
+                </li>
+
+                <li class="styleguide_swatch" style="--swatch-color: var(--periwinkle)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#9C9CEA">скопировать</button>
+                  </div>
+                  <h4>Энергос</h4>
+                  <p class="styleguide_hex">#9C9CEA</p>
+                </li>
+
+                <li class="styleguide_swatch styleguide_swatch_yellow" style="--swatch-color: var(--yellow)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#FFE545">скопировать</button>
+                  </div>
+                  <h4>«Аффирмация»</h4>
+                  <p class="styleguide_hex">#FFE545</p>
+                </li>
+
+                <li class="styleguide_swatch styleguide_swatch_white" style="--swatch-color: var(--white)">
+                  <div class="styleguide_swatch_preview">
+                    <button class="styleguide_button styleguide_copy" type="button"
+                      data-color="#FFFFFF">скопировать</button>
+                  </div>
+                  <h4>«Выгорание»</h4>
+                  <p class="styleguide_hex">#FFFFFF</p>
+                </li>
+              </ul>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
 
     <script type="module" src="../javascripts/path-menu.js"></script>
     <script type="module" src="../javascripts/styleguide.js"></script>
