@@ -1,11 +1,11 @@
 /* Шапка, подвал и главная */
 @media (width < 600px) {
-  html.jungli:is(.home_desktop_1512, .about_desktop_1512),
+  html.jungli:is(.home_desktop_1512, .about_desktop_1512, .styleguide_page),
   html.interview_document {
     font-size: calc(100vw / 39);
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .logo_mark,
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .logo_mark,
   .mobile_menu .logo_mark {
     top: 1.4rem;
     left: 1.6rem;
@@ -13,11 +13,11 @@
     height: 4.6rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .header_navigation {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .header_navigation {
     display: none;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header {
     height: 6.2rem;
   }
 
@@ -35,7 +35,7 @@
     border-radius: 50%;
     background-color: var(--pink);
     color: var(--white);
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .mobile_menu_toggle::before {
@@ -143,7 +143,7 @@
   .mobile_menu_links summary {
     display: list-item;
     list-style: none;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .mobile_menu_links summary::-webkit-details-marker {

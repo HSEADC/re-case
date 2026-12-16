@@ -1,21 +1,21 @@
 /* Шапка, подвал и главная */
 @media (600px <= width < 1200px) {
-  html.jungli:is(.home_desktop_1512, .about_desktop_1512),
+  html.jungli:is(.home_desktop_1512, .about_desktop_1512, .styleguide_page),
   html.interview_document {
     font-size: calc(100vw / 76.8);
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header {
     --header-unit: calc(100vw / 960);
     height: 7.5rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .logo_mark {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .logo_mark {
     top: 1.6rem;
     left: 2.4rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header .header_navigation {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .header_navigation {
     top: 2.5rem;
     right: 2.4rem;
     left: auto;

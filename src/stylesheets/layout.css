@@ -20,6 +20,25 @@ html {
   font-size: calc(100vw / 172.8);
 }
 
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --site-cursor:
+      url(../images/jungli_cursor.svg) 2 2,
+      url(../images/jungli_cursor.png) 2 2;
+    --site-pointer: var(--site-cursor), pointer;
+    --site-copy: var(--site-cursor), copy;
+    cursor: var(--site-cursor), auto;
+  }
+
+  :is(a[href], button, summary, label, [role='button']) {
+    cursor: var(--site-pointer);
+  }
+
+  :is(input, textarea) {
+    cursor: var(--site-cursor), text;
+  }
+}
+
 body {
   font-family: 'Inter', sans-serif;
   font-size: 1.6rem;
@@ -161,7 +180,7 @@ input {
   padding: 0;
   border: none;
   background-color: transparent;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 
 .dropdown:hover .dropdown_toggle,
@@ -281,7 +300,7 @@ input {
   background-position: center;
   background-size: 100% 100%;
   color: var(--violet);
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 
 .button_send:disabled {
@@ -371,7 +390,7 @@ input {
     font-size: 1.6rem;
     letter-spacing: 0.2rem;
     color: var(--white);
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
     transition: all ease 0.2s;
   }
 

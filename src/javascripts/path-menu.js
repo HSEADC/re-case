@@ -1,7 +1,7 @@
 var pathMenus = document.querySelectorAll('.header_path_menu, .footer_menu_column')
 var tabletMenu = window.matchMedia('(600px <= width < 1200px)')
 var adaptivePage = document.documentElement.matches(
-  '.home_desktop_1512, .about_desktop_1512, .interview_document'
+  '.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page'
 )
 var menuMotion = window.matchMedia('(prefers-reduced-motion: no-preference)')
 

@@ -414,7 +414,7 @@
     border-radius: 2.4rem;
     background-color: var(--white);
     color: var(--violet);
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
     font: inherit;
     font-weight: 600;
     font-size: 1.65rem;

@@ -6,6 +6,8 @@
     <link rel="icon" type="image/svg+xml" href="../images/logo_mark.svg" />
     <link rel="stylesheet" href="../stylesheets/style.css" />
     <link rel="stylesheet" href="../stylesheets/adaptive.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive-tablet.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive-mobile.css" />
     <link rel="stylesheet" href="../stylesheets/styleguide.css" />
     <title>Стайлгайд — Джунгли</title>
   </head>
@@ -49,31 +51,30 @@
         <img
           class="styleguide_hero_sticker styleguide_hero_sticker_pink"
           src="../images/styleguide_sticker_pink.svg"
-          width="346"
-          height="161"
+          width="197"
+          height="127"
           alt="жоско!!!!"
         />
         <img
           class="styleguide_hero_sticker styleguide_hero_sticker_lilac"
           src="../images/styleguide_sticker_lilac.svg"
-          width="306"
-          height="149"
+          width="335"
+          height="128"
           alt="внутрянка дизайна"
         />
       </section>
 
       <div class="styleguide_layout">
         <nav class="styleguide_toc" aria-labelledby="styleguideContents">
-          <h2 id="styleguideContents">содержание</h2>
+          <h2 id="styleguideContents"><span>содержание</span><span>навигация</span></h2>
           <ol class="styleguide_toc_list">
             <li><a href="#media" aria-current="location"><span>1</span>о медиа</a></li>
             <li><a href="#logo"><span>2</span>логотип</a></li>
             <li><a href="#gradients"><span>3</span>цвета</a></li>
-            <li><span><span>4</span>типографика</span></li>
-            <li><span><span>5</span>сетка</span></li>
-            <li><span><span>6</span>графика</span></li>
-            <li><span><span>7</span>интерфейс</span></li>
-            <li><span><span>8</span>носители</span></li>
+            <li><a href="#typography"><span>4</span>типографика</a></li>
+            <li><a href="#graphics"><span>5</span>графика</a></li>
+            <li><a href="#interface"><span>6</span>интерфейс</a></li>
+            <li><a href="#merch"><span>7</span>носители</a></li>
           </ol>
         </nav>
 
@@ -189,27 +190,27 @@
 
             <div class="styleguide_usage styleguide_usage_correct">
               <h3>ЭТО ОКЕЙНО :3</h3>
-              <div class="styleguide_examples" aria-hidden="true">
+              <div class="styleguide_examples" role="group" aria-label="Правильные примеры логотипа">
                 <img
-                  class="styleguide_example_left"
-                  src="../images/styleguide_correct_left.png"
+                  data-position="-1"
+                  src="../images/styleguide_correct_left.svg"
                   width="331"
                   height="152"
-                  alt=""
+                  alt="Белый логотип на сиреневом фоне"
                 />
                 <img
-                  class="styleguide_example_right"
-                  src="../images/styleguide_correct_right.png"
+                  data-position="1"
+                  src="../images/styleguide_correct_right.svg"
                   width="331"
                   height="152"
-                  alt=""
+                  alt="Белый логотип на розовом фоне"
                 />
                 <img
-                  class="styleguide_example_middle"
-                  src="../images/styleguide_correct_middle.png"
+                  data-position="0"
+                  src="../images/styleguide_correct_middle.svg"
                   width="468"
                   height="215"
-                  alt=""
+                  alt="Белый логотип на фирменном градиенте"
                 />
               </div>
               <p>
@@ -220,27 +221,27 @@
 
             <div class="styleguide_usage styleguide_usage_incorrect">
               <h3>ну не(</h3>
-              <div class="styleguide_examples" aria-hidden="true">
+              <div class="styleguide_examples" role="group" aria-label="Неправильные примеры логотипа">
                 <img
-                  class="styleguide_example_left"
+                  data-position="-1"
                   src="../images/styleguide_incorrect_left.svg"
                   width="331"
                   height="152"
-                  alt=""
+                  alt="Пример с серым фоном"
                 />
                 <img
-                  class="styleguide_example_right"
+                  data-position="1"
                   src="../images/styleguide_incorrect_right.svg"
                   width="331"
                   height="152"
-                  alt=""
+                  alt="Пример с низким контрастом контура"
                 />
                 <img
-                  class="styleguide_example_middle"
+                  data-position="0"
                   src="../images/styleguide_incorrect_middle.svg"
                   width="468"
                   height="215"
-                  alt=""
+                  alt="Перечёркнутый пример с градиентными буквами"
                 />
               </div>
               <p>
@@ -285,7 +286,7 @@
             aria-labelledby="styleguideColorsTitle">
             <h2 class="styleguide_heading" id="styleguideColorsTitle">
               <span class="styleguide_number" aria-hidden="true"><span>3</span></span>
-              цвета
+              цветааа
             </h2>
             <h3 class="styleguide_gradient_banner">градиенты</h3>
             <details class="styleguide_gradient_details">
@@ -297,13 +298,22 @@
                 <article class="styleguide_gradient_example">
                   <h4>«Путь джуна»</h4>
                   <div id="styleguideGradient1">
-                    <img
-                      class="styleguide_gradient_preview"
-                      src="../images/styleguide_gradient_junior.svg"
-                      width="971"
-                      height="118"
-                      alt="Розово-голубой градиент"
-                    />
+                    <div class="styleguide_gradient_sample">
+                      <button class="styleguide_gradient_button" type="button"
+                        data-label="розово-голубой градиент" data-color="#F869C0, #40D2FE">
+                        <picture>
+                          <source media="(width < 600px)"
+                            srcset="../images/styleguide_gradient_junior_mobile.svg" />
+                          <img class="styleguide_gradient_preview"
+                            src="../images/styleguide_gradient_junior.svg"
+                            width="971" height="118" alt="Розово-голубой градиент" />
+                        </picture>
+                        <span class="styleguide_gradient_tooltip" aria-hidden="true">
+                          <span class="styleguide_gradient_chip"></span>
+                          <span class="styleguide_gradient_hex">#85A7F3</span>
+                        </span>
+                      </button>
+                    </div>
                     <div class="styleguide_gradient_stops">
                       <div class="styleguide_stop styleguide_stop_pink">
                         <h5>«Оффер»</h5>
@@ -332,13 +342,22 @@
                 <article class="styleguide_gradient_example">
                   <h4>«Да я по приколу и получилось»</h4>
                   <div id="styleguideGradient2">
-                    <img
-                      class="styleguide_gradient_preview"
-                      src="../images/styleguide_gradient_fun.svg"
-                      width="971"
-                      height="118"
-                      alt="Розово-оранжево-жёлтый градиент"
-                    />
+                    <div class="styleguide_gradient_sample">
+                      <button class="styleguide_gradient_button" type="button"
+                        data-label="розово-оранжево-жёлтый градиент" data-color="#F869C0, #FF963A, #FFE545">
+                        <picture>
+                          <source media="(width < 600px)"
+                            srcset="../images/styleguide_gradient_fun_mobile.svg" />
+                          <img class="styleguide_gradient_preview"
+                            src="../images/styleguide_gradient_fun.svg"
+                            width="971" height="118" alt="Розово-оранжево-жёлтый градиент" />
+                        </picture>
+                        <span class="styleguide_gradient_tooltip" aria-hidden="true">
+                          <span class="styleguide_gradient_chip"></span>
+                          <span class="styleguide_gradient_hex">#FF963A</span>
+                        </span>
+                      </button>
+                    </div>
                     <div class="styleguide_gradient_stops">
                       <div class="styleguide_stop styleguide_stop_pink">
                         <h5>«Оффер»</h5>
@@ -373,7 +392,7 @@
               </div>
             </details>
 
-            <h3 class="styleguide_palette_banner">цвета</h3>
+            <h3 class="styleguide_palette_banner">однотоннн</h3>
             <details class="styleguide_palette_details">
               <summary class="styleguide_button">
                 <span class="styleguide_closed_label">раскрыть полностью</span>
@@ -463,11 +482,203 @@
               </ul>
             </details>
           </section>
+
+          <section class="styleguide_type" id="typography" aria-labelledby="styleguideTypeTitle">
+            <h2 class="styleguide_heading" id="styleguideTypeTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>4</span></span>
+              типографика
+            </h2>
+            <div class="styleguide_type_intro">
+              <div class="styleguide_alphabet" aria-hidden="true">
+                <img src="../images/styleguide_star_orange.svg" alt="" />
+                Aa
+                <img src="../images/styleguide_star_orange.svg" alt="" />
+              </div>
+              <p>
+                Весь сайт набран шрифтом Inter. Для длинных ответов оставляем больше воздуха
+                между строками. Заголовки набираем плотнее.
+              </p>
+            </div>
+            <dl class="styleguide_type_scale">
+              <div style="--example-size: 8rem">
+                <dt>Bold 80 px</dt>
+                <dd>Съешь ещё этих сладких обещаний эйчара</dd>
+              </div>
+              <div style="--example-size: 6rem">
+                <dt>Bold 60 px</dt>
+                <dd>Съешь ещё этих сладких обещаний эйчара</dd>
+              </div>
+              <div style="--example-size: 3.4rem">
+                <dt>Bold 34 px</dt>
+                <dd>Съешь ещё этих сладких обещаний эйчара</dd>
+              </div>
+              <div style="--example-size: 2.4rem">
+                <dt>Bold 24 px</dt>
+                <dd>Съешь ещё этих сладких обещаний эйчара</dd>
+              </div>
+              <div style="--example-size: 1.6rem">
+                <dt>Bold 16 px</dt>
+                <dd>Съешь ещё этих сладких обещаний эйчара</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="styleguide_graphics" id="graphics" aria-labelledby="styleguideGraphicsTitle">
+            <h2 class="styleguide_heading" id="styleguideGraphicsTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>5</span></span>
+              графика
+            </h2>
+            <div class="styleguide_graphics_scene">
+              <picture>
+                <source media="(width < 600px)" srcset="../images/styleguide_graphics_mobile.svg" />
+                <img src="../images/styleguide_graphics.svg" width="720" height="196" alt="Фирменные звёзды, стикеры и эмодзи Джунглей" />
+              </picture>
+              <picture class="styleguide_graphics_emoji">
+                <source media="(width < 600px)"
+                  srcset="../images/styleguide_graphics_emoji_mobile.svg" />
+                <img src="../images/styleguide_graphics_emoji.svg" width="135" height="136" alt="" />
+              </picture>
+            </div>
+            <div class="styleguide_graphics_notes">
+              <div>
+                <h3>Вспышки</h3>
+                <p>Ставим звезду за объектом, который хочется выделить. Лучи оставляем за пределами текста.</p>
+              </div>
+              <div>
+                <h3>Стикеры</h3>
+                <p>Одну короткую реплику выносим на стикер. Наклоняем его, как записку на полях.</p>
+              </div>
+              <div>
+                <h3>Эмодзи</h3>
+                <p>Одного знака рядом с фразой достаточно.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="styleguide_interface" id="interface" aria-labelledby="styleguideInterfaceTitle">
+            <h2 class="styleguide_heading" id="styleguideInterfaceTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>6</span></span>
+              интерфейс
+            </h2>
+            <div class="styleguide_interface_example">
+              <h3>Меню</h3>
+              <div class="styleguide_demo_menu">
+                <span>о проекте</span>
+                <span>путь джуна</span>
+                <span>поддержка</span>
+              </div>
+              <p>
+                Внутри кнопки оставляем по 20 px сбоку<br />
+                и по 10 px сверху и снизу.<br />
+                Толщина обводки — 1 px.
+              </p>
+            </div>
+            <div class="styleguide_interface_example">
+              <h3>Карточки</h3>
+              <div class="styleguide_demo_cards">
+                <div>
+                  <h4>Развилка</h4>
+                  <p>Выбрать роль, в которой хочется развиваться</p>
+                </div>
+                <div>
+                  <h4>Подлесок</h4>
+                  <p>Понять, что ты уже умеешь и что тебе интересно</p>
+                </div>
+              </div>
+              <p>
+                У карточки радиус 16 px. Заголовок и пояснение выравниваем по центру.
+                Текущий этап выделяем сиреневым фоном.
+              </p>
+            </div>
+            <div class="styleguide_interface_example">
+              <h3>Теги статьи</h3>
+              <div class="styleguide_demo_tags">
+                <span>Интервью</span>
+                <span>Разработка</span>
+                <span>IT</span>
+              </div>
+              <p>Первый тег обозначает формат материала, остальные темы статьи.</p>
+            </div>
+          </section>
+
+          <section class="styleguide_merch" id="merch" aria-labelledby="styleguideMerchTitle">
+            <h2 class="styleguide_heading" id="styleguideMerchTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>7</span></span>
+              носители
+            </h2>
+            <picture>
+              <source media="(width < 600px)" srcset="../images/styleguide_merch_shirt_mobile.svg" />
+              <img src="../images/styleguide_merch_shirt.svg" width="719" height="405"
+                alt="Голубая футболка с белой пальмой Джунглей" />
+            </picture>
+            <div class="styleguide_merch_notes">
+              <div>
+                <h3>Одежда</h3>
+                <p>На голубой ткани печатаем пальму белым. Знак располагаем по центру груди.</p>
+              </div>
+              <div>
+                <h3>Аксессуары</h3>
+                <p>На подушках сохраняем форму и цвет эмодзи. На стакане оставляем полное название медиа.</p>
+              </div>
+            </div>
+            <picture>
+              <source media="(width < 600px)" srcset="../images/styleguide_merch_accessories_mobile.svg" />
+              <img src="../images/styleguide_merch_accessories.svg" width="718" height="406"
+                alt="Подушки-эмодзи и кофейный стакан с логотипом Джунглей" />
+            </picture>
+            <picture>
+              <source media="(width < 600px)" srcset="../images/styleguide_merch_stickers_mobile.svg" />
+              <img src="../images/styleguide_merch_stickers.svg" width="718" height="406"
+                alt="Круглые стикеры с фирменной пальмой" />
+            </picture>
+          </section>
         </div>
       </div>
     </main>
 
-    <script type="module" src="../javascripts/path-menu.js"></script>
+    <footer class="footer footer_background">
+      <nav class="footer_menu" aria-label="Меню в подвале">
+        <a class="footer_menu_menu_item" href="./about.html">о проекте</a>
+        <details class="footer_menu_column">
+          <summary>путь джуна</summary>
+          <ul class="footer_menu_column_submenu">
+            <li><a href="./interview.html">статьи</a></li>
+            <li><span>словарь</span></li>
+            <li><span>поддержка</span></li>
+          </ul>
+        </details>
+        <a class="footer_menu_menu_item" href="./styleguide.html" aria-current="page">стайлгайд</a>
+        <span class="footer_menu_menu_item">поддержка</span>
+      </nav>
+      <p class="logo_wordmark_jungli">
+        <span class="wordmark_label">ДЖУНГЛИ</span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Д</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Ж</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>У</span></span>
+        <span class="wordmark_letter" aria-hidden="true"><span>Н</span></span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Г</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>Л</span>
+        </span>
+        <span class="wordmark_letter wordmark_letter_outline" aria-hidden="true">
+          <span>И</span>
+        </span>
+      </p>
+      <div class="socials">
+        <span class="social_icon icon_telegram">
+          <img src="../images/icon_telegram.svg" width="50" height="50" alt="Telegram" />
+          <img src="../images/icon_telegram_hover.svg" width="50" height="50" alt="" />
+        </span>
+        <span class="social_icon icon_vk">
+          <img src="../images/icon_vk.svg" width="50" height="50" alt="ВКонтакте" />
+          <img src="../images/icon_vk_hover.svg" width="50" height="50" alt="" />
+        </span>
+      </div>
+    </footer>
+
+    <script type="module" src="../javascripts/adaptive-menu.js"></script>
     <script type="module" src="../javascripts/styleguide.js"></script>
   </body>
 </html>

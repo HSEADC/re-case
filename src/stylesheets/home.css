@@ -115,7 +115,7 @@ html.jungli {
   height: 100%;
   border-radius: inherit;
   list-style: none;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 
 .header_path_menu summary::-webkit-details-marker {
@@ -607,7 +607,7 @@ html.jungli {
 
 .footer_menu_column summary {
   list-style: none;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 
 .footer_menu_column summary::-webkit-details-marker {

@@ -28,7 +28,7 @@
     background-image: url(../images/burger.svg);
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .menu_open .burger {
@@ -372,7 +372,7 @@
     line-height: 1;
     color: var(--violet);
     text-transform: uppercase;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .toc_toggle::after {
@@ -557,7 +557,7 @@
     background-image: url(../images/burger.svg);
     background-repeat: no-repeat;
     background-size: 100% 100%;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .menu_open .header .burger {
@@ -836,7 +836,7 @@
     line-height: 1;
     color: var(--violet);
     text-transform: uppercase;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .toc_toggle::after {
@@ -1017,12 +1017,12 @@
 
 @media (width < 1200px) {
   /* общая шапка, форма и подвал */
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .header_navigation > .header_path_menu,
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .site_header.desktop_header {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .header_navigation > .header_path_menu,
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header.desktop_header {
     display: block;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document) .header_navigation > .header_path_link {
+  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .header_navigation > .header_path_link {
     display: none;
   }
 
@@ -1751,7 +1751,7 @@
     font-size: 1.5rem;
     font-weight: 650;
     line-height: 1.2;
-    cursor: pointer;
+    cursor: var(--site-pointer, pointer);
   }
 
   .interview_page .answer_toggle:is(:hover, :focus-visible) {
