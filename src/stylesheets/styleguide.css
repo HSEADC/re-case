@@ -50,8 +50,8 @@
 
 .styleguide_hero_sticker_lilac {
   top: 35.8rem;
-  left: 26rem;
-  width: 33.5rem;
+  left: 24.1rem;
+  width: 35.2rem;
 }
 
 /* содержание */
@@ -91,6 +91,10 @@
   display: grid;
   gap: 0.45rem;
   list-style: none;
+}
+
+.styleguide_toc_scrollbar {
+  display: none;
 }
 
 .styleguide_toc_list > li > * {
@@ -619,7 +623,7 @@
 }
 
 .styleguide_stop_yellow {
-  --stop-color: #af7700;
+  --stop-color: #b08700;
 }
 
 .styleguide_hex {
@@ -829,7 +833,8 @@
 }
 
 .styleguide_graphics_scene img,
-.styleguide_merch picture img {
+.styleguide_merch picture img,
+.styleguide_merch video {
   display: block;
   width: 100%;
   height: auto;
@@ -840,6 +845,9 @@
   top: 10%;
   left: 5.2%;
   width: 12.5%;
+  filter:
+    drop-shadow(-0.2rem 0.12rem 0.19rem var(--cyan))
+    drop-shadow(0.23rem -0.13rem 0.25rem var(--pink));
 }
 
 .styleguide_graphics_notes,
@@ -972,9 +980,13 @@
   color: var(--white);
 }
 
-.styleguide_merch picture {
+.styleguide_merch :is(video, picture) {
   display: block;
   margin-top: 7.2rem;
+}
+
+.styleguide_merch video {
+  border-radius: 2.6% / 4.65%;
 }
 
 .styleguide_merch_notes {
@@ -1012,7 +1024,7 @@
     margin-top: 20.2rem;
   }
 
-  .styleguide_merch picture:first-of-type {
+  .styleguide_merch video {
     margin-top: 8.5rem;
   }
 
@@ -1078,9 +1090,43 @@
     display: flex;
     align-items: flex-start;
     overflow: auto hidden;
-    scrollbar-width: thin;
-    scrollbar-color: var(--pink) transparent;
     overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .styleguide_toc_list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .styleguide_toc_scrollbar {
+    position: relative;
+    display: block;
+    height: 6px;
+    margin-top: 12px;
+    pointer-events: none;
+  }
+
+  .styleguide_toc_scrollbar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--styleguide-thumb-width, 0px);
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--pink);
+    opacity: 0;
+    transform: translateX(var(--styleguide-thumb-offset, 0px));
+  }
+
+  .styleguide_toc_list.show_scrollbar + .styleguide_toc_scrollbar::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .styleguide_toc_scrollbar::after {
+      transition: opacity 0.2s ease;
+    }
   }
 
   .styleguide_toc_list > li {
@@ -1254,7 +1300,7 @@
   }
 
   .styleguide_graphics_scene,
-  .styleguide_merch picture {
+  .styleguide_merch :is(video, picture) {
     margin-top: 4.6rem;
   }
 
@@ -1326,6 +1372,10 @@
 }
 
 @media (600px <= width < 1200px) {
+  .styleguide_toc {
+    padding-bottom: 1.8rem;
+  }
+
   .styleguide_gradients {
     margin-top: 4.1rem;
   }
@@ -1393,7 +1443,7 @@
     font-size: 3.2rem;
   }
 
-  .styleguide_merch picture:first-of-type {
+  .styleguide_merch video {
     margin-top: 4.5rem;
   }
 
@@ -1433,6 +1483,10 @@
     min-height: 12.4rem;
     padding: 1.7rem 1.45rem;
     border-radius: 1.75rem;
+  }
+
+  .styleguide_toc_scrollbar {
+    margin-inline: 0.35rem;
   }
 
   .styleguide_toc h2 {
@@ -1680,7 +1734,7 @@
     padding: 1.05rem;
   }
 
-  .styleguide_merch picture {
+  .styleguide_merch :is(video, picture) {
     margin-top: 3.35rem;
   }
 }
@@ -1835,11 +1889,11 @@
   }
 
   .styleguide_interface_example.in_view .styleguide_demo_cards > div {
-    animation: styleguideCardSwap 6.4s ease-in-out infinite;
+    animation: styleguideCardSwap 5.4s ease-in-out infinite;
   }
 
   .styleguide_interface_example.in_view .styleguide_demo_cards > div:first-child {
-    animation-delay: -3.2s;
+    animation-delay: -2.7s;
   }
 
   .styleguide_interface_example.in_view .styleguide_demo_tags > span:not(:first-child) {

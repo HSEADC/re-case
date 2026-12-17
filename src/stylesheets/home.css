@@ -27,12 +27,6 @@ html.jungli {
   .desktop_header {
     display: block;
   }
-
-  .desktop_header ~ .logo,
-  .desktop_header ~ .main_menu,
-  .desktop_header ~ .burger {
-    display: none;
-  }
 }
 
 .logo_mark {
@@ -373,7 +367,6 @@ html.jungli {
   left: 0;
   width: 100%;
   height: 46.5rem;
-  contain: paint;
 }
 
 .jungli_stage {
@@ -387,7 +380,7 @@ html.jungli {
   height: 30rem;
   border-radius: 2rem;
   background-color: color-mix(in srgb, var(--pink) 8%, var(--white));
-  color: var(--pink);
+  color: var(--violet);
   box-shadow: inset 0 0 0 0.25rem var(--pink);
   text-align: center;
 }
@@ -408,22 +401,22 @@ html.jungli {
 }
 
 .stage_active_background .decor_burst_left {
-  --star-shift: -0.75rem;
-  --star-tilt: -4deg;
-  top: -0.434rem;
-  left: -12.559rem;
-  width: 25.348rem;
-  height: 24.931rem;
+  --star-shift: -0.22rem;
+  --star-tilt: -2.5deg;
+  top: -0.43rem;
+  left: -12.56rem;
+  width: 25.35rem;
+  aspect-ratio: 506 / 498;
   background-image: var(--card-star-left, url(../images/stage-star-left.png));
 }
 
 .stage_active_background .decor_burst_right {
-  --star-shift: 0.75rem;
-  --star-tilt: 4deg;
-  top: 7.689rem;
-  left: 16.643rem;
-  width: 35.286rem;
-  height: 34.706rem;
+  --star-shift: 0.22rem;
+  --star-tilt: 2.5deg;
+  top: 7.69rem;
+  left: 16.64rem;
+  width: 35.29rem;
+  aspect-ratio: 705 / 694;
   background-image: var(--card-star-right);
 }
 
@@ -437,8 +430,6 @@ html.jungli {
     radial-gradient(ellipse at 50% 54%, var(--card-color) 45%, transparent 76%),
     linear-gradient(
       95deg,
-      var(--card-light, var(--card-color)),
-      var(--card-color) 23%,
       var(--card-color) 75%,
       var(--card-glow)
     );
@@ -470,7 +461,6 @@ html.jungli {
   --card-rim: color-mix(in srgb, var(--pink) 48%, var(--white));
   --card-glow: color-mix(in srgb, var(--pink) 86%, var(--white));
   --card-offset: 0;
-  --card-light: var(--cyan);
 }
 
 .stage_crossroads {

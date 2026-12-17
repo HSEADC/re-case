@@ -1,0 +1,259 @@
+@media (min-width: 1200px) {
+  /* рекомендации */
+  .related_articles {
+    display: grid;
+    grid-template-columns:
+      minmax(0, var(--card-left, var(--card-side, 1fr)))
+      minmax(0, var(--card-middle, var(--card-side, 1fr)))
+      minmax(0, var(--card-right, var(--card-side, 1fr)));
+    gap: 2.4rem;
+    width: 132rem;
+    height: auto;
+    margin: 5rem auto 0;
+    padding: 40rem 0 0;
+  }
+
+  .home_desktop_1512 .related_articles {
+    top: -13.15rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home_desktop_1512 .related_articles {
+      /* Статичные карточки на 6.4rem ниже по высоте. */
+      top: -16.35rem;
+    }
+  }
+
+  .related_heading {
+    top: 2.8rem;
+    left: calc(50% - 17.1rem);
+    width: 109.9rem;
+    transform: translateX(-50%);
+  }
+
+  .related_heading img {
+    width: 100%;
+    height: auto;
+  }
+
+  .related_sticker {
+    position: absolute;
+    top: 24rem;
+    left: 76rem;
+    width: 20.1rem;
+    font-size: 1.7rem;
+    rotate: -12deg;
+  }
+
+  .related_articles .related_card {
+    --tag-color: var(--blue);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 25.9rem;
+    overflow: hidden;
+    border: 0.24rem solid var(--tag-color);
+    border-radius: 2.4rem;
+    box-shadow: none;
+  }
+
+  .related_articles .related_card_2 {
+    --tag-color: var(--pink);
+    --cover-x: -45.04rem;
+  }
+
+  .related_articles .related_card_3 {
+    --cover-x: -89.84rem;
+  }
+
+  .related_articles .related_card::before {
+    height: 17rem;
+    background-image: url(../images/interview-article-covers.svg);
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: var(--cover-x, -0.24rem) -0.24rem;
+    background-size: 132rem 25.9rem;
+  }
+
+  .related_articles .related_tags {
+    top: 19.55rem;
+    left: 2.35rem;
+    align-items: flex-start;
+    gap: 0.8rem;
+    width: auto;
+    height: auto;
+    background-image: none;
+    background-color: transparent;
+  }
+
+  .related_articles .article_soon {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .interview_page .chip,
+  .related_articles .related_tags .related_tag {
+    width: auto;
+    height: 3.25rem;
+    padding-inline: 1.55rem;
+    border: 0.13rem solid currentColor;
+    border-radius: 9rem;
+    background-color: var(--white);
+    color: var(--tag-color, var(--blue));
+    font-weight: 700;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .interview_page .chip:first-child,
+  .related_articles .related_tags .related_tag:first-child {
+    height: 3.55rem;
+    border-color: transparent;
+    background-color: var(--tag-color, var(--blue));
+    color: var(--white);
+  }
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .related_sticker {
+    animation-name: interviewSway;
+    animation-duration: 5.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes interviewSway {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: translateY(-0.4rem) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(0.3rem) rotate(5deg);
+  }
+}
+
+/* выделение карточек «Скоро» */
+@media (min-width: 1200px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .related_articles {
+    transition: grid-template-columns 0.34s ease;
+  }
+
+  .related_articles .related_card {
+    transition: opacity 0.34s ease, box-shadow 0.34s ease;
+  }
+
+  .related_articles:has(.related_card:hover) {
+    --card-side: 0.9fr;
+  }
+
+  .related_articles:has(.related_card_1:hover) {
+    --card-left: 1.2fr;
+  }
+
+  .related_articles:has(.related_card_2:hover) {
+    --card-middle: 1.2fr;
+  }
+
+  .related_articles:has(.related_card_3:hover) {
+    --card-right: 1.2fr;
+  }
+
+  .related_articles .related_card:hover {
+    box-shadow: 0 1.3rem 2.6rem color-mix(in srgb, var(--violet) 26%, transparent);
+  }
+
+  .related_articles:has(.related_card:hover) .related_card:not(:hover) {
+    opacity: 0.68;
+  }
+}
+
+/* перелив поверх надписи «Скоро» */
+.article_glow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .related_articles .related_card {
+    --cover-ink: url(../images/article_soon_1.svg);
+    --lava-one: var(--orange);
+    --lava-two: var(--yellow);
+    --lava-three: var(--pink);
+  }
+
+  .related_articles .related_card_2 {
+    --cover-ink: url(../images/article_soon_2.svg);
+    --lava-one: var(--cyan);
+    --lava-two: var(--lilac);
+    --lava-three: var(--pink);
+    --lava-delay: -2.1s;
+  }
+
+  .related_articles .related_card_3 {
+    --cover-ink: url(../images/article_soon_3.svg);
+    --lava-delay: -4.2s;
+  }
+
+  @media (min-width: 1200px) {
+    .related_articles .related_card::before {
+      background-image: var(--cover-ink);
+      background-position: center top;
+      background-size: contain;
+    }
+  }
+
+  .article_glow {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    height: var(--related-cover-height, 17rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .article_glow::before,
+  .article_glow::after {
+    content: '';
+    position: absolute;
+    width: 66%;
+    height: 110%;
+    background-image: linear-gradient(
+      145deg,
+      var(--lava-three) 15%,
+      var(--lava-one) 50%,
+      var(--lava-two) 77%,
+      color-mix(in srgb, var(--lava-two) 45%, transparent)
+    );
+    background-size: 185% 150%;
+    filter: blur(1.7rem);
+    animation-name: articleLava;
+    animation-duration: 6.4s;
+    animation-timing-function: ease-in-out;
+    animation-delay: var(--lava-delay, 0s);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+
+  .article_glow::before {
+    top: -46%;
+    right: -17%;
+  }
+
+  .article_glow::after {
+    bottom: -53%;
+    left: -18%;
+    rotate: 180deg;
+    animation-delay: calc(var(--lava-delay, 0s) - 3.2s);
+  }
+
+  .related_card.in_view .article_glow::before,
+  .related_card.in_view .article_glow::after {
+    animation-play-state: running;
+  }
+}

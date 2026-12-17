@@ -1,8 +1,5 @@
 var pathMenus = document.querySelectorAll('.header_path_menu, .footer_menu_column')
 var tabletMenu = window.matchMedia('(600px <= width < 1200px)')
-var adaptivePage = document.documentElement.matches(
-  '.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page'
-)
 var menuMotion = window.matchMedia('(prefers-reduced-motion: no-preference)')
 
 export function setupPathMenu(menu) {
@@ -17,7 +14,13 @@ export function setupPathMenu(menu) {
   var visible = { opacity: 1, transform: 'translateY(0)' }
 
   function opensOnHover() {
-    return !mobile && (footer || !adaptivePage || !tabletMenu.matches)
+    return !mobile && (footer || !tabletMenu.matches)
+  }
+
+  function cancelPendingAnimations() {
+    var animations = pending
+    pending = []
+    animations.forEach(function (animation) { animation.cancel() })
   }
 
   function setOpen(open) {
@@ -25,9 +28,7 @@ export function setupPathMenu(menu) {
     expanded = open
 
     if (!stagger || !menuMotion.matches) {
-      var previous = pending
-      pending = []
-      previous.forEach(function (animation) { animation.cancel() })
+      cancelPendingAnimations()
       menu.open = open
       return
     }
@@ -38,7 +39,7 @@ export function setupPathMenu(menu) {
       var style = getComputedStyle(item)
       return { opacity: style.opacity, transform: style.transform }
     })
-    pending.forEach(function (animation) { animation.cancel() })
+    cancelPendingAnimations()
     if (open) menu.open = true
 
     var animations = items.map(function (item, index) {
@@ -56,9 +57,8 @@ export function setupPathMenu(menu) {
       return animation.finished
     })).then(function () {
       if (pending !== animations) return
-      pending = []
       menu.open = open
-      animations.forEach(function (animation) { animation.cancel() })
+      cancelPendingAnimations()
     })
   }
 
@@ -111,9 +111,7 @@ export function setupPathMenu(menu) {
   })
 
   return function resetMenu() {
-    var previous = pending
-    pending = []
-    previous.forEach(function (animation) { animation.cancel() })
+    cancelPendingAnimations()
     expanded = false
     menu.open = false
     menu.removeAttribute('data-pinned')

@@ -69,158 +69,12 @@ input {
 }
 
 /* шапка интервью */
-.logo {
-  position: absolute;
-  width: 24.4rem;
-  height: 5.2rem;
-  background-image: url(../images/logo_mark.svg);
-  background-repeat: no-repeat;
-  background-size: contain;
-  top: 5.5rem;
-  left: 6.7rem;
-  z-index: 3;
-}
-
-.main_menu {
-  display: flex;
-  align-items: center;
-  gap: 7.1rem;
-  position: absolute;
-  left: 71.8rem;
-  top: 6.8rem;
-  z-index: 3;
-}
 
 .header {
   position: relative;
   z-index: 5;
   width: 100vw;
   height: 15.6rem;
-}
-
-.burger {
-  display: none;
-}
-
-.main_menu_link {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  position: relative;
-  font-weight: 500;
-  font-size: 2rem;
-  color: var(--violet);
-  text-decoration: none;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition: all ease 0.2s;
-}
-
-.main_menu_link:hover {
-  color: var(--pink);
-}
-
-.main_menu_link:focus {
-  outline: none;
-}
-
-.main_menu_link::before {
-  content: '';
-  position: absolute;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.9);
-  transition: all ease 0.2s;
-}
-
-.main_menu_link:hover::before,
-.dropdown.open .menu_way::before {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.dropdown:has(.dropdown_menu:hover) .menu_way::before {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.9);
-}
-
-.menu_way::before,
-.menu_interview::before {
-  width: 15.8rem;
-  height: 6.7rem;
-  background-image: url(../images/Union1.svg);
-}
-.menu_about::before {
-  width: 12.9rem;
-  height: 7.6rem;
-  background-image: url(../images/Union4.svg);
-}
-
-.main_menu_link.active {
-  color: var(--pink);
-}
-
-.main_menu_link.active::before {
-  display: none;
-}
-
-.dropdown_toggle.active::after {
-  background-image: url(../images/galochka2.svg);
-}
-
-.dropdown {
-  position: relative;
-}
-
-.dropdown_toggle {
-  padding: 0;
-  border: none;
-  background-color: transparent;
-  cursor: var(--site-pointer, pointer);
-}
-
-.dropdown:hover .dropdown_toggle,
-.dropdown.open .dropdown_toggle {
-  color: var(--pink);
-}
-
-.dropdown_toggle::after {
-  content: '';
-  width: 2.7rem;
-  height: 1.6rem;
-  background-image: url(../images/galochka1.svg);
-  background-repeat: no-repeat;
-  background-size: contain;
-  transform: rotate(180deg);
-  transition: all ease 0.2s;
-}
-
-.dropdown:hover .dropdown_toggle::after,
-.dropdown.open .dropdown_toggle::after {
-  background-image: url(../images/galochka2.svg);
-  transform: rotate(0deg);
-}
-
-.dropdown_menu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  padding-top: 3rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-1rem);
-  transition: all ease 0.2s;
-}
-
-.dropdown:hover .dropdown_menu,
-.dropdown.open .dropdown_menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
 }
 
 /* подписка в интервью */
@@ -621,10 +475,6 @@ input {
   line-height: 1;
   color: var(--violet);
   text-transform: uppercase;
-}
-
-.toc_toggle {
-  display: none;
 }
 
 .toc_list {

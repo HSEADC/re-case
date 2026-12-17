@@ -1,3 +1,5 @@
+import './related-articles.js'
+
 var questionsMenu = document.querySelector('.toc')
 var questionsList = document.querySelector('.toc_list')
 var questionLinks = document.querySelectorAll('.toc_question')
@@ -7,9 +9,10 @@ var scrollMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function setActive(index) {
   questionLinks.forEach(function (link, i) {
-    questions[i].classList.toggle('is_current', i === index)
-    link.classList.toggle('active', i === index)
-    if (i === index) {
+    var active = i === index
+    questions[i].classList.toggle('is_current', active)
+    link.classList.toggle('active', active)
+    if (active) {
       link.setAttribute('aria-current', 'location')
     } else {
       link.removeAttribute('aria-current')
@@ -138,14 +141,4 @@ questions.forEach(function (question) {
     if (!open) question.scrollIntoView({ block: 'nearest' })
     update()
   })
-})
-
-var articleObserver = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    entry.target.classList.toggle('in_view', entry.isIntersecting)
-  })
-})
-
-document.querySelectorAll('.related_articles .related_card').forEach(function (article) {
-  articleObserver.observe(article)
 })

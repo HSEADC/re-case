@@ -181,12 +181,10 @@
 @keyframes jungliCardMove {
   0%, 16%, 100% {
     opacity: 1;
-    border-radius: 15rem;
     transform: translateX(0) scale(1);
   }
   20%, 36% {
     opacity: 1;
-    border-radius: 2rem;
     transform: translateX(-49.45rem) scale(0.786);
   }
   40%, 56% {
@@ -199,7 +197,6 @@
   }
   80%, 96% {
     opacity: 1;
-    border-radius: 2rem;
     transform: translateX(52.45rem) scale(0.786);
   }
 }
@@ -217,13 +214,13 @@
   0%, 16%, 100% {
     transform: none;
   }
-  4%, 12% {
-    transform: translate(var(--star-shift), -0.5rem) rotate(var(--star-tilt));
+  7% {
+    transform: translate(var(--star-shift), -0.16rem) rotate(var(--star-tilt));
   }
-  8% {
+  12% {
     transform:
-      translate(calc(-0.4 * var(--star-shift)), 0.4rem)
-      rotate(calc(-0.4 * var(--star-tilt)));
+      translate(calc(-0.55 * var(--star-shift)), 0.12rem)
+      rotate(calc(-0.55 * var(--star-tilt)));
   }
 }
 
@@ -233,7 +230,7 @@
     transform: scale(1);
   }
   20%, 96% {
-    color: var(--pink);
+    color: var(--violet);
     transform: scale(0.78);
   }
 }

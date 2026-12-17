@@ -12,12 +12,41 @@ var styleguideMotion = window.matchMedia('(prefers-reduced-motion: no-preference
 var wordmark = document.querySelector('.styleguide_wordmark')
 var wordmarkBlock = document.querySelector('.styleguide_wordmark_block')
 var markScene = document.querySelector('.styleguide_mark_scene')
-var guideLinks = Array.from(document.querySelectorAll('.styleguide_toc a'))
+var guideList = document.querySelector('.styleguide_toc_list')
+var guideScrollbar = document.querySelector('.styleguide_toc_scrollbar')
+var guideCompact = window.matchMedia('(width < 1200px)')
+var guideLinks = Array.from(guideList.querySelectorAll('a'))
 var guideSections = guideLinks.map(function (link) {
   return document.querySelector(link.hash)
 })
 var guideFrame = null
 var activeGuideSection = -1
+var guideScrollbarTimer
+
+function positionGuideScrollbar() {
+  if (!guideCompact.matches) return
+  var visibleWidth = guideList.clientWidth
+  var totalWidth = guideList.scrollWidth
+  var overflow = totalWidth - visibleWidth
+  var trackWidth = guideScrollbar.clientWidth
+  var width = overflow > 0 ? trackWidth * visibleWidth / totalWidth : 0
+  var progress = overflow > 0 ? Math.min(1, Math.max(0, guideList.scrollLeft / overflow)) : 0
+  guideScrollbar.style.setProperty('--styleguide-thumb-width', width + 'px')
+  guideScrollbar.style.setProperty('--styleguide-thumb-offset', (trackWidth - width) * progress + 'px')
+}
+
+guideList.addEventListener('scroll', function () {
+  if (!guideCompact.matches) return
+  positionGuideScrollbar()
+  guideList.classList.add('show_scrollbar')
+  clearTimeout(guideScrollbarTimer)
+  guideScrollbarTimer = setTimeout(function () {
+    guideList.classList.remove('show_scrollbar')
+  }, 500)
+}, { passive: true })
+
+window.addEventListener('resize', positionGuideScrollbar)
+document.fonts.ready.then(positionGuideScrollbar)
 
 function updateStyleguide() {
   guideFrame = null
@@ -37,11 +66,10 @@ function updateStyleguide() {
     })
 
     var activeLink = guideLinks[section]
-    var list = activeLink.closest('ol')
-    var bounds = list.getBoundingClientRect()
+    var bounds = guideList.getBoundingClientRect()
     var linkBounds = activeLink.getBoundingClientRect()
     if (linkBounds.left < bounds.left || linkBounds.right > bounds.right) {
-      list.scrollBy({ left: linkBounds.left - bounds.left })
+      guideList.scrollBy({ left: linkBounds.left - bounds.left })
     }
   }
 
@@ -190,7 +218,9 @@ copyButtons.forEach(function (button) {
   })
 })
 var logoCarousels = document.querySelectorAll('.styleguide_examples')
-var logoTimers = new Map()
+var movingLogoCarousels = new Set()
+var logoDelays = new Map()
+var merchVideo = document.querySelector('.styleguide_merch video')
 
 function advanceLogoCarousel(carousel) {
   carousel.querySelectorAll('img').forEach(function (card) {
@@ -200,27 +230,61 @@ function advanceLogoCarousel(carousel) {
   })
 }
 
+function canPlayLogoCarousel(carousel) {
+  return styleguideMotion.matches && carousel.classList.contains('in_view') && !document.hidden
+}
+
 function updateLogoCarousel(carousel) {
-  clearInterval(logoTimers.get(carousel))
-  logoTimers.delete(carousel)
-  if (styleguideMotion.matches && carousel.classList.contains('in_view') && !document.hidden) {
-    logoTimers.set(carousel, setInterval(function () { advanceLogoCarousel(carousel) }, 3300))
+  if (!canPlayLogoCarousel(carousel)) {
+    clearTimeout(logoDelays.get(carousel))
+    logoDelays.delete(carousel)
+    return
+  }
+  if (movingLogoCarousels.has(carousel) || logoDelays.has(carousel)) return
+
+  var nextCard = carousel.querySelector('[data-position="1"]')
+  advanceLogoCarousel(carousel)
+  var slide = nextCard.getAnimations().find(function (animation) {
+    return animation.transitionProperty === 'left'
+  })
+  if (!slide) return
+
+  movingLogoCarousels.add(carousel)
+  function finishSlide() {
+    movingLogoCarousels.delete(carousel)
+    if (!canPlayLogoCarousel(carousel)) return
+    logoDelays.set(carousel, setTimeout(function () {
+      logoDelays.delete(carousel)
+      updateLogoCarousel(carousel)
+    }, 2000))
+  }
+  slide.finished.then(finishSlide, finishSlide)
+}
+
+function updateMerchVideo() {
+  if (styleguideMotion.matches && merchVideo.classList.contains('in_view') && !document.hidden) {
+    merchVideo.play().catch(function () {})
+  } else {
+    merchVideo.pause()
   }
 }
 
-function updateLogoCarousels() {
+function updateStyleguideMedia() {
   logoCarousels.forEach(updateLogoCarousel)
+  updateMerchVideo()
 }
 
-styleguideMotion.addEventListener('change', updateLogoCarousels)
-document.addEventListener('visibilitychange', updateLogoCarousels)
+styleguideMotion.addEventListener('change', updateStyleguideMedia)
+document.addEventListener('visibilitychange', updateStyleguideMedia)
 
 var demoObserver = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
     entry.target.classList.toggle('in_view', entry.isIntersecting)
     if (entry.target.classList.contains('styleguide_examples')) updateLogoCarousel(entry.target)
+    if (entry.target === merchVideo) updateMerchVideo()
   })
 }, { threshold: 0.15 })
 
 document.querySelectorAll('.styleguide_examples, .styleguide_interface_example')
   .forEach(function (example) { demoObserver.observe(example) })
+demoObserver.observe(merchVideo)

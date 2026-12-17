@@ -10,12 +10,22 @@
     height: 7.5rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .logo_mark {
+  :where(
+    .home_desktop_1512,
+    .about_desktop_1512,
+    .interview_document,
+    .styleguide_page
+  ) .site_header .logo_mark {
     top: 1.6rem;
     left: 2.4rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .header_navigation {
+  :where(
+    .home_desktop_1512,
+    .about_desktop_1512,
+    .interview_document,
+    .styleguide_page
+  ) .site_header .header_navigation {
     top: 2.5rem;
     right: 2.4rem;
     left: auto;
@@ -229,7 +239,18 @@
   .junior_path_stages {
     top: 24.4rem;
     height: 36rem;
-    contain: none;
+  }
+
+  .stage_active_background .decor_burst_left {
+    top: -2.2rem;
+    left: -12.65rem;
+    width: 18rem;
+  }
+
+  .stage_active_background .decor_burst_right {
+    top: 15.55rem;
+    left: 16.6rem;
+    width: 19.8rem;
   }
 
   .home_desktop_1512 .cta_subscribe {
@@ -561,6 +582,18 @@
     --question-number-right: auto;
     --question-number-size: 5.35rem;
     --question-font: 1.85rem;
+    --interview-subscribe-height: 56.8rem;
+    --interview-smile-top: 11.6rem;
+    --interview-smile-size: 7.3rem;
+    --interview-subscribe-title: 21.25rem;
+    --interview-subscribe-font: 4.6rem;
+  }
+
+  .related_articles {
+    --related-inset: 2.4rem;
+    --related-chip-height: 3.2rem;
+    --related-chip-padding: 1.45rem;
+    --related-chip-font: 1.4rem;
     --related-gap: 2.4rem;
     --related-margin: 9rem;
     --related-top: 24.2rem;
@@ -572,11 +605,6 @@
     --related-height: 30rem;
     --related-cover-height: 17.2rem;
     --related-tag-top: 19.5rem;
-    --interview-subscribe-height: 56.8rem;
-    --interview-smile-top: 11.6rem;
-    --interview-smile-size: 7.3rem;
-    --interview-subscribe-title: 21.25rem;
-    --interview-subscribe-font: 4.6rem;
   }
 
   .interview_subscribe {
@@ -617,27 +645,31 @@
     grid-column: 2;
   }
 
-  .interview_page .related_articles {
+  .related_articles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .interview_page .related_sticker {
+  .home_desktop_1512 .related_articles {
+    top: 0.87rem;
+  }
+
+  .related_articles .related_sticker {
     padding: 1.3rem 0.9rem;
     border-width: 0.2rem;
     border-radius: 1.4rem 1.4rem 0 1.4rem;
   }
 
-  .interview_page .related_card_3 {
+  .related_articles .related_card_3 {
     grid-column: 1 / -1;
     height: 25.9rem;
   }
 
-  .interview_page .related_card_3::before {
+  .related_articles .related_card_3::before {
     background-size: auto 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .interview_page .related_card_3::before {
+    .related_articles .related_card_3::before {
       background-size: cover;
     }
   }

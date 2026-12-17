@@ -5,7 +5,12 @@
     font-size: calc(100vw / 39);
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .logo_mark,
+  :where(
+    .home_desktop_1512,
+    .about_desktop_1512,
+    .interview_document,
+    .styleguide_page
+  ) .site_header .logo_mark,
   .mobile_menu .logo_mark {
     top: 1.4rem;
     left: 1.6rem;
@@ -13,7 +18,12 @@
     height: 4.6rem;
   }
 
-  :where(.home_desktop_1512, .about_desktop_1512, .interview_document, .styleguide_page) .site_header .header_navigation {
+  :where(
+    .home_desktop_1512,
+    .about_desktop_1512,
+    .interview_document,
+    .styleguide_page
+  ) .site_header .header_navigation {
     display: none;
   }
 
@@ -429,7 +439,18 @@
     top: 14.3rem;
     height: 26.7rem;
     overflow: visible;
-    contain: none;
+  }
+
+  .stage_active_background .decor_burst_left {
+    top: -4.5rem;
+    left: -6.9rem;
+    width: 11.9rem;
+  }
+
+  .stage_active_background .decor_burst_right {
+    top: 11.1rem;
+    left: 16rem;
+    width: 16.2rem;
   }
 
   .home_desktop_1512 .cta_subscribe {
@@ -802,6 +823,18 @@
     --question-number-right: -0.1rem;
     --question-number-size: 5.9rem;
     --question-font: 1.63rem;
+    --interview-subscribe-height: 34.2rem;
+    --interview-smile-top: 7.5rem;
+    --interview-smile-size: 5.75rem;
+    --interview-subscribe-title: 16.1rem;
+    --interview-subscribe-font: 3.35rem;
+  }
+
+  .related_articles {
+    --related-inset: 1.6rem;
+    --related-chip-height: 3.25rem;
+    --related-chip-padding: 1.25rem;
+    --related-chip-font: 1.35rem;
     --related-gap: 1.8rem;
     --related-margin: 6rem;
     --related-top: 18.7rem;
@@ -813,11 +846,11 @@
     --related-height: 23rem;
     --related-cover-height: 14.1rem;
     --related-tag-top: 16.5rem;
-    --interview-subscribe-height: 34.2rem;
-    --interview-smile-top: 7.5rem;
-    --interview-smile-size: 5.75rem;
-    --interview-subscribe-title: 16.1rem;
-    --interview-subscribe-font: 3.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  .home_desktop_1512 .related_articles {
+    top: -7.72rem;
   }
 
   .interview_subscribe {
@@ -849,21 +882,21 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .interview_page .related_card_1 {
+    .related_articles .related_card_1 {
       --cover-static: url(../images/article_soon_1.svg);
     }
 
-    .interview_page .related_card_2 {
+    .related_articles .related_card_2 {
       --cover-static: url(../images/article_soon_2.svg);
       --cover-accent: var(--pink);
       --cover-highlight: var(--cyan);
     }
 
-    .interview_page .related_card_3 {
+    .related_articles .related_card_3 {
       --cover-static: url(../images/article_soon_3.svg);
     }
 
-    .interview_page .related_card::before {
+    .related_articles .related_card::before {
       background-image:
         var(--cover-static),
         radial-gradient(ellipse at 98% 0%, var(--cover-accent, var(--orange)), transparent 51%),
