@@ -1,110 +1,3 @@
-/* компьютер в шапке  */
-.computer {
-  animation-name: levitate;
-  animation-duration: 4s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-@keyframes levitate {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2rem);
-  }
-}
-
-/* звёздочки в шапке */
-.bubble {
-  opacity: 0;
-  animation-name: bubbleUp;
-  animation-duration: 8s;
-  animation-timing-function: ease-in;
-  animation-iteration-count: infinite;
-}
-
-.bubble_1 {
-  animation-duration: 9s;
-  animation-delay: -1s;
-}
-.bubble_2 {
-  animation-duration: 7s;
-  animation-delay: -4s;
-  animation-name: bubbleUpLeft;
-}
-.bubble_3 {
-  animation-duration: 10s;
-  animation-delay: -6s;
-}
-.bubble_4 {
-  animation-duration: 6.5s;
-  animation-delay: -2.5s;
-  animation-name: bubbleUpLeft;
-}
-.bubble_5 {
-  animation-duration: 8s;
-  animation-delay: -5s;
-}
-
-@keyframes bubbleUp {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.6);
-  }
-  15% {
-    opacity: 1;
-  }
-  35% {
-    transform: translate(1.5rem, -14rem) scale(0.9);
-  }
-  65% {
-    transform: translate(-1.5rem, -28rem) scale(1);
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(1rem, -42rem) scale(1.1);
-  }
-}
-
-@keyframes bubbleUpLeft {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.6);
-  }
-  15% {
-    opacity: 1;
-  }
-  35% {
-    transform: translate(-1.5rem, -14rem) scale(0.9);
-  }
-  65% {
-    transform: translate(1.5rem, -28rem) scale(1);
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-1rem, -42rem) scale(1.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .computer,
-  .bubble {
-    animation: none;
-  }
-
-  .bubble {
-    opacity: 1;
-  }
-}
-
 /* сообщения на главной */
 @media (prefers-reduced-motion: no-preference) {
   .wrapper_hero_stickers,
@@ -418,46 +311,16 @@
   }
 }
 
-/* раскрытие «Пути джуна» */
+/* подвал */
 @media (hover: hover) {
-  .footer_menu :is(.footer_menu_menu_item, summary):hover,
-  .footer_menu_column_submenu > li > *:hover {
+  .footer_menu_menu_item:hover {
     opacity: 0.8;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .footer_menu :is(.footer_menu_menu_item, summary),
-  .footer_menu_column_submenu > li > * {
+  .footer_menu_menu_item {
     transition: opacity 0.18s ease-out;
-  }
-
-  .header_path_menu[open] .header_path_submenu > li {
-    animation-name: pathMenuReveal;
-    animation-duration: 0.26s;
-    animation-timing-function: ease-out;
-    animation-delay: var(--submenu-delay, 0s);
-    animation-fill-mode: both;
-  }
-
-  .header_path_submenu > li:nth-child(2) {
-    --submenu-delay: 0.075s;
-  }
-
-  .header_path_submenu > li:nth-child(3) {
-    --submenu-delay: 0.15s;
-  }
-}
-
-@keyframes pathMenuReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-0.65rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 

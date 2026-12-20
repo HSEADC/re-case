@@ -1,6 +1,7 @@
 @media (min-width: 1200px) {
   /* рекомендации */
   .related_articles {
+    --related-title-size: 9.85rem;
     display: grid;
     grid-template-columns:
       minmax(0, var(--card-left, var(--card-side, 1fr)))
@@ -19,7 +20,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .home_desktop_1512 .related_articles {
-      /* Статичные карточки на 6.4rem ниже по высоте. */
       top: -16.35rem;
     }
   }
@@ -60,20 +60,6 @@
 
   .related_articles .related_card_2 {
     --tag-color: var(--pink);
-    --cover-x: -45.04rem;
-  }
-
-  .related_articles .related_card_3 {
-    --cover-x: -89.84rem;
-  }
-
-  .related_articles .related_card::before {
-    height: 17rem;
-    background-image: url(../images/interview-article-covers.svg);
-    background-color: transparent;
-    background-repeat: no-repeat;
-    background-position: var(--cover-x, -0.24rem) -0.24rem;
-    background-size: 132rem 25.9rem;
   }
 
   .related_articles .related_tags {
@@ -85,14 +71,6 @@
     height: auto;
     background-image: none;
     background-color: transparent;
-  }
-
-  .related_articles .article_soon {
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .interview_page .chip,
@@ -174,47 +152,93 @@
   }
 }
 
-/* перелив поверх надписи «Скоро» */
+/* Обложка интервью */
+.related_card_hr {
+  text-decoration: none;
+}
+
+.related_card_hr:focus-visible {
+  outline: 0.2rem solid var(--violet);
+  outline-offset: -0.45rem;
+}
+
+.related_card_hr::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--related-cover-height, 17rem);
+  background-image: url(../images/article_hr_vtb.svg);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: contain;
+}
+
+/* Надпись в две строки */
+.article_soon {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--related-cover-height, 17rem);
+  overflow: hidden;
+  color: var(--tag-color, var(--blue));
+  font-size: var(--related-title-size);
+  font-weight: 710;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.article_soon span {
+  position: absolute;
+  top: 0.3rem;
+  left: calc(50% + 0.7rem);
+  transform: translateX(-50%);
+}
+
+.article_soon span:last-child {
+  top: calc(100% - 0.635em);
+  left: calc(50% + 4.9rem);
+}
+
+/* перелив поверх надписей */
+.related_articles .related_card {
+  --lava-one: var(--orange);
+  --lava-two: var(--yellow);
+  --lava-three: var(--pink);
+}
+
+.related_articles .related_card_2 {
+  --lava-one: var(--cyan);
+  --lava-two: var(--lilac);
+  --lava-delay: -2.1s;
+}
+
+.related_articles .related_card_3 {
+  --lava-delay: -4.2s;
+}
+
 .article_glow {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
   display: none;
+  height: var(--related-cover-height, 17rem);
+  overflow: hidden;
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related_card:not(.related_card_hr) .article_glow {
+    display: block;
+    background-image:
+      radial-gradient(ellipse at 98% 0%, var(--lava-one), transparent 55%),
+      radial-gradient(ellipse at 0% 98%, var(--lava-two), transparent 57%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .related_articles .related_card {
-    --cover-ink: url(../images/article_soon_1.svg);
-    --lava-one: var(--orange);
-    --lava-two: var(--yellow);
-    --lava-three: var(--pink);
-  }
-
-  .related_articles .related_card_2 {
-    --cover-ink: url(../images/article_soon_2.svg);
-    --lava-one: var(--cyan);
-    --lava-two: var(--lilac);
-    --lava-three: var(--pink);
-    --lava-delay: -2.1s;
-  }
-
-  .related_articles .related_card_3 {
-    --cover-ink: url(../images/article_soon_3.svg);
-    --lava-delay: -4.2s;
-  }
-
-  @media (min-width: 1200px) {
-    .related_articles .related_card::before {
-      background-image: var(--cover-ink);
-      background-position: center top;
-      background-size: contain;
-    }
-  }
-
   .article_glow {
-    position: absolute;
-    inset: 0 0 auto;
     display: block;
-    height: var(--related-cover-height, 17rem);
-    overflow: hidden;
-    pointer-events: none;
   }
 
   .article_glow::before,

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="./images/logo_mark.svg" />
     <link rel="stylesheet" href="./stylesheets/style.css" />
-    <link rel="stylesheet" href="./stylesheets/adaptive.css" />
     <link rel="stylesheet" href="./stylesheets/adaptive-tablet.css" />
     <link rel="stylesheet" href="./stylesheets/adaptive-mobile.css" />
     <title>Джунгли</title>
@@ -19,20 +18,11 @@
         <a class="pill_about" href="./pages/about.html">
           <span class="pill_about_text">о проекте</span>
         </a>
-        <a class="pill_junior_path header_path_link" href="./pages/interview.html">
-          <span class="pill_junior_path_text">путь джуна</span>
-        </a>
-        <details class="pill_junior_path header_path_menu">
-          <summary><span class="pill_junior_path_text">путь джуна</span></summary>
-          <ul class="header_path_submenu">
-            <li><a href="./pages/interview.html">статьи</a></li>
-            <li>словарь</li>
-            <li>поддержка</li>
-          </ul>
-        </details>
+        <span class="pill_junior_path" aria-disabled="true">путь джуна</span>
         <span class="pill_test_archive">
           <span class="pill_test_archive_text">архив тестовых</span>
         </span>
+        <span class="pill_dictionary" aria-disabled="true">словарь</span>
         <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
@@ -168,32 +158,41 @@
           тут рил мноОООго<br />крутой инфы :)
         </p>
 
-        <div class="related_card related_card_1">
+        <a
+          class="related_card related_card_1 related_card_hr"
+          href="./pages/interview.html"
+          aria-label="Интервью с HR ВТБ №1"
+        >
           <span class="article_glow" aria-hidden="true"></span>
-          <div class="related_tags related_tags_1">
+          <div class="related_tags">
             <span class="related_tag">Интервью</span>
             <span class="related_tag">Дизайн</span>
             <span class="related_tag">Разработка</span>
           </div>
-          <p class="article_soon">Скоро</p>
-        </div>
+        </a>
 
         <div class="related_card related_card_2">
           <span class="article_glow" aria-hidden="true"></span>
-          <div class="related_tags related_tags_2">
+          <div class="related_tags">
             <span class="related_tag">Собеседование</span>
             <span class="related_tag">IT</span>
           </div>
-          <p class="article_soon">Скоро</p>
+          <p class="article_soon">
+            <span>Скоро</span>
+            <span aria-hidden="true">Скоро</span>
+          </p>
         </div>
 
         <div class="related_card related_card_3">
           <span class="article_glow" aria-hidden="true"></span>
-          <div class="related_tags related_tags_3">
+          <div class="related_tags">
             <span class="related_tag">Интервью</span>
             <span class="related_tag">Аналитика</span>
           </div>
-          <p class="article_soon">Скоро</p>
+          <p class="article_soon">
+            <span>Скоро</span>
+            <span aria-hidden="true">Скоро</span>
+          </p>
         </div>
       </section>
 
@@ -247,15 +246,9 @@
     <footer class="footer footer_background">
       <nav class="footer_menu" aria-label="Меню в подвале">
         <a class="footer_menu_menu_item" href="./pages/about.html">о проекте</a>
-        <details class="footer_menu_column">
-          <summary>путь джуна</summary>
-          <ul class="footer_menu_column_submenu">
-            <li><a href="./pages/interview.html">статьи</a></li>
-            <li><span>словарь</span></li>
-            <li><span>поддержка</span></li>
-          </ul>
-        </details>
+        <span class="footer_menu_menu_item" aria-disabled="true">путь джуна</span>
         <a class="footer_menu_menu_item" href="./pages/styleguide.html">стайлгайд</a>
+        <span class="footer_menu_menu_item" aria-disabled="true">словарь</span>
         <span class="footer_menu_menu_item">поддержка</span>
       </nav>
       <p class="logo_wordmark_jungli">

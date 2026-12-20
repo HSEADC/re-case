@@ -1,4 +1,3 @@
-import { setupPathMenu } from './path-menu.js'
 import stickerUrl from '../images/menu_mobile_sticker.svg?url'
 
 var header = document.querySelector('.site_header')
@@ -6,7 +5,6 @@ var mobileLayout = window.matchMedia('(width < 600px)')
 var openButton = document.createElement('button')
 var menu = document.createElement('dialog')
 var mobileNavigation = header.querySelector('.header_navigation').cloneNode(true)
-var mobilePath = mobileNavigation.querySelector('details')
 var logo = header.querySelector('.logo_mark').cloneNode(true)
 var footer = document.querySelector('.footer')
 var wordmark = footer.querySelector('.logo_wordmark_jungli').cloneNode(true)
@@ -26,8 +24,6 @@ menu.id = 'mobileMenu'
 menu.className = 'mobile_menu'
 menu.setAttribute('aria-label', 'Мобильное меню')
 mobileNavigation.className = 'mobile_menu_links'
-mobileNavigation.querySelector('.header_path_link')?.remove()
-mobilePath.classList.remove('header_path_menu')
 closeButton.type = 'button'
 closeButton.className = 'mobile_menu_close'
 closeButton.setAttribute('aria-label', 'Закрыть меню')
@@ -39,10 +35,8 @@ vines.className = 'mobile_menu_vines'
 vines.setAttribute('aria-hidden', 'true')
 menu.append(vines, logo, closeButton, mobileNavigation, sticker, socials, wordmark)
 document.body.append(menu)
-var resetMobilePath = setupPathMenu(mobilePath)
 
 openButton.addEventListener('click', function () {
-  resetMobilePath()
   menu.showModal()
   openButton.setAttribute('aria-expanded', 'true')
 })

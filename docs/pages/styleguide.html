@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/re-case/assets/logo_mark-Y4QDKeYA.svg" />
     <title>Стайлгайд — Джунгли</title>
-    <script type="module" crossorigin src="/re-case/assets/styleguide-CxdGslam.js"></script>
-    <link rel="modulepreload" crossorigin href="/re-case/assets/adaptive-menu-CWaLTbMS.js">
-    <link rel="stylesheet" crossorigin href="/re-case/assets/adaptive-menu-CCk7VrPR.css">
-    <link rel="stylesheet" crossorigin href="/re-case/assets/styleguide-2RPfAzlk.css">
+    <script type="module" crossorigin src="/re-case/assets/styleguide-BbY-d6s5.js"></script>
+    <link rel="modulepreload" crossorigin href="/re-case/assets/adaptive-menu-BkYBYApx.js">
+    <link rel="stylesheet" crossorigin href="/re-case/assets/adaptive-menu-CA5ojExd.css">
   </head>
   <body>
     <header class="site_header">
@@ -19,20 +18,11 @@
         <a class="pill_about" href="./about.html">
           <span class="pill_about_text">о проекте</span>
         </a>
-        <a class="pill_junior_path header_path_link" href="./interview.html">
-          <span class="pill_junior_path_text">путь джуна</span>
-        </a>
-        <details class="pill_junior_path header_path_menu header_path_current">
-          <summary><span class="pill_junior_path_text">путь джуна</span></summary>
-          <ul class="header_path_submenu">
-            <li><a href="./interview.html">статьи</a></li>
-            <li>словарь</li>
-            <li>поддержка</li>
-          </ul>
-        </details>
+        <span class="pill_junior_path header_path_current" aria-disabled="true">путь джуна</span>
         <span class="pill_test_archive">
           <span class="pill_test_archive_text">архив тестовых</span>
         </span>
+        <span class="pill_dictionary" aria-disabled="true">словарь</span>
         <span class="pill_support"><span class="pill_support_text">поддержка</span></span>
       </nav>
     </header>
@@ -71,9 +61,10 @@
             <li><a href="#logo"><span>2</span>логотип</a></li>
             <li><a href="#gradients"><span>3</span>цвета</a></li>
             <li><a href="#typography"><span>4</span>типографика</a></li>
-            <li><a href="#graphics"><span>5</span>графика</a></li>
-            <li><a href="#interface"><span>6</span>интерфейс</a></li>
-            <li><a href="#merch"><span>7</span>носители</a></li>
+            <li><a href="#grid"><span>5</span>сетка</a></li>
+            <li><a href="#graphics"><span>6</span>графика</a></li>
+            <li><a href="#interface"><span>7</span>интерфейс</a></li>
+            <li><a href="#merch"><span>8</span>носители</a></li>
           </ol>
           <div class="styleguide_toc_scrollbar" aria-hidden="true"></div>
         </nav>
@@ -491,9 +482,9 @@
             </h2>
             <div class="styleguide_type_intro">
               <div class="styleguide_alphabet" aria-hidden="true">
-                <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%20viewBox='0%200%20200%20200'%3e%3cdefs%3e%3cpath%20id='star'%20d='M97.24%2013.31%20Q100.00%208.00%20102.76%2013.31%20L118.63%2043.84%20Q123.00%2052.25%20132.29%2050.42%20L166.06%2043.79%20Q171.93%2042.64%20169.50%2048.11%20L155.52%2079.55%20Q151.67%2088.21%20158.90%2094.34%20L185.13%20116.60%20Q189.69%20120.47%20183.90%20121.98%20L150.61%20130.66%20Q141.44%20133.04%20141.15%20142.52%20L140.10%20176.91%20Q139.92%20182.89%20135.13%20179.30%20L107.58%20158.68%20Q100.00%20153.00%2092.42%20158.68%20L64.87%20179.30%20Q60.08%20182.89%2059.90%20176.91%20L58.85%20142.52%20Q58.56%20133.04%2049.39%20130.66%20L16.10%20121.98%20Q10.31%20120.47%2014.87%20116.60%20L41.10%2094.34%20Q48.33%2088.21%2044.48%2079.55%20L30.50%2048.11%20Q28.07%2042.64%2033.94%2043.79%20L67.71%2050.42%20Q77.00%2052.25%2081.37%2043.84%20Z'/%3e%3cradialGradient%20id='warm'%20cx='48%25'%20cy='48%25'%20r='62%25'%3e%3cstop%20offset='60%25'%20stop-color='%23FF963A'/%3e%3cstop%20offset='100%25'%20stop-color='%23FFE545'/%3e%3c/radialGradient%3e%3cfilter%20id='glow'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3e%3cfeGaussianBlur%20stdDeviation='3'/%3e%3c/filter%3e%3c/defs%3e%3cuse%20href='%23star'%20fill='%23FFE545'%20filter='url(%23glow)'%20opacity='.8'/%3e%3cuse%20href='%23star'%20fill='url(%23warm)'/%3e%3c/svg%3e" alt="" />
+                <img src="/re-case/assets/styleguide_type_star-DmZEc7sq.svg" alt="" />
                 Aa
-                <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%20viewBox='0%200%20200%20200'%3e%3cdefs%3e%3cpath%20id='star'%20d='M97.24%2013.31%20Q100.00%208.00%20102.76%2013.31%20L118.63%2043.84%20Q123.00%2052.25%20132.29%2050.42%20L166.06%2043.79%20Q171.93%2042.64%20169.50%2048.11%20L155.52%2079.55%20Q151.67%2088.21%20158.90%2094.34%20L185.13%20116.60%20Q189.69%20120.47%20183.90%20121.98%20L150.61%20130.66%20Q141.44%20133.04%20141.15%20142.52%20L140.10%20176.91%20Q139.92%20182.89%20135.13%20179.30%20L107.58%20158.68%20Q100.00%20153.00%2092.42%20158.68%20L64.87%20179.30%20Q60.08%20182.89%2059.90%20176.91%20L58.85%20142.52%20Q58.56%20133.04%2049.39%20130.66%20L16.10%20121.98%20Q10.31%20120.47%2014.87%20116.60%20L41.10%2094.34%20Q48.33%2088.21%2044.48%2079.55%20L30.50%2048.11%20Q28.07%2042.64%2033.94%2043.79%20L67.71%2050.42%20Q77.00%2052.25%2081.37%2043.84%20Z'/%3e%3cradialGradient%20id='warm'%20cx='48%25'%20cy='48%25'%20r='62%25'%3e%3cstop%20offset='60%25'%20stop-color='%23FF963A'/%3e%3cstop%20offset='100%25'%20stop-color='%23FFE545'/%3e%3c/radialGradient%3e%3cfilter%20id='glow'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3e%3cfeGaussianBlur%20stdDeviation='3'/%3e%3c/filter%3e%3c/defs%3e%3cuse%20href='%23star'%20fill='%23FFE545'%20filter='url(%23glow)'%20opacity='.8'/%3e%3cuse%20href='%23star'%20fill='url(%23warm)'/%3e%3c/svg%3e" alt="" />
+                <img src="/re-case/assets/styleguide_type_star-DmZEc7sq.svg" alt="" />
               </div>
               <p>
                 Весь сайт набран шрифтом Inter. Для длинных ответов оставляем больше воздуха
@@ -524,9 +515,42 @@
             </dl>
           </section>
 
+          <section class="styleguide_grid" id="grid" aria-labelledby="styleguideGridTitle">
+            <h2 class="styleguide_heading" id="styleguideGridTitle">
+              <span class="styleguide_number" aria-hidden="true"><span>5</span></span>
+              сетка
+            </h2>
+            <div class="styleguide_grid_examples">
+              <figure class="styleguide_grid_example styleguide_grid_desktop">
+                <div class="styleguide_grid_columns" aria-hidden="true">
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                </div>
+                <figcaption>1512 px</figcaption>
+              </figure>
+              <figure class="styleguide_grid_example styleguide_grid_tablet">
+                <div class="styleguide_grid_columns" aria-hidden="true">
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                </div>
+                <figcaption>768 px</figcaption>
+              </figure>
+              <figure class="styleguide_grid_example styleguide_grid_mobile">
+                <div class="styleguide_grid_columns" aria-hidden="true">
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                  <span></span> <span></span> <span></span> <span></span>
+                </div>
+                <figcaption>390 px</figcaption>
+              </figure>
+            </div>
+          </section>
+
           <section class="styleguide_graphics" id="graphics" aria-labelledby="styleguideGraphicsTitle">
             <h2 class="styleguide_heading" id="styleguideGraphicsTitle">
-              <span class="styleguide_number" aria-hidden="true"><span>5</span></span>
+              <span class="styleguide_number" aria-hidden="true"><span>6</span></span>
               графика
             </h2>
             <div class="styleguide_graphics_scene">
@@ -565,7 +589,7 @@
 
           <section class="styleguide_interface" id="interface" aria-labelledby="styleguideInterfaceTitle">
             <h2 class="styleguide_heading" id="styleguideInterfaceTitle">
-              <span class="styleguide_number" aria-hidden="true"><span>6</span></span>
+              <span class="styleguide_number" aria-hidden="true"><span>7</span></span>
               интерфейс
             </h2>
             <div class="styleguide_interface_example">
@@ -611,7 +635,7 @@
 
           <section class="styleguide_merch" id="merch" aria-labelledby="styleguideMerchTitle">
             <h2 class="styleguide_heading" id="styleguideMerchTitle">
-              <span class="styleguide_number" aria-hidden="true"><span>7</span></span>
+              <span class="styleguide_number" aria-hidden="true"><span>8</span></span>
               носители
             </h2>
             <video
@@ -645,6 +669,36 @@
               <img src="/re-case/assets/styleguide_merch_stickers-D61OSuak.svg" width="718" height="406"
                 alt="Девушка в очках и круглые стикеры с фирменной пальмой" />
             </picture>
+            <div class="styleguide_examples styleguide_merch_carousel"
+              role="group" aria-label="Примеры дизайна носителей">
+              <img
+                data-position="-1"
+                src="/re-case/assets/styleguide_merch_card_left-xjuGzZtL.webp"
+                width="884"
+                height="1186"
+                alt="Фиолетовый эмодзи в лифте"
+              />
+              <img
+                data-position="1"
+                class="styleguide_merch_card_right"
+                src="/re-case/assets/styleguide_merch_card_right-CKN__p-_.webp"
+                width="916"
+                height="1274"
+                alt="Фиолетовый эмодзи и кофе на рабочем месте"
+              />
+              <img
+                data-position="0"
+                class="styleguide_merch_card_center"
+                src="/re-case/assets/styleguide_merch_card_center-Bm98VYug.webp"
+                width="1286"
+                height="1390"
+                alt="Девушка с круглым фирменным знаком Джунглей"
+              />
+            </div>
+            <img class="styleguide_merch_closing"
+              src="/re-case/assets/styleguide_merch_closing-BB8OXkqg.webp"
+              width="1458" height="798"
+              alt="вот такой вот дизайн от джунглей :)" />
           </section>
         </div>
       </div>
@@ -653,15 +707,9 @@
     <footer class="footer footer_background">
       <nav class="footer_menu" aria-label="Меню в подвале">
         <a class="footer_menu_menu_item" href="./about.html">о проекте</a>
-        <details class="footer_menu_column">
-          <summary>путь джуна</summary>
-          <ul class="footer_menu_column_submenu">
-            <li><a href="./interview.html">статьи</a></li>
-            <li><span>словарь</span></li>
-            <li><span>поддержка</span></li>
-          </ul>
-        </details>
+        <span class="footer_menu_menu_item" aria-disabled="true">путь джуна</span>
         <a class="footer_menu_menu_item" href="./styleguide.html" aria-current="page">стайлгайд</a>
+        <span class="footer_menu_menu_item" aria-disabled="true">словарь</span>
         <span class="footer_menu_menu_item">поддержка</span>
       </nav>
       <p class="logo_wordmark_jungli">

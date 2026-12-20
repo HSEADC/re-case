@@ -1,11 +1,4 @@
 @font-face {
-  font-family: 'Ermilov';
-  src: url('../fonts/Ermilov-bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
   font-family: 'Inter';
   src: url('../fonts/InterVariable.woff2') format('woff2');
   font-weight: 100 900;

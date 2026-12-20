@@ -1,4 +1,4 @@
-/* Шапка, подвал и главная */
+/* Мобильная версия: шапка, подвал и главная */
 @media (width < 600px) {
   html.jungli:is(.home_desktop_1512, .about_desktop_1512, .styleguide_page),
   html.interview_document {
@@ -140,8 +140,7 @@
     letter-spacing: -0.02em;
   }
 
-  .mobile_menu_links > *,
-  .mobile_menu_links summary {
+  .mobile_menu_links > * {
     padding-block: 0.35rem;
   }
 
@@ -150,55 +149,13 @@
     text-decoration: none;
   }
 
-  .mobile_menu_links summary {
-    display: list-item;
-    list-style: none;
-    cursor: var(--site-pointer, pointer);
-  }
-
-  .mobile_menu_links summary::-webkit-details-marker {
-    display: none;
-  }
-
   .mobile_menu_links > [aria-current='page'],
-  .mobile_menu_links .header_path_current summary {
+  .mobile_menu_links > .header_path_current {
     width: fit-content;
     padding: 0.85rem 2rem;
     border-radius: 4rem;
     background-color: var(--white);
     color: var(--pink);
-  }
-
-  .mobile_menu_links .header_path_submenu {
-    position: static;
-    display: grid;
-    width: auto;
-    gap: 0.85rem;
-    padding: 1.55rem 0 0;
-    color: rgb(255 255 255 / 76%);
-    text-align: left;
-    font-size: 2rem;
-    font-weight: 500;
-    letter-spacing: normal;
-  }
-
-  .mobile_menu_links .header_path_current .header_path_submenu {
-    padding-left: 2rem;
-  }
-
-  .mobile_menu_links .header_path_submenu a {
-    margin: 0;
-    transform: none;
-    font: inherit;
-  }
-
-  .mobile_menu_links .header_path_submenu [aria-current='page'] {
-    color: var(--white);
-    font-weight: 700;
-  }
-
-  .mobile_menu_links .header_path_submenu [aria-current='page']::before {
-    content: '→ ';
   }
 
   .mobile_menu_sticker {
@@ -208,7 +165,7 @@
     margin: 4.5rem 2rem 2rem 0;
   }
 
-  .mobile_menu_links:has([aria-current='page']) + .mobile_menu_sticker {
+  .mobile_menu_links:has([aria-current='page'], .header_path_current) + .mobile_menu_sticker {
     margin-top: 3.5rem;
   }
 
@@ -279,17 +236,6 @@
 
   .footer_menu > .footer_menu_menu_item {
     text-align: left;
-  }
-
-  .footer_menu_column {
-    width: 12.4rem;
-  }
-
-  .footer_menu_column_submenu {
-    gap: 0.65rem;
-    padding-top: 1.2rem;
-    text-align: center;
-    font-size: 1.8rem;
   }
 
   .footer .socials {
@@ -832,6 +778,7 @@
 
   .related_articles {
     --related-inset: 1.6rem;
+    --related-title-size: 8.31rem;
     --related-chip-height: 3.25rem;
     --related-chip-padding: 1.25rem;
     --related-chip-font: 1.35rem;
@@ -862,6 +809,10 @@
     display: block;
   }
 
+  .interview_page .question_block {
+    display: block;
+  }
+
   .interview_page .question_label {
     width: 0;
     height: 0;
@@ -879,29 +830,6 @@
 
   .interview_page .question_card {
     padding-right: 5rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .related_articles .related_card_1 {
-      --cover-static: url(../images/article_soon_1.svg);
-    }
-
-    .related_articles .related_card_2 {
-      --cover-static: url(../images/article_soon_2.svg);
-      --cover-accent: var(--pink);
-      --cover-highlight: var(--cyan);
-    }
-
-    .related_articles .related_card_3 {
-      --cover-static: url(../images/article_soon_3.svg);
-    }
-
-    .related_articles .related_card::before {
-      background-image:
-        var(--cover-static),
-        radial-gradient(ellipse at 98% 0%, var(--cover-accent, var(--orange)), transparent 51%),
-        radial-gradient(ellipse at 0% 98%, var(--cover-highlight, var(--yellow)), transparent 57%);
-    }
   }
 }
 
@@ -949,5 +877,332 @@
     .mobile_menu[open] .mobile_menu_close::after {
       transform: translateY(0.65rem) rotate(0);
     }
+  }
+}
+
+/* Стайлгайд */
+@media (width < 600px) {
+  .styleguide_page .site_header {
+    height: 6.2rem;
+  }
+
+  .styleguide_hero {
+    height: 20.5rem;
+    margin-inline: 1.6rem;
+    border-radius: 1.5rem;
+    background-size: 19rem 18rem, 24rem 20rem;
+  }
+
+  .styleguide_hero h1 {
+    width: 100%;
+  }
+
+  .styleguide_hero_sticker_pink {
+    top: 3.35rem;
+    right: 0.75rem;
+    width: 11rem;
+  }
+
+  .styleguide_layout {
+    margin: 2rem 1.6rem 0;
+    padding-bottom: 6rem;
+  }
+
+  .styleguide_toc {
+    min-height: 12.4rem;
+    padding: 1.7rem 1.45rem;
+    border-radius: 1.75rem;
+  }
+
+  .styleguide_toc_scrollbar {
+    margin-inline: 0.35rem;
+  }
+
+  .styleguide_toc h2 {
+    margin-bottom: 1.2rem;
+    font-size: 2.2rem;
+  }
+
+  .styleguide_toc_list > li > a {
+    min-height: 4.1rem;
+    min-width: 10.4rem;
+    gap: 0.65rem;
+    padding-inline: 0.9rem;
+    font-size: 1.34rem;
+  }
+
+  .styleguide_toc_list > li:first-child > a {
+    min-width: 15rem;
+  }
+
+  .styleguide_content section {
+    scroll-margin-top: 14rem;
+  }
+
+  .styleguide_heading {
+    min-height: 5.2rem;
+    font-size: 3.3rem;
+  }
+
+  .styleguide_number {
+    width: 5.2rem;
+    height: 5.2rem;
+    margin-right: -1.35rem;
+    font-size: 3.6rem;
+  }
+
+  .styleguide_media {
+    padding-top: 5rem;
+  }
+
+  .styleguide_media p {
+    max-width: 32rem;
+    margin-top: 2.75rem;
+    font-size: 1.7rem;
+    line-height: 1.32;
+  }
+
+  .styleguide_logo {
+    margin-top: 6rem;
+  }
+
+  .styleguide_wordmark_block {
+    margin-top: 4rem;
+  }
+
+  .styleguide_wordmark_notes {
+    gap: 1.05rem;
+  }
+
+  .styleguide_bracket {
+    height: 2.25rem;
+    border-width: 0.3rem;
+  }
+
+  .styleguide_bracket img {
+    bottom: -1.8rem;
+    left: calc(50% - 1.5rem);
+    width: 3rem;
+  }
+
+  .styleguide_wordmark_notes h3 {
+    margin-top: 2.75rem;
+    font-size: 1.7rem;
+  }
+
+  .styleguide_wordmark_notes p {
+    font-size: 1.3rem;
+    line-height: 1.32;
+  }
+
+  .styleguide_downloads {
+    gap: 0.9rem;
+  }
+
+  .styleguide_button {
+    min-height: 3.45rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 1.28rem;
+  }
+
+  .styleguide_usage h3,
+  .styleguide_brand h3,
+  .styleguide_gradient_banner,
+  .styleguide_palette_banner,
+  .styleguide_gradient_example h4 {
+    font-size: 2rem;
+  }
+
+  .styleguide_examples {
+    aspect-ratio: 358 / 103;
+  }
+
+  .styleguide_examples:not(.styleguide_merch_carousel) img {
+    width: 61%;
+  }
+
+  .styleguide_examples:not(.styleguide_merch_carousel) img[data-position='-1'] {
+    --example-offset: -38%;
+  }
+
+  .styleguide_examples:not(.styleguide_merch_carousel) img[data-position='1'] {
+    --example-offset: 38%;
+  }
+
+  .styleguide_mark_scene {
+    width: 15.8rem;
+  }
+
+  .styleguide_gradients,
+  .styleguide_type,
+  .styleguide_graphics,
+  .styleguide_interface,
+  .styleguide_merch {
+    margin-top: 7rem;
+  }
+
+  .styleguide_gradient_banner,
+  .styleguide_palette_banner {
+    min-height: 5.1rem;
+    margin-top: 3.7rem;
+    border-radius: 1.45rem;
+  }
+
+  .styleguide_gradient_preview {
+    min-height: 4.3rem;
+    border-radius: 1.45rem;
+    object-fit: cover;
+  }
+
+  .styleguide_palette_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem 1.1rem;
+  }
+
+  .styleguide_swatch_preview::before {
+    border-radius: 1.45rem;
+  }
+
+  .styleguide_swatch h4 {
+    font-size: 1.65rem;
+  }
+
+  .styleguide_type_intro {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    margin-top: 4.3rem;
+    text-align: center;
+  }
+
+  .styleguide_alphabet {
+    font-size: 13.5rem;
+  }
+
+  .styleguide_alphabet img {
+    width: 6.8rem;
+  }
+
+  .styleguide_alphabet img:first-child {
+    bottom: -1.4rem;
+    left: -3.2rem;
+  }
+
+  .styleguide_alphabet img:last-child {
+    right: -3rem;
+  }
+
+  .styleguide_type_intro p,
+  .styleguide_graphics_notes p,
+  .styleguide_merch_notes p,
+  .styleguide_interface_example > p {
+    font-size: 1.55rem;
+  }
+
+  .styleguide_type_scale {
+    gap: 1.2rem;
+    margin-top: 4.5rem;
+  }
+
+  .styleguide_type_scale > div {
+    grid-template-columns: 6.65rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .styleguide_type_scale dt {
+    font-size: 1.35rem;
+  }
+
+  .styleguide_type_scale dd {
+    font-size: max(1.3rem, calc(var(--example-size) * 0.48));
+  }
+
+  .styleguide_graphics_scene {
+    border-radius: 2.4rem;
+  }
+
+  .styleguide_graphics_emoji {
+    top: 8%;
+    left: 6%;
+    width: 22%;
+  }
+
+  .styleguide_graphics_notes,
+  .styleguide_merch_notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.9rem;
+    margin-top: 2.4rem;
+  }
+
+  .styleguide_graphics_notes h3,
+  .styleguide_merch_notes h3,
+  .styleguide_interface_example h3 {
+    font-size: 2.1rem;
+  }
+
+  .styleguide_interface_example {
+    margin-top: 4.5rem;
+  }
+
+  .styleguide_demo_menu {
+    gap: 0.65rem;
+  }
+
+  .styleguide_demo_menu > span,
+  .styleguide_demo_tags > span {
+    padding: 0.75rem 1.2rem;
+    font-size: 1.25rem;
+  }
+
+  .styleguide_demo_cards {
+    gap: 0.9rem;
+  }
+
+  .styleguide_demo_cards > div {
+    width: 15.5rem;
+    height: 12.9rem;
+    padding: 1.05rem;
+  }
+
+  .styleguide_merch :is(video, picture) {
+    margin-top: 3.35rem;
+  }
+}
+
+@media (width < 600px) {
+  .styleguide_grid_examples {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2.8rem;
+    margin-top: 3rem;
+  }
+
+  .styleguide_grid_desktop {
+    width: 100%;
+  }
+
+  .styleguide_grid_tablet {
+    width: 50.8%;
+  }
+
+  .styleguide_grid_mobile {
+    width: 25.8%;
+  }
+
+  .styleguide_grid_columns {
+    gap: 0.45rem;
+    height: 10.5rem;
+  }
+
+  .styleguide_grid_example figcaption {
+    margin-top: 1rem;
+    font-size: 1.35rem;
+  }
+
+  .styleguide_examples.styleguide_merch_carousel {
+    margin-top: 4rem;
+  }
+
+  .styleguide_merch_closing {
+    margin-top: 4.5rem;
   }
 }

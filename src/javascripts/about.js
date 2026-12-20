@@ -14,7 +14,6 @@ function updateWave() {
   waveFrame = null
   var bounds = aboutPromise.getBoundingClientRect()
   var viewportHeight = window.innerHeight
-  // При совпадении верхних краёв окна и секции облако занимает исходное положение.
   var scrollInside = Math.max(-viewportHeight, Math.min(bounds.height, -bounds.top))
   var strength = touchEffects.matches ? 0.25 : 0.32
   if (mobileCloud.matches) strength = 0.13

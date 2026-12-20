@@ -128,7 +128,6 @@ gradientToggles.forEach(function (button) {
   })
 })
 
-
 var gradientHover = window.matchMedia('(hover: hover)')
 var gradientButtons = document.querySelectorAll('.styleguide_gradient_button')
 
@@ -206,7 +205,7 @@ copyButtons.forEach(function (button) {
       await navigator.clipboard.writeText(color)
       readout.textContent = 'скопировано'
       button.setAttribute('aria-label', 'Скопировано ' + label)
-    } catch (error) {
+    } catch {
       readout.textContent = 'не удалось'
       button.setAttribute('aria-label', 'Не удалось скопировать ' + label)
     }
@@ -217,12 +216,12 @@ copyButtons.forEach(function (button) {
     }, 1400)
   })
 })
-var logoCarousels = document.querySelectorAll('.styleguide_examples')
-var movingLogoCarousels = new Set()
-var logoDelays = new Map()
+var guideCarousels = document.querySelectorAll('.styleguide_examples')
+var movingGuideCarousels = new Set()
+var carouselDelays = new Map()
 var merchVideo = document.querySelector('.styleguide_merch video')
 
-function advanceLogoCarousel(carousel) {
+function advanceGuideCarousel(carousel) {
   carousel.querySelectorAll('img').forEach(function (card) {
     var position = Number(card.dataset.position)
     card.classList.toggle('is_wrapping', position === -1)
@@ -230,32 +229,32 @@ function advanceLogoCarousel(carousel) {
   })
 }
 
-function canPlayLogoCarousel(carousel) {
+function canPlayGuideCarousel(carousel) {
   return styleguideMotion.matches && carousel.classList.contains('in_view') && !document.hidden
 }
 
-function updateLogoCarousel(carousel) {
-  if (!canPlayLogoCarousel(carousel)) {
-    clearTimeout(logoDelays.get(carousel))
-    logoDelays.delete(carousel)
+function updateGuideCarousel(carousel) {
+  if (!canPlayGuideCarousel(carousel)) {
+    clearTimeout(carouselDelays.get(carousel))
+    carouselDelays.delete(carousel)
     return
   }
-  if (movingLogoCarousels.has(carousel) || logoDelays.has(carousel)) return
+  if (movingGuideCarousels.has(carousel) || carouselDelays.has(carousel)) return
 
   var nextCard = carousel.querySelector('[data-position="1"]')
-  advanceLogoCarousel(carousel)
+  advanceGuideCarousel(carousel)
   var slide = nextCard.getAnimations().find(function (animation) {
     return animation.transitionProperty === 'left'
   })
   if (!slide) return
 
-  movingLogoCarousels.add(carousel)
+  movingGuideCarousels.add(carousel)
   function finishSlide() {
-    movingLogoCarousels.delete(carousel)
-    if (!canPlayLogoCarousel(carousel)) return
-    logoDelays.set(carousel, setTimeout(function () {
-      logoDelays.delete(carousel)
-      updateLogoCarousel(carousel)
+    movingGuideCarousels.delete(carousel)
+    if (!canPlayGuideCarousel(carousel)) return
+    carouselDelays.set(carousel, setTimeout(function () {
+      carouselDelays.delete(carousel)
+      updateGuideCarousel(carousel)
     }, 2000))
   }
   slide.finished.then(finishSlide, finishSlide)
@@ -270,7 +269,7 @@ function updateMerchVideo() {
 }
 
 function updateStyleguideMedia() {
-  logoCarousels.forEach(updateLogoCarousel)
+  guideCarousels.forEach(updateGuideCarousel)
   updateMerchVideo()
 }
 
@@ -280,7 +279,7 @@ document.addEventListener('visibilitychange', updateStyleguideMedia)
 var demoObserver = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
     entry.target.classList.toggle('in_view', entry.isIntersecting)
-    if (entry.target.classList.contains('styleguide_examples')) updateLogoCarousel(entry.target)
+    if (entry.target.classList.contains('styleguide_examples')) updateGuideCarousel(entry.target)
     if (entry.target === merchVideo) updateMerchVideo()
   })
 }, { threshold: 0.15 })

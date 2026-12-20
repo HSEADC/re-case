@@ -76,44 +76,8 @@ input {
   width: 100vw;
   height: 15.6rem;
 }
-
-/* подписка в интервью */
-.interview_signup {
+.interview_subscribe {
   position: relative;
-  width: 100vw;
-  height: 57.5rem;
-  background-image: url(../images/bgr4.svg);
-  background-repeat: no-repeat;
-  background-size: 100% auto;
-  background-position: top;
-}
-
-.signup_mobile_title {
-  position: absolute;
-  top: 10.6rem;
-  left: 0;
-  width: 100vw;
-  font-weight: 700;
-  font-size: 5.7rem;
-  line-height: 1.1;
-  color: var(--violet);
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.text_pink {
-  color: var(--pink);
-}
-
-.signup_mobile_text {
-  position: absolute;
-  top: 26rem;
-  left: 0;
-  width: 100vw;
-  font-weight: 500;
-  font-size: 2.3rem;
-  color: var(--violet);
-  text-align: center;
 }
 
 /* общая форма подписки */
@@ -188,95 +152,11 @@ input {
   -webkit-text-fill-color: var(--violet);
 }
 
-/* прежняя форма интервью на телефоне и планшете */
-@media (max-width: 1199px) {
-  .interview_subscribe .subscribe_form {
-    position: static;
-    display: block;
-  }
-
-  .form_email {
-    position: absolute;
-    top: 33.7rem;
-    left: 51.6rem;
-    width: 42rem;
-    height: 7.3rem;
-    padding: 0 2rem 0 5.8rem;
-    border: 0.3rem solid var(--violet);
-    border-radius: 0;
-    outline: none;
-    background-color: var(--white);
-    background-image: url(../images/mail.svg);
-    background-repeat: no-repeat;
-    background-size: 3.1rem 2.1rem;
-    background-position: 1.9rem 2.3rem;
-    font-weight: 400;
-    font-size: 1.8rem;
-    color: var(--violet);
-    transition: all ease 0.2s;
-  }
-
-  .form_email::placeholder {
-    color: var(--violet);
-  }
-
-  .form_email:focus {
-    border-color: var(--pink);
-  }
-
-  .form_button {
-    border-radius: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top: 32.4rem;
-    left: 93.9rem;
-    width: 27.1rem;
-    height: 11.1rem;
-    padding: 1.5rem 4.3rem 2.6rem 1.3rem;
-    border: none;
-    background-color: transparent;
-    background-image: url(../images/btform.svg);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    font-weight: 700;
-    font-size: 1.6rem;
-    letter-spacing: 0.2rem;
-    color: var(--white);
-    cursor: var(--site-pointer, pointer);
-    transition: all ease 0.2s;
-  }
-
-  .form_button::after {
-    content: attr(aria-label);
-  }
-
-  .form_button:hover {
-    background-image: url(../images/btformhov.svg);
-  }
-
-  .form_message {
-    display: none;
-    position: absolute;
-    top: 42.2rem;
-    left: 51.6rem;
-    font-weight: 700;
-    font-size: 1.8rem;
-    text-align: left;
-  }
-}
-
 /* СТРАНИЦА ИНТЕРВЬЮ */
 .interview_page {
   background-color: var(--white);
-  background-image: url(../images/pattern.svg);
   background-repeat: repeat;
   background-size: 64rem 64rem;
-}
-
-.interview_page .interview_signup {
-  background-image: none;
 }
 
 /* первый экран */
@@ -294,31 +174,8 @@ input {
   width: 144rem;
   height: 49.4rem;
   overflow: hidden;
-  background-image: url(../images/Cover.svg);
   background-repeat: no-repeat;
   background-size: 100% 100%;
-}
-
-.computer {
-  position: absolute;
-  top: 2.4rem;
-  left: 87rem;
-  width: 78.2rem;
-  height: 58.4rem;
-  rotate: 15deg;
-  background-image: url(../images/computer.svg);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-.breadcrumbs {
-  position: absolute;
-  top: 21.6rem;
-  left: 23.4rem;
-  font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 2rem;
-  color: var(--white);
 }
 
 .tags {
@@ -329,7 +186,6 @@ input {
   left: 23.4rem;
   width: 26.3rem;
   height: 3.6rem;
-  background-image: url(../images/Tags.svg);
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
@@ -344,16 +200,6 @@ input {
   font-size: 1.4rem;
   color: var(--violet);
   white-space: nowrap;
-}
-
-.chip:nth-child(1) {
-  width: 9.2rem;
-}
-.chip:nth-child(2) {
-  width: 10.9rem;
-}
-.chip:nth-child(3) {
-  width: 4.2rem;
 }
 
 .interview_title {
@@ -376,7 +222,6 @@ input {
   width: 95.5rem;
   height: 14.8rem;
   padding: 2.8rem 0 0 3.6rem;
-  background-image: url(../images/Meta.svg);
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
@@ -400,50 +245,6 @@ input {
   font-size: 1.6rem;
   line-height: 2.2rem;
   color: var(--violet);
-}
-
-.bubble {
-  position: absolute;
-  z-index: 2;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  pointer-events: none;
-}
-
-.bubble_1 {
-  top: 50rem;
-  left: 118rem;
-  width: 6.4rem;
-  height: 7.7rem;
-  background-image: url(../images/Object1.svg);
-}
-.bubble_2 {
-  top: 56rem;
-  left: 121rem;
-  width: 4.6rem;
-  height: 4.7rem;
-  background-image: url(../images/Object2.png);
-}
-.bubble_3 {
-  top: 54rem;
-  left: 150rem;
-  width: 7.7rem;
-  height: 6.6rem;
-  background-image: url(../images/Object3.svg);
-}
-.bubble_4 {
-  top: 58rem;
-  left: 138rem;
-  width: 4.3rem;
-  height: 4.2rem;
-  background-image: url(../images/Object4.svg);
-}
-.bubble_5 {
-  top: 52rem;
-  left: 128rem;
-  width: 4rem;
-  height: 5.1rem;
-  background-image: url(../images/Object5.svg);
 }
 
 /* интервью и меню вопросов */
@@ -546,7 +347,7 @@ input {
   color: var(--violet);
 }
 
-.question_block .question_block_label:nth-of-type(3),
+.answer_label,
 .answer_text {
   margin-top: 2.8rem;
 }
@@ -591,17 +392,6 @@ input {
   height: 76.4rem;
 }
 
-.related_label {
-  position: absolute;
-  top: 23.4rem;
-  left: 14.5rem;
-  font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1;
-  color: var(--pink);
-  text-transform: uppercase;
-}
-
 .related_heading {
   position: absolute;
   top: 26.6rem;
@@ -623,41 +413,6 @@ input {
   box-shadow: -0.8rem 0.8rem 0 var(--violet);
 }
 
-.related_card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 17rem;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 7.2rem auto;
-}
-
-.related_card_1 {
-  left: 14.4rem;
-}
-.related_card_1::before {
-  background-color: var(--yellow);
-  background-image: url(../images/chat2.svg);
-}
-.related_card_2 {
-  left: 63.3rem;
-}
-.related_card_2::before {
-  background-color: var(--pink);
-  background-image: url(../images/rocket.svg);
-}
-.related_card_3 {
-  left: 112.2rem;
-  height: 30rem;
-}
-.related_card_3::before {
-  background-color: var(--violet);
-  background-image: url(../images/team.svg);
-}
-
 .related_tags {
   display: flex;
   gap: 0.8rem;
@@ -667,19 +422,6 @@ input {
   height: 3.6rem;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-}
-
-.related_tags_1 {
-  width: 29.8rem;
-  background-image: url(../images/Tags2.1.svg);
-}
-.related_tags_2 {
-  width: 18.2rem;
-  background-image: url(../images/Tags2.2.svg);
-}
-.related_tags_3 {
-  width: 20.3rem;
-  background-image: url(../images/Tags2.3.svg);
 }
 
 .related_tag {
@@ -692,39 +434,4 @@ input {
   font-size: 1.4rem;
   color: var(--violet);
   white-space: nowrap;
-}
-
-.related_tags_1 .related_tag:nth-child(1) {
-  width: 9.2rem;
-}
-.related_tags_1 .related_tag:nth-child(2) {
-  width: 8.1rem;
-}
-.related_tags_1 .related_tag:nth-child(3) {
-  width: 10.9rem;
-}
-
-.related_tags_2 .related_tag:nth-child(1) {
-  width: 13.2rem;
-}
-.related_tags_2 .related_tag:nth-child(2) {
-  width: 4.2rem;
-}
-
-.related_tags_3 .related_tag:nth-child(1) {
-  width: 9.2rem;
-}
-.related_tags_3 .related_tag:nth-child(2) {
-  width: 10.3rem;
-}
-
-.article_soon {
-  position: absolute;
-  top: 24.2rem;
-  left: 2.4rem;
-  font-weight: 700;
-  font-size: 2.1rem;
-  line-height: 1;
-  color: var(--violet);
-  text-transform: uppercase;
 }

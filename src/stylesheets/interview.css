@@ -26,16 +26,6 @@
     display: inline;
   }
 
-  .interview_mobile_only,
-  .interview_page .computer,
-  .interview_page .breadcrumbs,
-  .interview_page .bubble,
-  .interview_page .related_label,
-  .interview_subscribe .signup_mobile_title,
-  .interview_subscribe .signup_mobile_text {
-    display: none;
-  }
-
   .interview_page .toc_question:focus-visible,
   .interview_page .footer :is(a, summary):focus-visible {
     outline: 0.2rem solid var(--violet);
