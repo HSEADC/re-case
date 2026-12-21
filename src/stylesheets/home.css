@@ -56,11 +56,13 @@ html.jungli {
   transform: translateX(-50%);
 }
 
-.header_navigation > * {
+.header_navigation > a,
+.header_navigation .header_path_menu > summary,
+.header_navigation .header_path_submenu a {
   display: grid;
   place-items: center;
   width: calc(var(--menu-item-width) * var(--header-unit));
-  height: 100%;
+  height: calc(41 * var(--header-unit));
   border: calc(1 * var(--header-unit)) solid var(--pink);
   border-radius: calc(21 * var(--header-unit));
   color: var(--pink);
@@ -71,13 +73,49 @@ html.jungli {
   white-space: nowrap;
 }
 
-.header_navigation > :is(:hover, :focus-visible, :active, [aria-current='page']) {
+.header_navigation > a:is(:hover, :focus-visible, :active, [aria-current='page']),
+.header_navigation .header_path_menu:is([open], .header_path_current) > summary,
+.header_navigation .header_path_menu > summary:is(:hover, :focus-visible, :active),
+.header_navigation .header_path_submenu a:is(:hover, :focus-visible, :active, [aria-current='page']) {
   background-color: var(--pink);
   color: var(--white);
 }
 
 .pill_about {
   --menu-item-width: 120;
+}
+
+.pill_junior_path {
+  --menu-item-width: 133;
+}
+
+.header_path_menu {
+  position: relative;
+  height: 100%;
+}
+
+:is(.header_path_menu, .footer_menu_column) > summary {
+  list-style: none;
+  cursor: var(--site-pointer, pointer);
+}
+
+:is(.header_path_menu, .footer_menu_column) > summary::-webkit-details-marker {
+  display: none;
+}
+
+.header_navigation .header_path_submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  padding: calc(12 * var(--header-unit)) 0 calc(8 * var(--header-unit));
+  list-style: none;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.header_navigation .header_path_submenu a:not(:hover, :focus-visible, :active, [aria-current='page']) {
+  background-color: var(--white);
 }
 
 .site_header a:focus-visible,
@@ -564,7 +602,7 @@ html.jungli {
 
 .footer_menu {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: space-between;
   align-items: flex-start;
   width: 105.8rem;
@@ -580,6 +618,21 @@ html.jungli {
 .footer_menu a {
   color: inherit;
   text-decoration: none;
+}
+
+.footer_menu_column_submenu {
+  padding-top: 0.55em;
+  list-style: none;
+  font-size: 0.8em;
+}
+
+.footer_menu_column_submenu a {
+  display: inline-block;
+  opacity: 0.85;
+}
+
+.footer_menu_column_submenu a[aria-current='page'] {
+  opacity: 1;
 }
 
 :where(.footer) .logo_wordmark_jungli {

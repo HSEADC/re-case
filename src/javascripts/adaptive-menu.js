@@ -47,8 +47,66 @@ closeButton.addEventListener('click', function () {
 
 menu.addEventListener('close', function () {
   openButton.setAttribute('aria-expanded', 'false')
+  mobileNavigation.querySelector('.header_path_menu').open = false
 })
 
 mobileLayout.addEventListener('change', function () {
   if (!mobileLayout.matches && menu.open) menu.close()
+})
+
+var desktopHover = window.matchMedia('(width >= 1200px) and (hover: hover)')
+var pathMenus = document.querySelectorAll('.header_path_menu, .footer_menu_column')
+
+pathMenus.forEach(function (pathMenu) {
+  var summary = pathMenu.querySelector('summary')
+  var isMobileMenu = pathMenu.closest('.mobile_menu')
+
+  function hoverEnabled() {
+    return desktopHover.matches && !isMobileMenu
+  }
+
+  function closePathMenu() {
+    pathMenu.open = false
+    pathMenu.removeAttribute('data-pinned')
+  }
+
+  pathMenu.addEventListener('pointerenter', function (event) {
+    if (hoverEnabled() && event.pointerType === 'mouse') pathMenu.open = true
+  })
+
+  pathMenu.addEventListener('pointerleave', function (event) {
+    if (hoverEnabled() && event.pointerType === 'mouse' &&
+        !pathMenu.hasAttribute('data-pinned') && !pathMenu.contains(document.activeElement)) {
+      closePathMenu()
+    }
+  })
+
+  summary.addEventListener('click', function (event) {
+    if (!hoverEnabled()) return
+
+    event.preventDefault()
+    pathMenu.open = pathMenu.toggleAttribute('data-pinned')
+  })
+
+  pathMenu.addEventListener('focusout', function (event) {
+    if (hoverEnabled() && !pathMenu.hasAttribute('data-pinned') &&
+        !pathMenu.matches(':hover') && !pathMenu.contains(event.relatedTarget)) {
+      closePathMenu()
+    }
+  })
+
+  pathMenu.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !pathMenu.open) return
+
+    event.preventDefault()
+    event.stopPropagation()
+    closePathMenu()
+    summary.focus()
+  })
+
+  document.addEventListener('pointerdown', function (event) {
+    if (!pathMenu.contains(event.target)) closePathMenu()
+  })
+
+  desktopHover.addEventListener('change', closePathMenu)
 })

@@ -331,6 +331,18 @@
   .footer_menu_menu_item {
     transition: opacity 0.18s ease-out;
   }
+
+  .header_path_menu[open] .header_path_submenu a,
+  .footer_menu_column[open] .footer_menu_column_submenu a {
+    animation: pathMenuReveal 0.22s ease-out;
+  }
+}
+
+@keyframes pathMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
 }
 
 /* буквы в подвале */
