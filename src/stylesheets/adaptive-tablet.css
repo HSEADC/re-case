@@ -19,10 +19,6 @@
     isolation: isolate;
   }
 
-  .footer_menu > .footer_menu_menu_item {
-    text-align: center;
-  }
-
   :where(.footer) .logo_wordmark_jungli {
     left: var(--footer-inset);
     bottom: var(--footer-logo-bottom);
@@ -304,13 +300,9 @@
     --promise-wave-mask: linear-gradient(to bottom, #000 88%, transparent 100%);
   }
 
-  .about_reason_mood.is_active > .sticker {
+  .about_reason_row_3.in_view .about_reason_mood > .sticker {
     visibility: visible;
     opacity: 1;
-  }
-
-  .about_reason_row_3:has(.about_reason_mood.is_active) .about_reason_track {
-    animation-play-state: paused;
   }
 
   .about_stat_scene.is_active .about_stat_star {
@@ -329,30 +321,6 @@
     .about_stat_scene.is_active .about_percent {
       animation: aboutPercentSway 2.4s ease-in-out 0.15s infinite;
     }
-  }
-}
-
-@media (width < 1200px) and (hover: none) {
-  .about_reason_face:hover + .sticker {
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  .about_reason_mood.is_active > .sticker {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  .about_stat_scene:not(.is_active) .about_stat_star {
-    opacity: 0;
-  }
-
-  .about_stat_scene:not(.is_active) .about_percent_scale {
-    transform: none;
-  }
-
-  .about_stat_scene:not(.is_active) .about_percent {
-    animation: none;
   }
 }
 
@@ -975,12 +943,7 @@
   }
 
   .styleguide_toc_list > li > a {
-    min-width: 11.6rem;
     white-space: nowrap;
-  }
-
-  .styleguide_toc_list > li:first-child > a {
-    min-width: 23.8rem;
   }
 
   .styleguide_content section {
@@ -1218,16 +1181,34 @@
   }
 
   .styleguide_grid_examples {
-    gap: 1.9rem;
-  }
-
-  .styleguide_grid_columns {
-    gap: 0.58rem;
-    height: 15.3rem;
+    --grid-shown-height: 15.3rem;
+    --grid-side-height: 13rem;
+    --grid-side-gap: 0.35rem;
+    --grid-gap-limit: 3%;
+    height: 29rem;
   }
 
   .styleguide_grid_example figcaption {
+    margin-top: 2rem;
     font-size: 1.6rem;
+  }
+
+  .styleguide_grid_full {
+    font-size: 1.85rem;
+  }
+
+  .styleguide_grid_example figcaption p {
+    margin-top: 1rem;
+    font-size: 1.7rem;
+  }
+
+  .styleguide_monochrome_examples {
+    gap: 2rem;
+    margin-top: 2.8rem;
+  }
+
+  .styleguide_merch .styleguide_merch_laptop {
+    margin-top: 6rem;
   }
 
   .styleguide_examples.styleguide_merch_carousel {
@@ -1242,6 +1223,50 @@
 
 /* Планшет: шапка, подвал и главная */
 @media (600px <= width < 1200px) {
+  .word_day {
+    width: calc(100% - 4.8rem);
+    margin-top: 8.4rem;
+    padding-bottom: 0;
+  }
+
+  .word_day_heading img {
+    width: 16.5rem;
+  }
+
+  .word_day_meaning {
+    gap: 3.2rem;
+    margin-top: 3.8rem;
+  }
+
+  .word_day_term {
+    font-size: 5.4rem;
+  }
+
+  .word_day_meaning p {
+    font-size: 1.85rem;
+  }
+
+  .word_day_action {
+    width: 32.3rem;
+    height: 14.5rem;
+    margin-top: 3rem;
+  }
+
+  .word_day_button {
+    width: 20.1rem;
+  }
+
+  .word_day_sticker_new {
+    top: -0.6rem;
+    max-width: 11.1rem;
+  }
+
+  .word_day_sticker_soon {
+    right: -6.4rem;
+    bottom: -0.4rem;
+    max-width: 17.5rem;
+  }
+
   html.jungli:is(.home_desktop_1512, .about_desktop_1512, .styleguide_page),
   html.interview_document {
     font-size: calc(100vw / 76.8);
@@ -1269,13 +1294,12 @@
     .styleguide_page
   ) .site_header .header_navigation {
     top: 2.5rem;
-    right: 2.4rem;
-    left: auto;
-    transform: none;
   }
 
   .footer {
     --footer-inset: 3.8rem;
+    --footer-font: 14.5rem;
+    --footer-logo-bottom: 3rem;
     height: 36.5rem;
     border-radius: 6rem 6rem 0 0;
   }
@@ -1303,21 +1327,12 @@
   }
 
   :where(.footer) .logo_wordmark_jungli {
-    top: 20.16rem;
+    top: 17.2rem;
     bottom: auto;
-    height: 12.35rem;
-    background-color: var(--white);
-    -webkit-mask: url(../images/jungli.svg) center / 100% auto no-repeat;
-    mask: url(../images/jungli.svg) center / 100% auto no-repeat;
-    transform: none;
-  }
-
-  .footer .wordmark_letter {
-    visibility: hidden;
+    transform: scaleY(1.03);
   }
 
   .footer_menu {
-    grid-template-columns: repeat(5, 1fr);
     width: 100%;
     padding: 5.2rem 1rem 0;
     font-size: 2rem;
@@ -1476,30 +1491,30 @@
   }
 
   .stage_active_background .decor_burst_left {
-    top: -2.2rem;
-    left: -12.65rem;
+    top: -6.6rem;
+    left: -10.8rem;
     width: 18rem;
   }
 
   .stage_active_background .decor_burst_right {
-    top: 15.55rem;
-    left: 16.6rem;
+    top: 14.7rem;
+    left: 17.9rem;
     width: 19.8rem;
   }
 
   .home_desktop_1512 .cta_subscribe {
-    --subscribe-top: 46.5rem;
-    height: 67.9rem;
+    --subscribe-top: 34rem;
+    height: 55.4rem;
   }
 
   .cta_subscribe .emoji {
-    top: 20.45rem;
+    top: 7.95rem;
     left: calc(50% - 4.2rem);
     width: 8rem;
   }
 
   .cta_subscribe_text {
-    top: 32.8rem;
+    top: 20.3rem;
     font-size: 2.8rem;
     line-height: 3.3rem;
   }

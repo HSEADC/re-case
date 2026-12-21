@@ -19,7 +19,7 @@
   left: 2.3rem;
   width: 146.6rem;
   height: 88.6rem;
-  background-image: url(../images/about-frame.svg);
+  background-image: url(../images/about-frame.webp);
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -287,18 +287,17 @@
   --sticker-color: var(--orange);
   display: grid;
   align-content: center;
-}
-
-.about_reason_mood > .sticker {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
 }
 
-.about_reason_face:hover + .sticker,
-.about_reason_row_3:focus-visible .about_reason_mood > .sticker {
-  visibility: visible;
-  opacity: 1;
+@media (width >= 1200px) {
+  .about_reason_face:hover + .sticker,
+  .about_reason_row_3:focus-visible .about_reason_mood > .sticker {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 
 .about_reason_tired,
@@ -487,7 +486,7 @@
   inset: 0 0 -15rem;
   background-image:
     url(../images/about-vine-round.svg),
-    url(../images/about-wave.svg),
+    url(../images/about-wave.webp),
     linear-gradient(
       to bottom,
       transparent 58%,

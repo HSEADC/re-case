@@ -1,5 +1,46 @@
 /* Мобильная версия: шапка, подвал и главная */
 @media (width < 600px) {
+  .word_day {
+    padding-bottom: 2rem;
+  }
+
+  .word_day_heading img {
+    width: 12.6rem;
+  }
+
+  .word_day_meaning {
+    flex-direction: column;
+    gap: 1.3rem;
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .word_day_term {
+    font-size: 4.8rem;
+  }
+
+  .word_day_meaning p {
+    font-size: 1.8rem;
+  }
+
+  .word_day_action {
+    width: 30rem;
+    height: 13rem;
+  }
+
+  .word_day_button {
+    width: 19rem;
+  }
+
+  .word_day_sticker_new {
+    max-width: 10.5rem;
+  }
+
+  .word_day_sticker_soon {
+    right: -3.5rem;
+    max-width: 16.5rem;
+  }
+
   html.jungli:is(.home_desktop_1512, .about_desktop_1512, .styleguide_page),
   html.interview_document {
     font-size: calc(100vw / 39);
@@ -131,9 +172,8 @@
 
   .mobile_menu_links {
     display: grid;
-    justify-items: start;
+    justify-items: center;
     gap: 1.6rem;
-    padding-left: 0.8rem;
     font-size: 3.5rem;
     font-weight: 700;
     line-height: 1.13;
@@ -149,8 +189,7 @@
     text-decoration: none;
   }
 
-  .mobile_menu_links > [aria-current='page'],
-  .mobile_menu_links > .header_path_current {
+  .mobile_menu_links > [aria-current='page'] {
     width: fit-content;
     padding: 0.85rem 2rem;
     border-radius: 4rem;
@@ -162,11 +201,7 @@
     align-self: flex-end;
     width: 23.9rem;
     height: auto;
-    margin: 4.5rem 2rem 2rem 0;
-  }
-
-  .mobile_menu_links:has([aria-current='page'], .header_path_current) + .mobile_menu_sticker {
-    margin-top: 3.5rem;
+    margin: auto 2rem 2rem 0;
   }
 
   .mobile_menu .socials {
@@ -183,12 +218,12 @@
     align-items: flex-start;
     width: 100%;
     color: var(--white);
-    font-family: 'Ermilov', 'Inter', sans-serif;
-    font-size: 6.35rem;
+    font-family: 'Aktifo', 'Inter', sans-serif;
+    font-size: 7.6rem;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
-    transform: scaleY(1.13);
+    transform: scaleY(1.05);
   }
 
   .mobile_menu .wordmark_letter_outline {
@@ -197,16 +232,16 @@
 
   .footer {
     --footer-inset: 1.6rem;
-    --footer-font: 6.35rem;
-    --footer-logo-bottom: 2.6rem;
-    height: 42.2rem;
+    --footer-font: 7.6rem;
+    --footer-logo-bottom: 2.15rem;
+    height: 30.2rem;
   }
 
   .footer_background {
     border-radius: 4rem 4rem 0 0;
     background-image: url(../images/footer_mobile.svg);
     background-position: center;
-    background-size: 100% 100%;
+    background-size: cover;
   }
 
   .footer_background::before {
@@ -227,15 +262,12 @@
 
   .footer_menu {
     grid-template-columns: 1fr;
+    justify-items: start;
     gap: 1.5rem;
     width: 100%;
     padding: 4.5rem 2.4rem 0;
     text-align: left;
     font-size: 2.05rem;
-  }
-
-  .footer_menu > .footer_menu_menu_item {
-    text-align: left;
   }
 
   .footer .socials {
@@ -1170,32 +1202,45 @@
 
 @media (width < 600px) {
   .styleguide_grid_examples {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 2.8rem;
+    --grid-shown-height: 10.5rem;
+    --grid-side-height: 8.7rem;
+    --grid-side-gap: 0.2rem;
+    --grid-gap-limit: 2.2%;
+    height: 24rem;
     margin-top: 3rem;
   }
 
-  .styleguide_grid_desktop {
-    width: 100%;
+  .styleguide_grid_example[data-position='-1'] {
+    --grid-offset: -42%;
   }
 
-  .styleguide_grid_tablet {
-    width: 50.8%;
+  .styleguide_grid_example[data-position='1'] {
+    --grid-offset: 42%;
   }
 
   .styleguide_grid_mobile {
-    width: 25.8%;
-  }
-
-  .styleguide_grid_columns {
-    gap: 0.45rem;
-    height: 10.5rem;
+    --grid-side-width: 20%;
   }
 
   .styleguide_grid_example figcaption {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+  }
+
+  .styleguide_grid_full {
+    font-size: 1.55rem;
+  }
+
+  .styleguide_grid_example figcaption p {
     font-size: 1.35rem;
+  }
+
+  .styleguide_monochrome_examples {
+    gap: 1.2rem;
+  }
+
+  .styleguide_merch .styleguide_merch_laptop {
+    margin-top: 4rem;
   }
 
   .styleguide_examples.styleguide_merch_carousel {

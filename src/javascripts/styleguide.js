@@ -216,13 +216,13 @@ copyButtons.forEach(function (button) {
     }, 1400)
   })
 })
-var guideCarousels = document.querySelectorAll('.styleguide_examples')
+var guideCarousels = document.querySelectorAll('.styleguide_examples, .styleguide_grid_examples')
 var movingGuideCarousels = new Set()
 var carouselDelays = new Map()
 var merchVideo = document.querySelector('.styleguide_merch video')
 
 function advanceGuideCarousel(carousel) {
-  carousel.querySelectorAll('img').forEach(function (card) {
+  carousel.querySelectorAll(':scope > [data-position]').forEach(function (card) {
     var position = Number(card.dataset.position)
     card.classList.toggle('is_wrapping', position === -1)
     card.dataset.position = position === -1 ? 1 : position - 1
@@ -279,11 +279,15 @@ document.addEventListener('visibilitychange', updateStyleguideMedia)
 var demoObserver = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
     entry.target.classList.toggle('in_view', entry.isIntersecting)
-    if (entry.target.classList.contains('styleguide_examples')) updateGuideCarousel(entry.target)
+    if (entry.target.matches('.styleguide_examples, .styleguide_grid_examples')) {
+      updateGuideCarousel(entry.target)
+    }
     if (entry.target === merchVideo) updateMerchVideo()
   })
 }, { threshold: 0.15 })
 
-document.querySelectorAll('.styleguide_examples, .styleguide_interface_example')
+document.querySelectorAll(
+  '.styleguide_examples, .styleguide_grid_examples, .styleguide_interface_example, .styleguide_graphics_scene'
+)
   .forEach(function (example) { demoObserver.observe(example) })
 demoObserver.observe(merchVideo)

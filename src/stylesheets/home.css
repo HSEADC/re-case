@@ -71,29 +71,13 @@ html.jungli {
   white-space: nowrap;
 }
 
-.header_navigation > :is(:hover, :focus-visible, :active, [aria-current='page'], .header_path_current) {
+.header_navigation > :is(:hover, :focus-visible, :active, [aria-current='page']) {
   background-color: var(--pink);
   color: var(--white);
 }
 
 .pill_about {
   --menu-item-width: 120;
-}
-
-.pill_junior_path {
-  --menu-item-width: 133;
-}
-
-.pill_test_archive {
-  --menu-item-width: 167;
-}
-
-.pill_dictionary {
-  --menu-item-width: 110;
-}
-
-.pill_support {
-  --menu-item-width: 133;
 }
 
 .site_header a:focus-visible,
@@ -455,6 +439,87 @@ html.jungli {
   }
 }
 
+/* слово дня */
+.word_day {
+  width: min(128.8rem, calc(100% - 3.2rem));
+  margin: 0 auto;
+  padding-bottom: 4rem;
+  text-align: center;
+}
+
+.word_day_heading img {
+  display: block;
+  width: 23.35rem;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.word_day_meaning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4rem;
+  margin-top: 6rem;
+  color: var(--violet);
+  text-align: left;
+}
+
+.word_day_term {
+  background-image: linear-gradient(90deg, var(--pink), var(--periwinkle), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 10.8rem;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.word_day_meaning p {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.word_day_action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38rem;
+  height: 17rem;
+  margin: 1.75rem auto 0;
+}
+
+.word_day_button {
+  display: block;
+  width: 23.6rem;
+}
+
+.word_day_action img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.word_day_sticker {
+  position: absolute;
+  pointer-events: none;
+}
+
+.word_day_sticker_new {
+  top: -0.8rem;
+  left: 0;
+  max-width: 13.1rem;
+}
+
+.word_day_sticker_soon {
+  right: -7.5rem;
+  bottom: -0.5rem;
+  max-width: 20.6rem;
+}
+
 /* подписка */
 .home_desktop_1512 .cta_subscribe {
   position: relative;
@@ -499,7 +564,7 @@ html.jungli {
 
 .footer_menu {
   display: grid;
-  grid-template-columns: repeat(5, max-content);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: space-between;
   align-items: flex-start;
   width: 105.8rem;
@@ -512,10 +577,6 @@ html.jungli {
   letter-spacing: -0.02em;
 }
 
-.footer_menu > .footer_menu_menu_item {
-  text-align: left;
-}
-
 .footer_menu a {
   color: inherit;
   text-decoration: none;
@@ -524,17 +585,17 @@ html.jungli {
 :where(.footer) .logo_wordmark_jungli {
   position: absolute;
   left: 23.5rem;
-  bottom: 1.3rem;
+  bottom: 2.2rem;
   display: flex;
   justify-content: space-between;
   width: 105.8rem;
   color: var(--white);
-  font-family: 'Ermilov', 'Inter', sans-serif;
-  font-size: 18.6rem;
+  font-family: 'Aktifo', 'Inter', sans-serif;
+  font-size: 22.8rem;
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
-  transform: scaleY(1.22);
+  transform: scaleY(1.05);
 }
 
 .wordmark_label {

@@ -437,6 +437,24 @@
   color: var(--violet);
 }
 
+.styleguide_usage_monochrome h3 {
+  color: var(--violet);
+}
+
+.styleguide_monochrome_examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 4.2rem;
+  margin-top: 3.7rem;
+}
+
+.styleguide_monochrome_examples img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .styleguide_brand {
   margin-top: 10.5rem;
 }
@@ -830,22 +848,50 @@
 }
 
 .styleguide_grid_examples {
-  display: grid;
-  grid-template-columns: 1512fr 768fr 390fr;
-  gap: 2.6rem;
+  --grid-shown-height: 20.65rem;
+  --grid-side-height: 17.6rem;
+  --grid-side-gap: 0.35rem;
+  --grid-gap-limit: 100%;
+  position: relative;
+  height: 38rem;
   margin-top: 4.7rem;
+  overflow: clip;
 }
 
 .styleguide_grid_example {
-  min-width: 0;
+  position: absolute;
+  top: 1.2rem;
+  left: calc(50% + var(--grid-offset, 0%));
+  width: var(--grid-side-width);
   margin: 0;
+  transform: translateX(-50%);
+}
+
+.styleguide_grid_example[data-position='-1'] {
+  --grid-offset: -44%;
+}
+
+.styleguide_grid_example[data-position='1'] {
+  --grid-offset: 44%;
+}
+
+.styleguide_grid_example[data-position='0'] {
+  top: 0;
+  z-index: 1;
+  width: 86%;
 }
 
 .styleguide_grid_columns {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.775rem;
-  height: 20.65rem;
+  gap: var(--grid-side-gap);
+  height: var(--grid-side-height);
+}
+
+.styleguide_grid_example[data-position='0'] .styleguide_grid_columns {
+  gap: min(var(--grid-gutter), var(--grid-gap-limit));
+  height: var(--grid-shown-height);
+  background-color: var(--white);
 }
 
 .styleguide_grid_columns span {
@@ -855,23 +901,68 @@
 
 .styleguide_grid_desktop {
   --grid-color: var(--pink);
+  --grid-gutter: 2rem;
+  --grid-side-width: 25%;
 }
 
 .styleguide_grid_tablet {
   --grid-color: var(--cyan);
+  --grid-gutter: 2.4rem;
+  --grid-side-width: 18%;
 }
 
 .styleguide_grid_mobile {
   --grid-color: var(--violet);
+  --grid-gutter: 1.8rem;
+  --grid-side-width: 13.4%;
 }
 
 .styleguide_grid_example figcaption {
-  margin-top: 1.75rem;
-  color: var(--pink);
-  font-size: 2.4rem;
+  margin-top: 3rem;
+  color: var(--violet);
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+}
+
+.styleguide_grid_full,
+.styleguide_grid_example figcaption p,
+.styleguide_grid_example[data-position='0'] .styleguide_grid_short {
+  display: none;
+}
+
+.styleguide_grid_example[data-position='0'] .styleguide_grid_full,
+.styleguide_grid_example[data-position='0'] figcaption p {
+  display: block;
+}
+
+.styleguide_grid_full {
+  font-size: 2.4rem;
+}
+
+.styleguide_grid_example figcaption p {
+  margin-top: 1.4rem;
+  color: var(--pink);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .styleguide_grid_example {
+    transition: left 0.58s cubic-bezier(0.25, 0.65, 0.3, 1),
+      width 0.58s cubic-bezier(0.25, 0.65, 0.3, 1), top 0.58s ease;
+  }
+
+  .styleguide_grid_columns {
+    transition: height 0.58s ease, gap 0.58s ease;
+  }
+
+  .styleguide_grid_example.is_wrapping,
+  .styleguide_grid_example.is_wrapping .styleguide_grid_columns {
+    transition: none;
+  }
 }
 
 .styleguide_graphics_scene {
@@ -908,7 +999,9 @@
 }
 
 .styleguide_graphics_notes {
-  grid-template-columns: 1fr 1fr 0.62fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 4.5rem;
+  text-align: center;
 }
 
 .styleguide_graphics_notes h3,
@@ -1062,7 +1155,7 @@
   }
 
   .styleguide_graphics {
-    margin-top: 19.5rem;
+    margin-top: 14.2rem;
   }
 
   .styleguide_interface {
@@ -1120,6 +1213,27 @@
 
 .styleguide_merch_card_center {
   --merch-side-scale: 0.7;
+}
+
+.styleguide_merch .styleguide_merch_laptop {
+  margin-top: 9rem;
+}
+
+.styleguide_merch_laptop img {
+  border-radius: 2.4%;
+}
+
+.styleguide_examples.styleguide_poster_carousel {
+  --merch-side-scale: 0.647;
+  aspect-ratio: 970 / 788;
+}
+
+.styleguide_poster_carousel img[data-position='-1'] {
+  --example-offset: -30.3%;
+}
+
+.styleguide_poster_carousel img[data-position='1'] {
+  --example-offset: 30.3%;
 }
 
 .styleguide_merch_closing {
@@ -1349,5 +1463,12 @@
   47% {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .styleguide_graphics_scene.in_view .styleguide_graphics_emoji {
+    animation: stickerFloat 5.2s ease-in-out infinite, aboutStarSway 5.8s ease-in-out infinite;
   }
 }
