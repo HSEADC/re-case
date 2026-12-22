@@ -3,7 +3,7 @@
 Медиа-гайд, который помогает разобраться в процессе трудоустройства, преодолеть страх первого отклика и научиться презентовать себя.
 Ссылки
 
-Сайт: https://hseadc.github.io/re-case/ Макет в Figma: https://clck.ru/3Wgetd
+Сайт: https://hseadc.github.io/re-case/ Макет в Figma: https://clck.ru/3Xn8Uo
 
 Команда и роли
 
